@@ -275,7 +275,7 @@ export const PLANS = [
     priceLabel: "Free",
     note: "For new and small stores",
     highlights: [
-      "100 eligible orders per billing cycle",
+      "100 eligible orders per billing cycle (newer orders wait until the cycle resets, and reports say so)",
       "Profit dashboard, costs, orders, products and customers",
       "90 days of reporting history",
       "One saved view per report and three custom metrics",
@@ -290,7 +290,7 @@ export const PLANS = [
     name: "Growth",
     price: 19.99,
     priceLabel: "$19.99",
-    note: "500 orders included, then $0.02 per order up to 2,000. Maximum $49.99 a month.",
+    note: "500 orders included, then $0.02 per order up to 2,000. Maximum $49.99 a month. 14-day free trial of the plan fee on your first paid plan.",
     highlights: [
       "Everything in Starter",
       "365 days of reporting history",
@@ -308,7 +308,7 @@ export const PLANS = [
     name: "Scale",
     price: 49.99,
     priceLabel: "$49.99",
-    note: "2,000 orders included, then $0.01 per order up to 10,000. Maximum $129.99 a month.",
+    note: "2,000 orders included, then $0.01 per order up to 10,000. Maximum $129.99 a month. 14-day free trial of the plan fee on your first paid plan.",
     highlights: [
       "Everything in Growth",
       "Full reporting history",
@@ -326,5 +326,7 @@ export const FAQ = [
   { q: "What happens if some costs are missing?", a: "Optifin shows it. Cards carry a note such as “Based on 93% of product costs”, and a missing cost is never counted as $0. The Action Center lists what to fix." },
   { q: "Why might Optifin differ from Shopify reports?", a: "Shopify reports sales; Optifin subtracts costs Shopify does not track. Timezone, refunds and tax settings can also differ. The docs explain every difference, and the reconciliation view compares the two." },
   { q: "Is my data safe?", a: "Optifin only reads data from Shopify, keeps every store's data separate, and does not intentionally store customer names, emails or addresses. Uninstalling removes access immediately." },
+  { q: "Is there a free trial?", a: "Yes. Your first paid plan (Growth or Scale) starts with a 14-day free trial of the plan fee. Shopify shows the trial on its approval screen. Charges for orders above the included amount can still apply during the trial, and there is a hard maximum per billing cycle. Cancel any time before the trial ends and you pay no plan fee." },
+  { q: "What happens when I pass 100 orders on the free plan?", a: "Orders beyond 100 in a billing cycle wait until the cycle resets or you upgrade. Everything already counted stays available. Reports and exports say how many orders are waiting, so a partial figure is never presented as a full total. The free plan never charges." },
   { q: "Can I cancel anytime?", a: "Yes. Billing runs through Shopify, and you can change plans or uninstall at any time from your Shopify admin." },
 ];
