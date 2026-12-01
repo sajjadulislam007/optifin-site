@@ -1,5 +1,9 @@
 # 03. Landing Page
 
+> Update 2026-12-01: GSAP, ScrollTrigger, SplitText and Lenis were removed to keep
+> the site fast (Apple-style motion with CSS and `src/scripts/motion/scroll.ts`).
+> Where this plan says GSAP, read the current rules in `.claude/skills/motion/SKILL.md`.
+
 Goal: in five seconds a merchant understands "this shows my real profit and
 tells me if it is right", and sees the product. No generic two-column
 hero-left/image-right layout: the page is built around the product itself,

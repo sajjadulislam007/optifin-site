@@ -1,0 +1,34 @@
+---
+// Pixel-art icons for the docs home page (the one place besides the 404 page
+// where the site uses pixel art). 12x12 grids, one character per pixel:
+// "." is empty, the other letters are palette colours. Flat fills only (no
+// outlines), so they read on both the light and the dark docs theme.
+interface Props { name: string; size?: number }
+const { name, size = 36 } = Astro.props;
+const C: Record<string, string> = {
+  a: "#2dd4bf", // teal
+  b: "#3b82f6", // blue
+  c: "#1d4ed8", // dark blue
+  w: "#ffffff", // white
+  y: "#fbbf24", // amber
+  o: "#d97706", // amber shade
+  g: "#10b981", // green
+  r: "#f87171", // red
+  s: "#94a3b8", // slate
+};
+const MAPS: Record<string, string[]> = {
+  install: [".....aa.....", ".....aa.....", ".....aa.....", "..a..aa..a..", "...a.aa.a...", "....aaaa....", ".....aa.....", "............", ".b........b.", ".b........b.", ".bbbbbbbbbb.", "............"],
+  costs: ["....yyyy....", "..yyyyyyyy..", "..yyyyyyyy..", "...oooooo...", "..yyyyyyyy..", "..yyyyyyyy..", "...oooooo...", "..yyyyyyyy..", "..yyyyyyyy..", "...oooooo...", "............", "............"],
+  trusted: ["....cccc....", "..bbccccbb..", "..bwwwwwwb..", "..bwgwsssb..", "..bwwwwwwb..", "..bwgwsssb..", "..bwwwwwwb..", "..bwgwsssb..", "..bwwwwwwb..", "..bbbbbbbb..", "............", "............"],
+  dashboard: ["............", ".........aa.", ".........aa.", "......bb.aa.", "......bb.aa.", "...bb.bb.aa.", "...bb.bb.aa.", "...bb.bb.aa.", "...bb.bb.aa.", ".ssssssssss.", "............", "............"],
+  calculator: ["..bbbbbbbb..", "..baaaaaab..", "..baaaaaab..", "..bbbbbbbb..", "..bwbwbwbb..", "..bbbbbbbb..", "..bwbwbwbb..", "..bbbbbbbb..", "..bwbwbybb..", "..bbbbbbbb..", "............", "............"],
+  coverage: ["....aaaa....", "..aaaaaass..", ".aaa....sss.", ".aa......ss.", "aaa......sss", "aa........ss", "aa........ss", "aaa......sss", ".aa......ss.", ".aaa....sss.", "..aaaassss..", "....ssss...."],
+  glossary: ["............", ".cccc..cccc.", "cwwwwccwwwwc", "cwsswccwsswc", "cwwwwccwwwwc", "cwsswccwsswc", "cwwwwccwwwwc", "cwsswccwsswc", "cwwwwccwwwwc", ".cccccccccc.", "............", "............"],
+  differences: ["............", ".gg.........", ".gg.........", ".gg....r....", ".gg...r.aa..", ".gg..r..aa..", ".gg.r...aa..", ".ggr....aa..", ".gg.....aa..", ".gg.....aa..", ".ssssssssss.", "............"],
+};
+const rows = MAPS[name] ?? MAPS.dashboard;
+const px = rows.flatMap((row, y) => [...row].map((ch, x) => (ch === "." ? null : { x, y, f: C[ch] }))).filter(Boolean) as { x: number; y: number; f: string }[];
+---
+<svg class="pixel-icon" width={size} height={size} viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+  {px.map((p) => <rect x={p.x} y={p.y} width="1.02" height="1.02" fill={p.f} />)}
+</svg>

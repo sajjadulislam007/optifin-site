@@ -1,33 +1,65 @@
 ---
-// Inner-page hero: dark band with glow, eyebrow, title and lead, plus a live
-// background scene and a particle title (heroScene.ts).
-import { sceneForPath } from "../scripts/motion/heroScenes";
-// scene: background scene name (heroScenes.ts); by default chosen from the URL.
-interface Props { eyebrow?: string; title: string; lead?: string; center?: boolean; scene?: string }
-const { eyebrow, title, lead, center = false, scene = sceneForPath(Astro.url.pathname) } = Astro.props;
+// Inner-page hero, Apple-style: a quiet dark band with large type on the left
+// and a small picture of the page's topic on the right (BannerVisual). Centred
+// banners (pricing, 404) put the picture under the text. Entrances are CSS only
+// (motion.css .enter and the visual's own animations), so banners cost no
+// JavaScript and appear as soon as the page paints.
+import BannerVisual from "./BannerVisual.astro";
+interface Props { eyebrow?: string; title: string; lead?: string; center?: boolean; visual?: string | false }
+
+// Which picture a banner shows, by its URL.
+function visualForPath(path: string): string {
+  const table: [RegExp, string][] = [
+    [/^\/features\/profit-dashboard\//, "dashboard"],
+    [/^\/features\/costs\//, "costs"],
+    [/^\/features\/orders-and-products\//, "orders"],
+    [/^\/features\/customers\//, "customers"],
+    [/^\/features\/marketing\//, "growth"],
+    [/^\/features\/alerts-and-delivery\//, "alerts"],
+    [/^\/features\/reports\//, "reports"],
+    [/^\/features\/action-center\//, "actions"],
+    [/^\/features\/simulator\//, "simulator"],
+    [/^\/features\/$/, "features"],
+    [/^\/pricing\//, "pricing"],
+    [/^\/integrations\//, "integrations"],
+    [/^\/tools\//, "calc"],
+    [/^\/guides\//, "guides"],
+    [/^\/support\//, "support"],
+    [/^\/(privacy|terms|security)\//, "legal"],
+    [/^\/changelog\//, "changelog"],
+    [/^\/coming-soon\//, "roadmap"],
+  ];
+  for (const [re, name] of table) if (re.test(path)) return name;
+  return "";
+}
+const { eyebrow, title, lead, center = false, visual = visualForPath(Astro.url.pathname) } = Astro.props;
 ---
-<section class:list={["page-hero", { center }]} data-scene={scene}>
+<section class:list={["page-hero", { center, "has-visual": !!visual }]}>
   <div class="glow" aria-hidden="true"></div>
-  <div class="container inner">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1 class="display page-title" data-particle-title>{title}</h1>
-    {lead && <p class="lead" data-reveal>{lead}</p>}
-    <slot />
+  <div class="container hero-grid">
+    <div class="inner">
+      {eyebrow && <p class="eyebrow enter">{eyebrow}</p>}
+      <h1 class="display page-title enter" style="--d:1">{title}</h1>
+      {lead && <p class="lead enter" style="--d:2">{lead}</p>}
+      <div class="enter slot" style="--d:3"><slot /></div>
+    </div>
+    {visual && <BannerVisual kind={visual} />}
   </div>
 </section>
 
-<script>
-  import { initHeroScene } from "../scripts/motion/heroScene";
-  document.querySelectorAll<HTMLElement>(".page-hero[data-scene]").forEach((root) => {
-    initHeroScene({ root, scene: root.dataset.scene });
-  });
-</script>
-
 <style>
-  .page-hero { position: relative; overflow: hidden; background: var(--navy-900); color: #fff; padding: 150px 0 clamp(64px, 9vw, 110px); margin-top: -76px; }
-  .glow { position: absolute; width: 900px; height: 900px; right: -260px; top: -380px; border-radius: 50%; background: radial-gradient(circle, rgb(37 99 235 / 0.35), transparent 62%); }
-  .inner { position: relative; display: grid; gap: 22px; max-width: 900px; margin-left: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+  .page-hero { position: relative; overflow: hidden; background: var(--navy-950); color: #f5f5f7; padding: 140px 0 clamp(64px, 8vw, 110px); margin-top: -64px; }
+  .glow { position: absolute; inset: -40% -20% auto auto; width: 70vw; height: 70vw; max-width: 1100px; max-height: 1100px; border-radius: 50%;
+    background: radial-gradient(circle, rgb(37 99 235 / 0.28), rgb(45 212 191 / 0.06) 45%, transparent 68%); pointer-events: none; }
+  .hero-grid { position: relative; display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .has-visual:not(.center) .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .inner { display: grid; gap: 22px; max-width: 980px; }
   .center .inner { margin-inline: auto; text-align: center; justify-items: center; }
-  .page-title { font-size: clamp(40px, 6vw, 76px); }
-  .lead { color: #b8c4d6; max-width: 62ch; }
+  .page-title { font-size: clamp(42px, 6.6vw, 84px); }
+  .has-visual:not(.center) .page-title { font-size: clamp(40px, 5.2vw, 68px); }
+  .lead { color: #a1a1a6; max-width: 40ch; }
+  .slot:empty { display: none; }
+  @media (max-width: 900px) {
+    .has-visual:not(.center) .hero-grid { grid-template-columns: 1fr; }
+  }
 </style>

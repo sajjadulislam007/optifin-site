@@ -26,14 +26,25 @@ const inProduct = ["/features/", "/coming-soon/"].some((p) => path.startsWith(p)
       <ResourcesMenu variant="desktop" current={inResources} />
     </nav>
     <div class="actions">
+      <div class="theme-menu" data-theme-menu data-choice="auto">
+        <button class="tm-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme" data-tm-button>
+          <span class="tm-ico" data-ico="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg></span>
+          <span class="tm-ico" data-ico="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg></span>
+          <span class="tm-ico" data-ico="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8.5 20h7M12 16.5V20" /></svg></span>
+        </button>
+        <div class="tm-pop" role="menu" aria-label="Theme" hidden data-tm-pop>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="light"><span class="tm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg></span>Light<svg class="tm-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="dark"><span class="tm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg></span>Dark<svg class="tm-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="auto"><span class="tm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8.5 20h7M12 16.5V20" /></svg></span>Auto<svg class="tm-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+        </div>
+      </div>
       <a class="btn btn--primary btn--sm" href={installUrl("header")}>Install on Shopify</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div id="mobile-nav" data-lenis-prevent class="mobile-nav" hidden>
+  <div id="mobile-nav" class="mobile-nav" hidden>
     <nav class="container" aria-label="Mobile">
       <ProductMenu variant="mobile" />
       <SolutionsMenu variant="mobile" />
@@ -51,12 +62,9 @@ const inProduct = ["/features/", "/coming-soon/"].some((p) => path.startsWith(p)
     color: var(--ink);
   }
   .site-header[data-tone="dark"] { color: #fff; }
-  .site-header.is-stuck { background: rgb(255 255 255 / 0.82); color: var(--ink); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; transition: height 0.3s; }
-  .is-stuck .bar { height: 64px; }
-  .scroll-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-  .is-stuck .scroll-progress { opacity: 1; }
-  .scroll-progress span { display: block; height: 100%; background: var(--brand-gradient); transform: scaleX(var(--progress, 0)); transform-origin: left; }
+  .site-header.is-stuck { background: var(--glass); color: var(--ink); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; transition: height 0.3s; }
+  .is-stuck .bar { height: 52px; }
   .brand { display: inline-flex; text-decoration: none; }
   .brand-dark { display: none; }
   /* data-over is the tone of whatever is under the bar: the page tone at the top, then the section being scrolled past. */
@@ -65,18 +73,44 @@ const inProduct = ["/features/", "/coming-soon/"].some((p) => path.startsWith(p)
   .site-header.is-stuck[data-over="dark"] { background: rgb(7 21 41 / 0.74); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / 0.08); }
   .nav { display: flex; align-items: center; gap: 6px; }
   .nav a {
-    padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15.5px;
+    padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 400; font-size: 14px;
     color: inherit; opacity: 0.82; transition: opacity 0.2s, background 0.2s;
   }
   .nav a:hover, .nav a[aria-current="page"] { opacity: 1; background: rgb(127 127 127 / 0.12); }
   .actions { display: flex; align-items: center; gap: 12px; }
+  .theme-menu { position: relative; }
+  .tm-button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; opacity: 0.85; transition: background 0.2s, opacity 0.2s; }
+  .tm-button:hover, .tm-button[aria-expanded="true"] { opacity: 1; background: rgb(127 127 127 / 0.16); }
+  .theme-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tm-ico { display: none; grid-area: 1 / 1; }
+  .theme-menu[data-choice="light"] .tm-ico[data-ico="light"],
+  .theme-menu[data-choice="dark"] .tm-ico[data-ico="dark"],
+  .theme-menu[data-choice="auto"] .tm-ico[data-ico="auto"] { display: block; }
+  .tm-pop {
+    position: absolute; right: 0; top: calc(100% + 10px); min-width: 168px; padding: 6px; z-index: 60;
+    background: var(--menu-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 20px 50px -18px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.08);
+    transform-origin: top right; animation: tm-in 0.18s var(--ease-out);
+  }
+  .tm-pop[hidden] { display: none; }
+  @keyframes tm-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+  .tm-pop button {
+    width: 100%; display: grid; grid-template-columns: 22px 1fr 18px; align-items: center; gap: 10px;
+    padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+  }
+  .tm-pop button:hover, .tm-pop button:focus-visible { background: var(--surface-2); outline: none; }
+  .tm-i { display: grid; place-items: center; color: var(--ink-muted); }
+  .tm-check { width: 16px; height: 16px; opacity: 0; color: var(--link); }
+  .tm-pop button[aria-checked="true"] .tm-check { opacity: 1; }
+  .tm-pop button[aria-checked="true"] .tm-i { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .tm-pop { animation: none; } }
   .menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 12px; position: relative; }
   .menu-toggle span { position: absolute; left: 12px; right: 12px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.3s; }
   .menu-toggle span:first-child { top: 17px; }
   .menu-toggle span:last-child { top: 25px; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .mobile-nav { max-height: calc(100dvh - 64px); overflow-y: auto; background: #fff; color: var(--ink); border-top: 1px solid var(--line); box-shadow: var(--shadow); }
+  .mobile-nav { max-height: calc(100dvh - 64px); overflow-y: auto; background: var(--menu-bg); color: var(--ink); border-top: 1px solid var(--line); box-shadow: var(--shadow); }
   .mobile-nav nav { display: grid; gap: 4px; padding-block: 16px 24px; }
   .mobile-nav a:not(.btn) { padding: 14px 4px; font-size: 18px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line); }
   .mobile-nav .btn { margin-top: 12px; }
@@ -101,19 +135,18 @@ const inProduct = ["/features/", "/coming-soon/"].some((p) => path.startsWith(p)
   const panel = document.getElementById("mobile-nav");
   const onScroll = () => {
     header?.classList.toggle("is-stuck", window.scrollY > 12);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    header?.style.setProperty("--progress", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
     updateOver();
   };
   // Tone under the bar: the page tone at the very top, light while the mobile
   // menu is open, otherwise whatever section is just below the bar.
-  const DARK = ".section--dark, .hero, .page-hero";
+  const DARK = ".section--dark, .hero, .page-hero, .ledger-scene, .zoom";
   let over = "";
   function updateOver() {
     if (!header) return;
     let next = header.dataset.tone || "light";
     const menuOpen = toggle?.getAttribute("aria-expanded") === "true";
-    if (menuOpen) next = "light";
+    if (document.documentElement.dataset.theme === "dark") next = "dark";
+    else if (menuOpen) next = "light";
     else if (window.scrollY > 12) {
       const probe = document.elementsFromPoint(window.innerWidth / 2, header.offsetHeight + 6).find((el) => !header.contains(el));
       next = probe?.closest(DARK) ? "dark" : "light";
@@ -122,6 +155,58 @@ const inProduct = ["/features/", "/coming-soon/"].some((p) => path.startsWith(p)
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  // Theme picker: the same storage as the docs, so the choice follows you there.
+  const menu = document.querySelector<HTMLElement>("[data-theme-menu]");
+  const tmButton = menu?.querySelector<HTMLButtonElement>("[data-tm-button]");
+  const tmPop = menu?.querySelector<HTMLElement>("[data-tm-pop]");
+  const items = Array.from(menu?.querySelectorAll<HTMLButtonElement>("[data-value]") ?? []);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const stored = () => { try { return localStorage.getItem("starlight-theme") || ""; } catch { return ""; } };
+  const labels: Record<string, string> = { light: "Light", dark: "Dark", auto: "Auto" };
+  const apply = (choice: string) => {
+    const dark = choice === "dark" || (choice !== "light" && media.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const key = choice || "auto";
+    if (menu) menu.dataset.choice = key;
+    tmButton?.setAttribute("aria-label", `Theme: ${labels[key]}`);
+    items.forEach((it) => it.setAttribute("aria-checked", String(it.dataset.value === key)));
+    over = "";
+    updateOver();
+  };
+  const openMenu = (focusFirst = false) => {
+    if (!tmPop || !tmButton) return;
+    tmPop.hidden = false;
+    tmButton.setAttribute("aria-expanded", "true");
+    const current = items.find((it) => it.getAttribute("aria-checked") === "true") ?? items[0];
+    if (focusFirst) current?.focus();
+  };
+  const closeMenu = (refocus = false) => {
+    if (!tmPop || !tmButton || tmPop.hidden) return;
+    tmPop.hidden = true;
+    tmButton.setAttribute("aria-expanded", "false");
+    if (refocus) tmButton.focus();
+  };
+  tmButton?.addEventListener("click", () => (tmPop?.hidden ? openMenu() : closeMenu()));
+  tmButton?.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); openMenu(true); } });
+  items.forEach((it, i) => {
+    it.addEventListener("click", () => {
+      const v = it.dataset.value === "auto" ? "" : it.dataset.value!;
+      try { v ? localStorage.setItem("starlight-theme", v) : localStorage.removeItem("starlight-theme"); } catch {}
+      apply(v);
+      closeMenu(true);
+    });
+    it.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); }
+      if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+      if (e.key === "Tab") closeMenu();
+    });
+  });
+  document.addEventListener("click", (e) => { if (menu && !menu.contains(e.target as Node)) closeMenu(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(true); });
+  apply(stored());
+  media.addEventListener("change", () => { if (!stored()) apply(""); });
+
   toggle?.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", String(open));

@@ -23,12 +23,12 @@ from the installed package and docs.astro.build.
 - `compressHTML` defaults to `'jsx'`: whitespace between inline elements is
   removed. Write `{" "}` between adjacent inline elements
   (`<strong>a</strong>{" "}<em>b</em>`), especially inside headings that
-  SplitText animates.
+  scripts split or animate.
 - `<script>` and `<style>` render in source order.
 
 ## Scripts
 - A plain `<script>` (no attributes) is bundled as a module, deduplicated per
-  page, and can `import` npm packages (gsap). Adding any attribute or
+  page, and can `import` npm packages. Adding any attribute or
   `is:inline` disables processing.
 - Module scripts are deferred, so the DOM is ready; call init directly. The
   site does not use `ClientRouter`, so `astro:page-load` is not needed.

@@ -24,14 +24,14 @@ const segments = [
 <section class="section section--dark playground" aria-labelledby="play-title" data-playground
   data-revenue={revenue} data-base={JSON.stringify(base)}>
   <div class="container play-grid">
-    <div class="play-copy" data-reveal="head">
+    <div class="play-copy" data-reveal>
       <p class="eyebrow">Profit simulator</p>
       <h2 id="play-title" class="h2">Test a decision before you make it.</h2>
       <p class="lead">Move the sliders and watch your profit change. In Optifin the simulator does this with your own store's numbers, then you can plan the quarter around it.</p>
       <a class="link-arrow" href="/features/simulator/">See the profit simulator <Icon name="arrow" size={16} /></a>
     </div>
 
-    <div class="panel card" data-spotlight style="--spot: 94 234 212">
+    <div class="panel card">
       <div class="result">
         <div class="result-main">
           <span class="result-label">Net profit</span>
@@ -77,7 +77,6 @@ const segments = [
 </section>
 
 <script>
-  import { gsap } from "gsap";
 
   const root = document.querySelector<HTMLElement>("[data-playground]");
   if (root) {
@@ -100,6 +99,19 @@ const segments = [
     const statusEl = $("[data-status]");
     const reset = $<HTMLButtonElement>("[data-reset]");
     const shown = { v: baseProfit };
+    // Small ease-out count towards the new figure (no animation library).
+    let tween = 0;
+    const countTo = (to: number) => {
+      cancelAnimationFrame(tween);
+      const from = shown.v, t0 = performance.now(), dur = 500;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+        shown.v = from + (to - from) * e;
+        profitEl.textContent = fmt(shown.v);
+        if (t < 1) tween = requestAnimationFrame(step);
+      };
+      tween = requestAnimationFrame(step);
+    };
 
     const fill = (el: HTMLInputElement) => {
       const min = Number(el.min), max = Number(el.max);
@@ -131,7 +143,7 @@ const segments = [
       profitEl.classList.toggle("is-loss", profit < 0);
 
       if (reduce) profitEl.textContent = fmt(profit);
-      else gsap.to(shown, { v: profit, duration: 0.5, ease: "power3.out", overwrite: true, onUpdate: () => { profitEl.textContent = fmt(shown.v); } });
+      else countTo(profit);
 
       reset.hidden = !(delta !== 0 || Number(inputs.ads.value) !== base.ads);
       Object.values(inputs).forEach(fill);

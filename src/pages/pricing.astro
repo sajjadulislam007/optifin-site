@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import { PLANS, installUrl, launched } from "../data/site";
+import { PLANS, TRIAL_NOTE, installUrl, launched } from "../data/site";
 
 const rows: [string, string, string, string][] = [
   ["Eligible orders included", "100 per cycle", "500", "2,000"],
@@ -56,11 +56,12 @@ const schema = [{
   <section class="plans-wrap">
     <div class="container plans" data-reveal-group>
       {PLANS.map((p) => (
-        <article data-spotlight class:list={["plan card", { featured: p.featured }]}>
+        <article class:list={["plan card", { featured: p.featured }]}>
           {p.featured && <span class="badge badge--soon flag">Most popular</span>}
           <h2 class="h3">{p.name}</h2>
           <p class="price"><span class="tabular">{p.priceLabel}</span>{p.price > 0 && <small>/month base</small>}</p>
           <p class="note">{p.note}</p>
+          {p.price > 0 && <p class="trial">14-day free trial of the plan fee</p>}
           <a class:list={["btn", p.featured ? "btn--primary" : "btn--ghost"]} href={installUrl(`pricing-${p.key}`)}>Install on Shopify</a>
           <ul>{p.highlights.map((h) => <li><Icon name="check" size={16} /> {h}</li>)}</ul>
         </article>
@@ -78,7 +79,7 @@ const schema = [{
         </table>
       </div>
       <p class="small muted fine">
-        Prices in USD. An eligible order is a Shopify order Optifin processes in the billing cycle. Usage charges never exceed the plan's maximum.
+        {TRIAL_NOTE} Prices in USD. An eligible order is a Shopify order Optifin processes in the billing cycle. Usage charges never exceed the plan's maximum.
         Features marked coming soon on this site are not included in any plan yet.
       </p>
     </div>
@@ -86,15 +87,16 @@ const schema = [{
 </BaseLayout>
 
 <style>
-  .plans-wrap { background: linear-gradient(var(--navy-900) 0 40%, var(--surface) 40%); padding-bottom: 20px; }
+  .plans-wrap { background: linear-gradient(var(--navy-950) 0 40%, var(--surface) 40%); padding-bottom: 20px; }
+  .trial { font-size: 14px; font-weight: 600; color: var(--brand-600); }
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .plan { padding: 34px; display: grid; gap: 16px; align-content: start; position: relative; box-shadow: var(--shadow); }
   .plan.featured { border: 2px solid transparent;
-    background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--a, 0deg), #2dd4bf, #2563eb, #3b82f6, #2dd4bf) border-box; }
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a, 0deg), #2dd4bf, #2563eb, #3b82f6, #2dd4bf) border-box; }
   @property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
   @media (prefers-reduced-motion: no-preference) { .plan.featured { animation: plan-spin 9s linear infinite; } }
   @keyframes plan-spin { to { --a: 360deg; } }
-  .flag { position: absolute; top: -13px; left: 30px; background: #eaf2ff; }
+  .flag { position: absolute; top: -13px; left: 30px; background: var(--chip); }
   .price { font-family: var(--font-display); font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
   .price small { font-size: 15px; color: var(--ink-muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
   .note { color: var(--ink-soft); font-size: 14.5px; min-height: 3.2em; }

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import PixelLost from "../components/PixelLost.astro";
 ---
-<BaseLayout title="Page not found | Optifin" description="This page does not exist." noindex headerTone="dark">
-  <PageHero eyebrow="404" title="This page took a loss." lead="It does not exist, or it moved. Try one of these instead." center>
+<BaseLayout title="Page not found | Optifin" description="This page does not exist or has moved. Find Optifin's features, pricing, guides and documentation from here." noindex headerTone="dark">
+  <PageHero eyebrow="404" title="This page took a loss." lead="It does not exist, or it moved. Try one of these instead." center visual={false}>
+    <PixelLost />
     <div class="links">
       <a class="btn btn--primary" href="/">Home</a>
       <a class="btn btn--ghost" href="/docs/">Docs</a>

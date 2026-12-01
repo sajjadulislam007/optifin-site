@@ -1,0 +1,419 @@
+---
+// The picture on the right of each inner-page banner: a small, glassy
+// composition matched to the page (dashboard cards, a cost waterfall, an order
+// feed...). Plain HTML and SVG animated with CSS only: an entrance, and at most
+// one gentle loop. No JavaScript, so banners stay instant. Decorative
+// (aria-hidden); figures are illustrative sample values. Reduced motion: shown
+// finished and still.
+import Icon from "./Icon.astro";
+interface Props { kind: string }
+const { kind } = Astro.props;
+// Waterfall: revenue, five costs, profit (shares of revenue, adds up to 1).
+const wf = [
+  { l: "Revenue", top: 1, bot: 0, c: "blue" },
+  { l: "COGS", top: 1, bot: 0.67, c: "coral" },
+  { l: "Ads", top: 0.67, bot: 0.585, c: "coral" },
+  { l: "Ship", top: 0.585, bot: 0.49, c: "coral" },
+  { l: "Ops", top: 0.49, bot: 0.418, c: "coral" },
+  { l: "Fees", top: 0.418, bot: 0.386, c: "coral" },
+  { l: "Profit", top: 0.386, bot: 0, c: "green" },
+];
+const heat = Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 - r }, (_, c) => (c === 0 ? 1 : 0.78 * Math.pow(0.82, c))));
+const spark = "M0 34 C 12 30, 18 36, 28 26 S 46 22, 56 24 S 74 12, 86 16 S 104 6, 120 4";
+const spark2 = "M0 30 C 14 32, 20 24, 32 26 S 50 18, 62 22 S 80 14, 92 15 S 108 10, 120 8";
+---
+<div class={`bv bv--${kind}`} aria-hidden="true">
+  {kind === "dashboard" && (
+    <>
+      <div class="bv-card bv-in" style="left:0;top:14%;width:60%;--d:0">
+        <p class="bv-label">Net profit</p>
+        <p class="bv-num">$5,608</p>
+        <svg class="bv-spark bv-draw" viewBox="0 0 120 40" preserveAspectRatio="none"><path pathLength="1" d={spark} /></svg>
+        <span class="bv-chip bv-chip--blue">Based on 93% of product costs</span>
+      </div>
+      <div class="bv-card bv-in bv-float" style="right:0;top:0;width:44%;--d:1">
+        <p class="bv-label">Net margin</p>
+        <p class="bv-num">38.4%</p>
+        <div class="bv-meter"><span style="--w:.62"></span></div>
+      </div>
+      <div class="bv-card bv-in" style="right:2%;bottom:2%;width:54%;--d:2">
+        <p class="bv-label">Revenue</p>
+        <p class="bv-num">$14,592 <span class="bv-chip">+1.8%</span></p>
+        <svg class="bv-spark bv-draw" viewBox="0 0 120 40" preserveAspectRatio="none"><path pathLength="1" d={spark2} /></svg>
+      </div>
+    </>
+  )}
+
+  {kind === "costs" && (
+    <div class="bv-card bv-in bv-fill" style="--d:0">
+      <p class="bv-label">Revenue to net profit</p>
+      <div class="bv-wf">
+        {wf.map((b, i) => (
+          <div class="bv-wf-col">
+            <div class="bv-wf-track">
+              <span class={`bv-wf-bar bv-${b.c} bv-grow`} style={`bottom:${b.bot * 100}%;height:${(b.top - b.bot) * 100}%;--d:${i + 1}`}></span>
+            </div>
+            <span class="bv-wf-l">{b.l}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === "orders" && (
+    <>
+      <div class="bv-card bv-in bv-fill-top" style="--d:0">
+        <p class="bv-label">Orders · profit per order</p>
+        {[["#1048", "3 items", "+$48.20", ""], ["#1047", "1 item", "+$12.90", ""], ["#1046", "2 items", "−$6.10", "coral"], ["#1045", "4 items", "+$71.35", ""]].map(([id, it, v, c], i) => (
+          <div class="bv-row bv-in" style={`--d:${i + 1}`}>
+            <span class="bv-mono">{id}</span><span class="bv-muted">{it}</span>
+            <span class={`bv-chip ${c ? "bv-chip--coral" : ""}`}>{v}</span>
+          </div>
+        ))}
+      </div>
+      <div class="bv-card bv-in bv-float" style="right:-2%;bottom:0;width:46%;--d:5">
+        <p class="bv-label">Best product by profit</p>
+        <p class="bv-num">41% <span class="bv-small">margin</span></p>
+        <div class="bv-meter"><span style="--w:.41"></span></div>
+      </div>
+    </>
+  )}
+
+  {kind === "customers" && (
+    <>
+      <div class="bv-card bv-in" style="left:0;top:4%;width:74%;--d:0">
+        <p class="bv-label">Cohort retention</p>
+        <div class="bv-heat">
+          {heat.map((row, r) => (
+            <div class="bv-heat-row">
+              {row.map((v, c) => <span style={`--v:${v.toFixed(2)};--d:${(r + c) * 0.5 + 1}`} class={c === 0 ? "first" : ""}></span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="bv-card bv-in bv-float" style="right:0;bottom:4%;width:44%;--d:4">
+        <p class="bv-label">Lifetime value on profit</p>
+        <p class="bv-num">$184</p>
+        <span class="bv-chip">LTV:CAC 3.1×</span>
+      </div>
+    </>
+  )}
+
+  {kind === "alerts" && (
+    <>
+      <div class="bv-card bv-in" style="left:0;bottom:0;width:78%;--d:0">
+        <p class="bv-label">Net profit, daily</p>
+        <svg class="bv-monitor" viewBox="0 0 200 70" preserveAspectRatio="none">
+          <rect x="0" y="0" width="200" height="16" class="bv-band" />
+          <path class="bv-th" d="M0 16H200" />
+          <path class="bv-draw-line" pathLength="1" d="M0 46 L20 40 L40 44 L60 34 L80 38 L100 30 L120 36 L140 26 L160 32 L178 12 L200 22" />
+          <circle class="bv-ping" cx="178" cy="12" r="4" />
+          <circle class="bv-dot" cx="178" cy="12" r="3" />
+        </svg>
+      </div>
+      {[["amber", "Shipping cost spike", "Up 24% against your usual week"], ["coral", "Product costs missing", "23 sold units have no cost"], ["green", "Daily profit digest sent", "Net profit and what changed"]].map(([c, t, s], i) => (
+        <div class="bv-card bv-note bv-in" style={`right:0;top:${i * 19}%;width:66%;--d:${i * 2 + 2}`}>
+          <span class={`bv-led bv-${c}`}></span>
+          <div><p class="bv-t">{t}</p><p class="bv-muted">{s}</p></div>
+        </div>
+      ))}
+    </>
+  )}
+
+  {kind === "reports" && (
+    <>
+      <div class="bv-card bv-in bv-fill-top" style="--d:0">
+        <p class="bv-label">Profit and Loss</p>
+        {[["Gross sales", 0.92, ""], ["Discounts", 0.18, "coral"], ["Refunds", 0.12, "coral"], ["Product costs", 0.4, "coral"], ["Shipping and fees", 0.2, "coral"], ["Net profit", 0.38, "green"]].map(([l, w, c], i) => (
+          <div class={`bv-pl bv-in ${i === 5 ? "total" : ""}`} style={`--d:${i + 1}`}>
+            <span>{l}</span><span class={`bv-pl-bar bv-${c || "pale"}`} style={`--w:${w}`}></span>
+          </div>
+        ))}
+      </div>
+      <div class="bv-pills bv-in" style="--d:8"><span>CSV</span><span>Excel</span><span>PDF</span></div>
+    </>
+  )}
+
+  {kind === "actions" && (
+    <div class="bv-card bv-in bv-fill-top" style="--d:0">
+      <p class="bv-label">To do · ranked by impact</p>
+      {[["coral", "Add costs for 23 sold units", true], ["amber", "Review shipping cost rules", true], ["amber", "Compare totals with Shopify", false], ["blue", "Add missing exchange rates", false]].map(([c, t, done], i) => (
+        <div class="bv-task bv-in" style={`--d:${i + 1}`}>
+          <span class={`bv-led bv-${c}`}></span><span class="bv-t">{t}</span>
+          <svg class={`bv-check ${done ? "done" : ""}`} style={`--d:${i * 3 + 6}`} viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path pathLength="1" d="M7.5 12.5l3 3 6-6.5" /></svg>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {kind === "simulator" && (
+    <div class="bv-card bv-in bv-fill" style="--d:0">
+      <p class="bv-label">Profit by scenario</p>
+      <svg class="bv-sim" viewBox="0 0 200 110" preserveAspectRatio="none">
+        <path class="bv-be" d="M0 62H200" />
+        <path class="bv-curve best" pathLength="1" d="M0 100 C 60 86, 120 40, 200 8" />
+        <path class="bv-curve base" pathLength="1" d="M0 100 C 70 90, 130 60, 200 32" />
+        <path class="bv-curve down" pathLength="1" d="M0 100 C 80 96, 140 84, 200 70" />
+      </svg>
+      <div class="bv-legend"><span class="best">Best</span><span class="base">Base</span><span class="down">Downside</span><span class="be">Break-even</span></div>
+      <div class="bv-slider"><span class="bv-muted">Ad spend</span><div class="bv-track"><span class="bv-knob"></span></div></div>
+    </div>
+  )}
+
+  {kind === "growth" && (
+    <div class="bv-card bv-in bv-fill" style="--d:0">
+      <p class="bv-label">Profit after ads</p>
+      <div class="bv-bars">
+        {[0.32, 0.4, 0.37, 0.5, 0.56, 0.52, 0.66, 0.74, 0.7, 0.86].map((v, i) => <span class="bv-grow" style={`height:${v * 100}%;--d:${i * 0.6 + 1}`}></span>)}
+      </div>
+    </div>
+  )}
+
+  {kind === "pricing" && (
+    <div class="bv-tiers">
+      {[["Starter", "Free", 0.55], ["Growth", "$19.99", 0.72], ["Scale", "$49.99", 0.84]].map(([n, p, f], i) => (
+        <div class="bv-card bv-tier bv-in" style={`--d:${i + 1}`}>
+          <p class="bv-label">{n}</p><p class="bv-num">{p}</p>
+          <div class="bv-meter"><span style={`--w:${f}`}></span><i></i></div>
+          <p class="bv-muted">Hard maximum</p>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {kind === "integrations" && (
+    <>
+      <svg class="bv-links" viewBox="0 0 400 320" preserveAspectRatio="none">
+        <path pathLength="1" class="live" d="M200 160 C 150 120, 110 90, 70 70" />
+        <path pathLength="1" d="M200 160 C 250 120, 290 90, 330 70" />
+        <path pathLength="1" d="M200 160 C 150 200, 110 230, 70 250" />
+        <path pathLength="1" d="M200 160 C 250 200, 290 230, 330 250" />
+      </svg>
+      <div class="bv-hub bv-in" style="--d:0"><Icon name="chart" size={30} /></div>
+      {[["Shopify", "Connected", "left:2%;top:12%", ""], ["Meta Ads", "Coming soon", "right:2%;top:12%", "soon"], ["Google Ads", "Coming soon", "left:2%;bottom:12%", "soon"], ["TikTok Ads", "Coming soon", "right:2%;bottom:12%", "soon"]].map(([n, s, pos, c], i) => (
+        <div class="bv-card bv-node bv-in" style={`${pos};--d:${i + 1}`}>
+          <p class="bv-t">{n}</p><span class={`bv-chip ${c ? "bv-chip--blue" : ""}`}>{s}</span>
+        </div>
+      ))}
+    </>
+  )}
+
+  {kind === "calc" && (
+    <div class="bv-card bv-in bv-fill-top" style="--d:0">
+      <p class="bv-label">Calculator</p>
+      <div class="bv-inputs">
+        <div class="bv-input bv-in" style="--d:1"><span class="bv-muted">Price</span><span>$40.00</span></div>
+        <div class="bv-input bv-in" style="--d:2"><span class="bv-muted">Product cost</span><span>$14.00</span></div>
+        <div class="bv-input bv-in" style="--d:3"><span class="bv-muted">Fees and shipping</span><span>$6.40</span></div>
+      </div>
+      <div class="bv-result bv-in" style="--d:4"><span class="bv-label">Margin</span><span class="bv-big">49%</span></div>
+    </div>
+  )}
+
+  {kind === "guides" && (
+    <>
+      {[["Guide", "How to calculate true profit on Shopify", "8 min read"], ["Guide", "Break-even ROAS, with formula and examples", "6 min read"], ["Guide", "How to track COGS in Shopify", "7 min read"]].map(([k, t, m], i) => (
+        <div class="bv-card bv-article bv-in" style={`left:${i * 9}%;top:${i * 24}%;width:76%;--d:${i}`}>
+          <span class="bv-chip bv-chip--blue">{k}</span><p class="bv-t">{t}</p><p class="bv-muted">{m}</p>
+        </div>
+      ))}
+    </>
+  )}
+
+  {kind === "support" && (
+    <div class="bv-chat">
+      <div class="bv-bubble me bv-in" style="--d:0">Why is my profit different from Shopify's report?</div>
+      <div class="bv-bubble bv-in" style="--d:2">Shopify reports sales. Optifin subtracts the costs Shopify doesn't track, and shows every difference.</div>
+      <div class="bv-bubble me bv-in" style="--d:4">Got it, thanks!</div>
+      <div class="bv-typing bv-in" style="--d:5"><span></span><span></span><span></span></div>
+    </div>
+  )}
+
+  {kind === "legal" && (
+    <div class="bv-card bv-in bv-fill-top" style="--d:0">
+      <div class="bv-shield"><Icon name="shield" size={34} /></div>
+      {["Read-only access to your store", "Every store's data kept separate", "No customer names or emails stored on purpose", "Uninstalling removes access at once"].map((t, i) => (
+        <div class="bv-task bv-in" style={`--d:${i + 1}`}>
+          <svg class="bv-check done" style={`--d:${i * 2 + 3}`} viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path pathLength="1" d="M7.5 12.5l3 3 6-6.5" /></svg>
+          <span class="bv-t">{t}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {(kind === "changelog" || kind === "roadmap") && (
+    <div class="bv-card bv-in bv-fill-top" style="--d:0">
+      <p class="bv-label">{kind === "roadmap" ? "Roadmap" : "Changelog"}</p>
+      <div class="bv-timeline">
+        {(kind === "roadmap"
+          ? [["Live", "Profit dashboard, costs and reports", "green"], ["Next", "Meta Ads and Google Ads", "blue"], ["Next", "Google Sheets sync", "blue"], ["Later", "TikTok Ads and more ad platforms", "pale"]]
+          : [["Version 1", "Profit dashboard with coverage", "green"], ["Version 1", "Data health checklist", "green"], ["Version 1", "Likely profit range", "green"], ["Version 1", "Profit digest and alerts", "green"]]
+        ).map(([k, t, c], i) => (
+          <div class="bv-tl bv-in" style={`--d:${i + 1}`}>
+            <span class={`bv-led bv-${c}`}></span>
+            <div><p class="bv-muted">{k}</p><p class="bv-t">{t}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === "features" && (
+    <div class="bv-grid">
+      {[["chart", "Dashboard"], ["coins", "Costs"], ["box", "Orders"], ["users", "Customers"], ["bell", "Alerts"], ["doc", "Reports"], ["shield", "Action Center"], ["sliders", "Simulator"]].map(([ic, l], i) => (
+        <div class="bv-card bv-tile bv-in" style={`--d:${i}`}><Icon name={ic} size={24} /><span>{l}</span></div>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .bv { position: relative; width: 100%; max-width: 540px; aspect-ratio: 5 / 4; justify-self: end; color: #f5f5f7; font-size: 13px; letter-spacing: -0.01em; }
+  .bv-card {
+    position: absolute; padding: 16px 18px; border-radius: 18px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+    border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  }
+  .bv-fill { inset: 6% 0 6% 0; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+  .bv-fill-top { left: 0; right: 0; top: 0; display: grid; gap: 10px; }
+  .bv-label { margin: 0 0 4px; font-size: 12px; color: #a1a1a6; font-weight: 500; }
+  .bv-num { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; display: flex; align-items: center; gap: 8px; }
+  .bv-small { font-size: 13px; font-weight: 500; color: #a1a1a6; letter-spacing: 0; }
+  .bv-muted { margin: 0; color: #a1a1a6; font-size: 12px; }
+  .bv-t { margin: 0; font-weight: 600; font-size: 13.5px; }
+  .bv-mono { font-variant-numeric: tabular-nums; color: #d2d2d7; }
+  .bv-chip { display: inline-flex; align-items: center; justify-self: start; width: max-content; font-size: 11px; font-weight: 600; letter-spacing: 0; padding: 3px 8px; border-radius: 99px; background: rgb(61 220 151 / 0.15); color: #6ee7b7; }
+  .bv-chip--coral { background: rgb(248 113 113 / 0.16); color: #fca5a5; }
+  .bv-chip--blue { background: rgb(59 130 246 / 0.2); color: #93c5fd; }
+  .bv-spark { display: block; width: 100%; height: 44px; margin: 8px 0; overflow: visible; }
+  .bv-spark path { fill: none; stroke: #5eead4; stroke-width: 1.4; stroke-linecap: round; }
+  .bv-meter { position: relative; height: 6px; border-radius: 99px; background: rgb(255 255 255 / 0.1); margin-top: 10px; }
+  .bv-meter span { position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 100%); border-radius: inherit; background: linear-gradient(90deg, #2dd4bf, #3b82f6); transform-origin: left; }
+  .bv-meter i { position: absolute; left: 86%; top: -4px; bottom: -4px; width: 2px; background: #fbbf24; border-radius: 2px; }
+  .bv-blue { background: linear-gradient(#60a5fa, #2563eb); }
+  .bv-coral { background: linear-gradient(#fca5a5, #ef4444); }
+  .bv-green { background: linear-gradient(#6ee7b7, #10b981); }
+  .bv-amber { background: #fbbf24; }
+  .bv-pale { background: rgb(255 255 255 / 0.35); }
+  .bv-led { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .bv-led.bv-coral { background: #f87171; } .bv-led.bv-green { background: #34d399; } .bv-led.bv-blue { background: #60a5fa; }
+
+  /* waterfall */
+  .bv-wf { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; min-height: 0; }
+  .bv-wf-col { display: grid; grid-template-rows: 1fr auto; gap: 8px; height: 100%; }
+  .bv-wf-track { position: relative; }
+  .bv-wf-bar { position: absolute; left: 0; right: 0; border-radius: 5px; }
+  .bv-wf-l { font-size: 10.5px; color: #a1a1a6; text-align: center; }
+  /* rows */
+  .bv-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / 0.08); }
+  /* heatmap */
+  .bv-heat { display: grid; gap: 4px; margin-top: 6px; }
+  .bv-heat-row { display: flex; gap: 4px; }
+  .bv-heat-row span { width: 13%; aspect-ratio: 1; border-radius: 5px; background: rgb(56 189 248 / calc(var(--v) * 0.8)); }
+  .bv-heat-row span.first { background: rgb(45 212 191 / 0.85); }
+  /* alerts */
+  .bv-monitor { width: 100%; height: 110px; display: block; overflow: visible; }
+  .bv-band { fill: rgb(251 191 36 / 0.08); }
+  .bv-th { stroke: rgb(251 191 36 / 0.6); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+  .bv-draw-line { fill: none; stroke: #93c5fd; stroke-width: 1.4; stroke-linejoin: round; }
+  .bv-dot { fill: #fbbf24; }
+  .bv-ping { fill: none; stroke: #fbbf24; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+  .bv-note { display: flex; gap: 12px; align-items: center; padding: 12px 14px; }
+  .bv-note .bv-led { width: 10px; height: 10px; }
+  /* reports */
+  .bv-pl { display: grid; grid-template-columns: 1fr 45%; align-items: center; gap: 12px; padding: 7px 0; border-top: 1px solid rgb(255 255 255 / 0.07); color: #d2d2d7; }
+  .bv-pl.total { font-weight: 700; color: #fff; border-top-color: rgb(255 255 255 / 0.2); }
+  .bv-pl-bar { height: 6px; border-radius: 99px; width: calc(var(--w) * 100%); justify-self: end; transform-origin: right; }
+  .bv-pills { position: absolute; right: 0; bottom: 4%; display: flex; gap: 8px; }
+  .bv-pills span { padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.12); font-weight: 600; font-size: 12px; }
+  /* tasks */
+  .bv-task { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .bv-check { width: 22px; height: 22px; }
+  .bv-check circle { fill: none; stroke: rgb(255 255 255 / 0.3); stroke-width: 1.6; }
+  .bv-check path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .bv-check.done circle { fill: rgb(45 212 191 / 0.9); stroke: transparent; }
+  .bv-check.done path { stroke-dashoffset: 0; }
+  .bv-shield { color: #5eead4; margin-bottom: 4px; }
+  .bv--legal .bv-task { grid-template-columns: auto 1fr; }
+  /* simulator */
+  .bv-sim { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+  .bv-be { stroke: rgb(251 191 36 / 0.7); stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+  .bv-curve { fill: none; stroke-width: 1.8; stroke-linecap: round; }
+  .bv-curve.best { stroke: #2dd4bf; } .bv-curve.base { stroke: #60a5fa; } .bv-curve.down { stroke: #f87171; }
+  .bv-legend { display: flex; gap: 14px; font-size: 11.5px; color: #a1a1a6; }
+  .bv-legend span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .bv-legend .best::before { background: #2dd4bf; } .bv-legend .base::before { background: #60a5fa; } .bv-legend .down::before { background: #f87171; } .bv-legend .be::before { background: #fbbf24; }
+  .bv-slider { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+  .bv-track { position: relative; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.15); }
+  .bv-knob { position: absolute; top: 50%; left: 40%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(59 130 246 / 0.35); }
+  /* growth bars */
+  .bv-bars { display: flex; align-items: end; gap: 8px; height: 100%; }
+  .bv-bars span { flex: 1; border-radius: 5px 5px 2px 2px; background: linear-gradient(#7dd3fc, #2563eb); }
+  /* pricing */
+  .bv--pricing { aspect-ratio: auto; max-width: 640px; justify-self: center; }
+  .bv-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .bv-tier { position: relative; text-align: left; }
+  /* integrations */
+  .bv-links { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bv-links path { fill: none; stroke: rgb(255 255 255 / 0.18); stroke-width: 1.5; stroke-dasharray: 0.02 0.02; vector-effect: non-scaling-stroke; }
+  .bv-links path.live { stroke: #2dd4bf; stroke-dasharray: none; }
+  .bv-hub { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 22px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #2dd4bf, #2563eb); box-shadow: 0 0 0 10px rgb(45 212 191 / 0.12), 0 20px 50px -15px rgb(37 99 235 / 0.7); }
+  .bv-node { width: 38%; display: grid; gap: 6px; padding: 12px 14px; }
+  /* calculator */
+  .bv-inputs { display: grid; gap: 8px; }
+  .bv-input { display: flex; justify-content: space-between; padding: 11px 14px; border-radius: 12px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.1); font-variant-numeric: tabular-nums; }
+  .bv-result { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .bv-big { font-size: 40px; font-weight: 700; letter-spacing: -0.04em; color: #5eead4; }
+  /* guides */
+  .bv-article { display: grid; gap: 8px; }
+  /* chat */
+  .bv-chat { position: absolute; inset: 4% 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .bv-bubble { max-width: 78%; padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.1); font-size: 14px; line-height: 1.4; }
+  .bv-bubble.me { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: #2563eb; border-color: transparent; }
+  .bv-typing { display: flex; gap: 5px; padding: 12px 16px; border-radius: 18px; background: rgb(255 255 255 / 0.1); width: max-content; }
+  .bv-typing span { width: 6px; height: 6px; border-radius: 50%; background: #a1a1a6; }
+  /* timeline */
+  .bv-timeline { display: grid; gap: 4px; position: relative; }
+  .bv-tl { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 8px 0; }
+  .bv-tl .bv-led { width: 10px; height: 10px; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.06); }
+  .bv-led.bv-pale { background: rgb(255 255 255 / 0.4); }
+  /* features grid */
+  .bv-grid { position: absolute; inset: 6% 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-content: center; }
+  .bv-tile { position: relative; display: grid; justify-items: center; gap: 10px; padding: 18px 8px; text-align: center; font-weight: 600; font-size: 12px; color: #d2d2d7; }
+  .bv-tile :global(svg) { color: #5eead4; }
+
+  /* motion: an entrance, then at most one gentle loop */
+  @media (prefers-reduced-motion: no-preference) {
+    .bv-in { animation: bv-in 0.9s var(--ease-out) both; animation-delay: calc(0.35s + var(--d, 0) * 0.12s); }
+    .bv-float { animation: bv-in 0.9s var(--ease-out) both, bv-float 6s ease-in-out 1.6s infinite alternate; animation-delay: calc(0.35s + var(--d, 0) * 0.12s), 1.6s; }
+    .bv-grow { transform-origin: bottom; animation: bv-grow 0.9s var(--ease-out) both; animation-delay: calc(0.5s + var(--d, 0) * 0.12s); }
+    .bv-draw path, .bv-draw-line, .bv-curve { stroke-dasharray: 1; animation: bv-draw 1.8s ease-out both; animation-delay: 0.8s; }
+    .bv-curve.base { animation-delay: 1s; } .bv-curve.down { animation-delay: 1.2s; }
+    .bv-meter span, .bv-pl-bar { animation: bv-width 1.2s var(--ease-out) both; animation-delay: 1s; }
+    .bv-heat-row span { animation: bv-cell 0.6s var(--ease-out) both; animation-delay: calc(0.4s + var(--d) * 0.08s); }
+    .bv-check.done circle { animation: bv-fill 0.4s ease-out both; animation-delay: calc(0.3s + var(--d) * 0.12s); }
+    .bv-check.done path { stroke-dashoffset: 1; animation: bv-tick 0.5s ease-out forwards; animation-delay: calc(0.45s + var(--d) * 0.12s); }
+    .bv-ping { animation: bv-ping 2.4s ease-out 2.2s infinite; }
+    .bv-knob { animation: bv-slide 5s ease-in-out 1.6s infinite alternate; }
+    .bv-links path:not(.live) { animation: bv-dash 3s linear infinite; }
+    .bv-typing span { animation: bv-blink 1.2s ease-in-out infinite; }
+    .bv-typing span:nth-child(2) { animation-delay: 0.2s; } .bv-typing span:nth-child(3) { animation-delay: 0.4s; }
+  }
+  @keyframes bv-in { from { opacity: 0; transform: translateY(22px) scale(0.97); } }
+  @keyframes bv-float { to { transform: translateY(-8px); } }
+  @keyframes bv-grow { from { transform: scaleY(0); } }
+  @keyframes bv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes bv-width { from { transform: scaleX(0); } }
+  @keyframes bv-cell { from { opacity: 0; transform: scale(0.6); } }
+  @keyframes bv-fill { from { fill: transparent; } }
+  @keyframes bv-tick { to { stroke-dashoffset: 0; } }
+  @keyframes bv-ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(4); opacity: 0; } }
+  @keyframes bv-slide { from { left: 22%; } to { left: 78%; } }
+  @keyframes bv-dash { to { stroke-dashoffset: -0.2; } }
+  @keyframes bv-blink { 50% { opacity: 0.3; } }
+
+  @media (max-width: 900px) { .bv { max-width: 460px; justify-self: start; } .bv--pricing { justify-self: center; } }
+  @media (max-width: 520px) { .bv { font-size: 12px; } .bv-num { font-size: 22px; } .bv-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } .bv-tile span { display: none; } }
+</style>

@@ -1,12 +1,16 @@
 # 08. Tech Stack and Build
 
+> Update 2026-12-01: GSAP, ScrollTrigger, SplitText and Lenis were removed to keep
+> the site fast (Apple-style motion with CSS and `src/scripts/motion/scroll.ts`).
+> Where this plan says GSAP, read the current rules in `.claude/skills/motion/SKILL.md`.
+
 ## Stack (all free)
 
 | Layer | Choice | Why |
 |---|---|---|
 | Framework | **Astro** (latest stable) | Static HTML by default: fastest pages and best SEO |
 | Docs | **Starlight** (Astro docs theme) | Sidebar, search (Pagefind), dark mode, i18n-ready |
-| Animation | **GSAP** + ScrollTrigger, SplitText, Flip | Free for commercial use; smooth, precise scroll scenes |
+| Animation | CSS transitions + `scroll.ts` (IntersectionObserver, one passive scroll listener) | Fast: about 4 KB of JS per page; GSAP removed 2026-12-01 |
 | Interactive islands | React (only where needed: calculators, pricing toggle) | Small, hydrated on demand |
 | Styling | Plain CSS with design tokens (CSS custom properties) | No framework lock-in; tiny CSS |
 | Content | Markdown/MDX in content collections | Guides, docs and changelog as files |
