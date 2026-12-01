@@ -10,7 +10,7 @@ Planning source: `plan/06-seo-strategy.md` and `plan/01-brand-and-messaging.md`.
 ## Every page
 - Unique `<title>` (<= 60 chars) and meta description (<= 155 chars) via
   `BaseLayout` props; one `<h1>`; logical heading order.
-- Canonical URL from `Astro.site`; Open Graph image (default `/og.png`).
+- Canonical URL from `Astro.site`; Open Graph image (default `/og-image.png`).
 - JSON-LD: `Organization` + `WebSite` sitewide; `SoftwareApplication` on the
   landing and pricing pages (offers must equal the App Store prices);
   `FAQPage` where an FAQ is shown; `BreadcrumbList` on nested pages;

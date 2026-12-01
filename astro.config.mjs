@@ -17,8 +17,14 @@ export default defineConfig({
       customCss: ["./src/styles/docs-fonts.css", "./src/styles/tokens.css", "./src/styles/starlight.css"],
       social: [{ icon: "email", label: "Email support", href: "mailto:support@optifin.app" }],
       head: [
-        { tag: "meta", attrs: { property: "og:image", content: "https://www.optifin.app/og.png" } },
+        { tag: "meta", attrs: { property: "og:image", content: "https://www.optifin.app/og-image.png" } },
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://www.optifin.app/og-image.png" } },
+        { tag: "meta", attrs: { property: "og:image:type", content: "image/png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Optifin: your true Shopify profit, with nothing hidden." } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
       ],
       components: {
         SocialIcons: "./src/components/docs/DocsLinks.astro",

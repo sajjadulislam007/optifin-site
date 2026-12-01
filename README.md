@@ -19,7 +19,7 @@ animation library). Deployed to the Contabo server by Jenkins (`ops/`).
 ```
 plan/                     Planning docs (brand, sitemap, SEO, screenshots...)
 .claude/skills/           Project-only skills: astro, motion, starlight, SEO/claims
-public/                   favicon, og.png, robots.txt, _headers
+public/                   favicon, apple-touch-icon.png, og-image.png, robots.txt, _headers
 src/data/site.ts          Single source of facts: features, coming soon, plans, FAQ
 src/pages/                Marketing pages (home, features, pricing, tools, legal...)
 src/content/docs/docs/    Documentation (Starlight) served at /docs
