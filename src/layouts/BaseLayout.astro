@@ -68,7 +68,16 @@ const jsonLd = [...sitewide, ...crumbs, ...schema];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      // Theme: the same saved choice as the docs (light, dark, or empty = Auto).
+      (function () {
+        var t = "";
+        try { t = localStorage.getItem("starlight-theme") || ""; } catch (e) {}
+        var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
@@ -79,8 +88,8 @@ const jsonLd = [...sitewide, ...crumbs, ...schema];
     </main>
     <Footer />
     <script>
-      import { initReveals } from "../scripts/motion/reveal";
-      initReveals();
+      import { initMotion } from "../scripts/motion/scroll";
+      initMotion();
     </script>
   </body>
 </html>

@@ -1,0 +1,146 @@
+---
+// "Get the highlights", Apple-style: large rounded tiles that slide sideways,
+// advance on their own every few seconds, and show their progress in a pill
+// of dots with a play/pause button. Native horizontal scrolling with snap
+// points, so touch, trackpad and keyboard all work; the script only moves to
+// the next tile and keeps the dots in step. Autoplay stops on hover, focus,
+// manual scrolling, when the gallery is off screen, and under reduced motion.
+import Screen from "./Screen.astro";
+// fit "card": a cropped section (one dashboard card) shown framed and centred,
+// instead of a full page running off the bottom of the tile.
+interface Item { title: string; screen: string; alt: string; href: string; fit?: "card" }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<div class="hl" data-gallery>
+  <ul class="hl-track" data-gallery-track>
+    {items.map((it, i) => (
+      <li class="hl-item" data-gallery-item aria-label={`${i + 1} of ${items.length}`}>
+        <a class="hl-tile" href={it.href}>
+          <p class="hl-title">{it.title}</p>
+          <div class:list={["hl-shot", { "hl-shot--card": it.fit === "card" }]}>
+            <Screen name={it.screen} alt={it.alt} sizes="(max-width: 900px) 90vw, 880px" bare={it.fit !== "card"} />
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="hl-controls">
+    <div class="hl-dots" role="tablist" aria-label="Highlights">
+      {items.map((it, i) => (
+        <button class="hl-dot" type="button" role="tab" aria-label={`Show highlight ${i + 1}: ${it.title}`} data-gallery-dot={i}><span></span></button>
+      ))}
+    </div>
+    <button class="hl-play" type="button" aria-label="Pause highlights" data-gallery-play>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const DURATION = 6000; // ms per tile
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-gallery-track]")!;
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-gallery-item]"));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-dot]"));
+    const play = root.querySelector<HTMLButtonElement>("[data-gallery-play]")!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0, playing = !reduce, visible = false, hovering = false, elapsed = 0, last = 0, raf = 0;
+
+    const setActive = (i: number) => {
+      current = i;
+      dots.forEach((d, k) => { d.classList.toggle("is-active", k === i); d.setAttribute("aria-selected", String(k === i)); });
+      items.forEach((it, k) => it.classList.toggle("is-current", k === i));
+    };
+    const goTo = (i: number, smooth = true) => {
+      const it = items[(i + items.length) % items.length];
+      track.scrollTo({ left: it.offsetLeft - track.offsetLeft - (track.clientWidth - it.clientWidth) / 2, behavior: smooth && !reduce ? "smooth" : "auto" });
+      setActive((i + items.length) % items.length);
+      elapsed = 0;
+    };
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      root.classList.toggle("is-paused", !on);
+      play.setAttribute("aria-label", on ? "Pause highlights" : "Play highlights");
+    };
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? now - last : 0;
+      last = now;
+      if (!playing || !visible || hovering) return;
+      elapsed += dt;
+      root.style.setProperty("--progress", String(Math.min(1, elapsed / DURATION)));
+      if (elapsed >= DURATION) goTo(current + 1);
+    };
+
+    dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
+    play.addEventListener("click", () => setPlaying(!playing));
+    root.addEventListener("pointerenter", () => (hovering = true));
+    root.addEventListener("pointerleave", () => (hovering = false));
+    root.addEventListener("focusin", () => (hovering = true));
+    root.addEventListener("focusout", () => (hovering = false));
+    // Keep the dots in step when people scroll the row themselves.
+    let st: number | undefined;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(st);
+      st = window.setTimeout(() => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, dist = Infinity;
+        items.forEach((it, k) => { const c = it.offsetLeft - track.offsetLeft + it.clientWidth / 2; const d = Math.abs(c - mid); if (d < dist) { dist = d; best = k; } });
+        if (best !== current) { setActive(best); elapsed = 0; }
+      }, 120);
+    }, { passive: true });
+    new IntersectionObserver((e) => {
+      visible = e[0]?.isIntersecting ?? false;
+      if (visible && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }, { threshold: 0.4 }).observe(root);
+
+    setActive(0);
+    setPlaying(playing);
+    if (reduce) play.hidden = true;
+  });
+</script>
+
+<style>
+  .hl { --progress: 0; position: relative; }
+  .hl-track {
+    list-style: none; margin: 0; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 8px max(var(--gutter), calc((100vw - 980px) / 2)) 28px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .hl-track::-webkit-scrollbar { display: none; }
+  .hl-item { flex: none; width: min(880px, 86vw); scroll-snap-align: center; opacity: 0.45; transition: opacity 0.6s var(--ease-out); }
+  .hl-item.is-current { opacity: 1; }
+  .hl-tile {
+    display: grid; grid-template-rows: auto 1fr; height: clamp(440px, 52vw, 620px); text-decoration: none; color: inherit;
+    border-radius: var(--radius-xl); background: var(--surface-raised); overflow: hidden; padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px) 0;
+  }
+  .hl-title { font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; max-width: 22ch; }
+  .hl-shot { align-self: end; margin-top: 28px; transform: translateY(4%); transition: transform 0.8s var(--ease-out); }
+  .hl-item.is-current .hl-shot { transform: none; }
+  .hl-shot :global(.screen) { border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px -20px rgb(0 0 0 / 0.25); max-height: 420px; }
+  .hl-shot :global(.screen img) { object-fit: cover; object-position: top left; max-height: 420px; }
+  .hl-shot--card { align-self: center; margin: 24px 0 clamp(28px, 4vw, 52px); }
+  .hl-shot--card :global(.screen) { border-radius: 18px; box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.3); max-height: none; }
+  .hl-shot--card :global(.screen img) { object-fit: contain; max-height: none; }
+  .hl-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
+  .hl-dots { display: flex; gap: 10px; padding: 14px 20px; border-radius: 999px; background: var(--ctrl-bg); backdrop-filter: blur(12px); }
+  .hl-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--ctrl-dot); cursor: pointer; overflow: hidden; transition: width 0.4s var(--ease-out), background 0.3s; }
+  .hl-dot.is-active { width: 48px; background: var(--ctrl-dot-track); }
+  .hl-dot span { display: block; height: 100%; width: 100%; background: var(--ctrl-dot-fill); transform: scaleX(0); transform-origin: left; }
+  .hl-dot.is-active span { transform: scaleX(var(--progress)); }
+  .is-paused .hl-dot.is-active span { transform: scaleX(1); }
+  .hl-play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--ctrl-bg); backdrop-filter: blur(12px); color: var(--ctrl-ink); display: grid; place-items: center; cursor: pointer; }
+  .hl-play svg { width: 18px; height: 18px; }
+  .hl-play .i-play { display: none; }
+  .is-paused .hl-play .i-play { display: block; }
+  .is-paused .hl-play .i-pause { display: none; }
+  @media (prefers-reduced-motion: reduce) { .hl-item { opacity: 1; } .hl-shot { transform: none; } }
+  @media (max-width: 700px) {
+    .hl-tile { height: 100%; padding: 26px 22px 0; }
+    .hl-shot { margin-top: 22px; }
+    .hl-shot:not(.hl-shot--card) :global(.screen), .hl-shot:not(.hl-shot--card) :global(.screen img) { max-height: 240px; }
+    .hl-shot--card { margin-bottom: 24px; }
+  }
+</style>

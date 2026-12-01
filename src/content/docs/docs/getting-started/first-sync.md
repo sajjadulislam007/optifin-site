@@ -13,6 +13,7 @@ Small stores finish in minutes. Stores with many years of orders can take longer
 
 ## While the sync runs
 
+- Until the first import has produced data, the dashboard shows a setup screen with the number of orders imported so far and three steps: connected, importing and calculating. It shows a time estimate only when Optifin has enough evidence for one. You do not need to press anything, and you can leave; the import carries on in the background. You can add product costs while you wait. If the import fails, the screen offers a retry and a link to Data health.
 - Pages show what has been imported so far.
 - Numbers for a period that is still syncing are marked, and comparisons for that period are **paused** so a half-imported month is never compared with a complete one.
 

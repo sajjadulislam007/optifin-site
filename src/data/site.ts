@@ -319,6 +319,14 @@ export const PLANS = [
   },
 ];
 
+// 14-day free trial (owner decision 2026-11-28, app module 23 and the App Store
+// listing): it covers the plan fee of the first paid plan only. Order charges
+// above the included amount can still apply during the trial. Keep this wording
+// in step with the listing.
+export const TRIAL_DAYS = 14;
+export const TRIAL_NOTE =
+  "Growth and Scale start with a 14-day free trial of the plan fee on your first paid plan. Charges for orders above the included amount can still apply during the trial, up to the plan's maximum bill.";
+
 export const FAQ = [
   { q: "Does Optifin work inside Shopify?", a: "Yes. You install it from the Shopify App Store and use it inside your Shopify admin. There is no separate account or login." },
   { q: "Where do my costs come from?", a: "Product costs can come from Shopify's cost per item, a CSV import or manual entry. Shipping, payment fees and your own operating costs are added with simple rules." },

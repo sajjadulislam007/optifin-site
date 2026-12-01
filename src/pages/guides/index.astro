@@ -51,6 +51,6 @@ const guides = (await getCollection("guides")).sort((a, b) => b.data.published.g
   .guide.lead .h3 { font-size: clamp(26px, 3vw, 36px); }
   .meta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--brand-700); font-size: 15px; }
   .guide.lead .meta { color: var(--brand-400); }
-  .tool { background: linear-gradient(160deg, #eef6ff, #fff 60%); }
+  .tool { background: var(--soft-gradient); }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .guide.lead { grid-column: auto; } }
 </style>

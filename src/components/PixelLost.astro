@@ -1,0 +1,84 @@
+---
+// 404 only: a small pixel-art "lost order", a parcel with a question mark,
+// floating among pixel stars. The one playful place on the site; everything
+// else uses the line icons. Drawn as an SVG of square pixels (crisp edges),
+// animated with stepped CSS so it moves like an old game sprite.
+// Reduced motion: still.
+const P: Record<string, string> = {
+  K: "#0b1730", // outline
+  T: "#f1c98a", // lid
+  B: "#d9a45e", // box
+  S: "#b07b3c", // shade
+  W: "#f8ecd1", // tape
+  L: "#ffffff", // label
+  N: "#2563eb", // label ink
+  Q: "#5eead4", // question mark
+};
+const box = [
+  "KKKKKKKKKKKKKKKKKKKK",
+  "KTTTTTTTTWWTTTTTTTTK",
+  "KTTTTTTTTWWTTTTTTTTK",
+  "KKKKKKKKKKKKKKKKKKKK",
+  "KBBBBBBBBWWBBBBBBBSK",
+  "KBBLLLLLBWWBBBBBBBSK",
+  "KBBLNNNLBWWBBBBBBBSK",
+  "KBBLLLLLBWWBBBBBBBSK",
+  "KBBLNNLLBWWBBBBBBBSK",
+  "KBBLLLLLBWWBBBBBBBSK",
+  "KBBBBBBBBWWBBBBBBBSK",
+  "KBBBBBBBBWWBBBBBBBSK",
+  "KSSSSSSSSWWSSSSSSSSK",
+  "KKKKKKKKKKKKKKKKKKKK",
+];
+const q = [
+  ".QQQ.",
+  "Q...Q",
+  "....Q",
+  "...Q.",
+  "..Q..",
+  ".....",
+  "..Q..",
+];
+const pixels = (rows: string[], ox: number, oy: number) =>
+  rows.flatMap((row, y) => [...row].map((c, x) => (c === "." ? null : { x: ox + x, y: oy + y, fill: P[c] }))).filter(Boolean) as { x: number; y: number; fill: string }[];
+const boxPx = pixels(box, 6, 10);
+const qPx = pixels(q, 13.5, 1);
+const stars = [
+  { x: 2, y: 4, d: 0 }, { x: 29, y: 3, d: 1 }, { x: 31, y: 14, d: 2 }, { x: 1, y: 18, d: 3 }, { x: 26, y: 22, d: 1.5 }, { x: 4, y: 25, d: 2.5 },
+];
+---
+<figure class="pixel-lost" aria-hidden="true">
+  <svg viewBox="0 0 32 30" shape-rendering="crispEdges">
+    <g class="pl-stars">
+      {stars.map((s) => (
+        <g class="pl-star" style={`--d:${s.d}`}>
+          <rect x={s.x} y={s.y} width="1" height="1" fill="#93c5fd" />
+          <rect x={s.x - 1} y={s.y} width="1" height="1" fill="#3b82f6" opacity="0.6" />
+          <rect x={s.x + 1} y={s.y} width="1" height="1" fill="#3b82f6" opacity="0.6" />
+          <rect x={s.x} y={s.y - 1} width="1" height="1" fill="#3b82f6" opacity="0.6" />
+          <rect x={s.x} y={s.y + 1} width="1" height="1" fill="#3b82f6" opacity="0.6" />
+        </g>
+      ))}
+    </g>
+    <g class="pl-q">{qPx.map((p) => <rect x={p.x} y={p.y} width="1" height="1" fill={p.fill} />)}</g>
+    <g class="pl-box">{boxPx.map((p) => <rect x={p.x} y={p.y} width="1.02" height="1.02" fill={p.fill} />)}</g>
+    <g class="pl-shadow"><rect x="9" y="27" width="14" height="1" fill="#000" opacity="0.35" /><rect x="11" y="28" width="10" height="1" fill="#000" opacity="0.2" /></g>
+  </svg>
+  <figcaption>Order #404 · Lost in transit</figcaption>
+</figure>
+
+<style>
+  .pixel-lost { margin: 8px auto 6px; display: grid; justify-items: center; gap: 10px; }
+  .pixel-lost svg { width: clamp(180px, 26vw, 260px); height: auto; image-rendering: pixelated; overflow: visible; }
+  .pixel-lost figcaption { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #5eead4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pl-box { animation: pl-bob 1.6s steps(2, jump-none) infinite alternate; }
+    .pl-q { animation: pl-bob 1.6s steps(2, jump-none) infinite alternate, pl-blink 2.4s steps(1) infinite; }
+    .pl-shadow { transform-box: fill-box; transform-origin: center; animation: pl-shadow 1.6s steps(2, jump-none) infinite alternate; }
+    .pl-star { animation: pl-twinkle 1.8s steps(1) infinite; animation-delay: calc(var(--d) * 0.4s); }
+  }
+  @keyframes pl-bob { to { transform: translateY(-1px); } }
+  @keyframes pl-blink { 0%, 70% { opacity: 1; } 71%, 85% { opacity: 0; } 86% { opacity: 1; } }
+  @keyframes pl-shadow { to { transform: scaleX(0.8); } }
+  @keyframes pl-twinkle { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+</style>

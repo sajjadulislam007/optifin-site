@@ -4,24 +4,25 @@ description: "Set up Optifin and get trusted profit numbers for your Shopify sto
 template: "doc"
 ---
 
-import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import PixelGrid from "../../../components/docs/PixelGrid.astro";
+import PixelCard from "../../../components/docs/PixelCard.astro";
 
 Optifin shows your real Shopify profit after product costs, fees, shipping, ads and operating costs, and tells you how complete every number is. These guides take you from install to trusted profit, then through every part of the app.
 
 ## Start here
 
-<CardGrid>
-  <LinkCard title="Install Optifin" href="/docs/getting-started/install/" description="Install from the Shopify App Store in a minute." />
-  <LinkCard title="Add your product costs" href="/docs/getting-started/add-product-costs/" description="The single most important step for accurate profit." />
-  <LinkCard title="Reach trusted profit" href="/docs/getting-started/trusted-profit/" description="Work through the readiness checklist." />
-  <LinkCard title="Tour the dashboard" href="/docs/getting-started/dashboard-tour/" description="Five minutes to know where everything is." />
-</CardGrid>
+<PixelGrid>
+  <PixelCard icon="install" title="Install Optifin" href="/docs/getting-started/install/" description="Install from the Shopify App Store in a minute." />
+  <PixelCard icon="costs" title="Add your product costs" href="/docs/getting-started/add-product-costs/" description="The single most important step for accurate profit." />
+  <PixelCard icon="trusted" title="Reach trusted profit" href="/docs/getting-started/trusted-profit/" description="Work through the readiness checklist." />
+  <PixelCard icon="dashboard" title="Tour the dashboard" href="/docs/getting-started/dashboard-tour/" description="Five minutes to know where everything is." />
+</PixelGrid>
 
 ## Understand your numbers
 
-<CardGrid>
-  <LinkCard title="How net profit is calculated" href="/docs/numbers/how-profit-is-calculated/" />
-  <LinkCard title="Coverage notes" href="/docs/numbers/coverage-and-badges/" />
-  <LinkCard title="Metric glossary" href="/docs/numbers/glossary/" />
-  <LinkCard title="Why Optifin differs from Shopify" href="/docs/numbers/differences-from-shopify/" />
-</CardGrid>
+<PixelGrid>
+  <PixelCard icon="calculator" title="How net profit is calculated" href="/docs/numbers/how-profit-is-calculated/" />
+  <PixelCard icon="coverage" title="Coverage notes" href="/docs/numbers/coverage-and-badges/" />
+  <PixelCard icon="glossary" title="Metric glossary" href="/docs/numbers/glossary/" />
+  <PixelCard icon="differences" title="Why Optifin differs from Shopify" href="/docs/numbers/differences-from-shopify/" />
+</PixelGrid>

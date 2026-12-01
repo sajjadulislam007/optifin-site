@@ -7,7 +7,7 @@ the brief to build the site.
 - **Website:** `https://optifin.app` (this project)
 - **Shopify app:** `https://app.optifin.app` (the existing app; moves from the
   root domain to this subdomain at deploy)
-- **Stack:** Astro + Starlight (docs) + GSAP (animation), hosted on
+- **Stack:** Astro + Starlight (docs) + CSS motion (no animation library), hosted on
   Cloudflare Pages. All free; only the domain renewal costs money.
 
 ## Files

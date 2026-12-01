@@ -1,7 +1,43 @@
-/* Elements are hidden for entrance animations only when JavaScript runs and
-   the visitor has not asked for reduced motion. Without JS or with reduced
-   motion everything is visible immediately. */
+/* Motion, Apple-style: fade and rise on entry, a few scroll-linked sections.
+   Elements are hidden for their entrance only when JavaScript runs and the
+   visitor has not asked for reduced motion; otherwise everything is visible
+   immediately. scripts/motion/scroll.ts adds .is-in and sets --p. */
+:root {
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-apple: cubic-bezier(0, 0, 0.5, 1);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal],
-  html.js [data-reveal-group] > * { visibility: hidden; }
+  html.js [data-reveal-group] > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  html.js [data-reveal].is-in,
+  html.js [data-reveal-group].is-in > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entrance for content already on screen when the page opens (heroes):
+   no JavaScript needed, so it runs as soon as the page paints. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter 1s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 120ms); }
+  @keyframes enter { from { opacity: 0; transform: translateY(24px); } }
+}
+
+/* Icons draw themselves in when their section is revealed (Icon.astro paths
+   are normalised to length 1). Icons elsewhere, and under reduced motion, just show. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] .icon path,
+  html.js [data-reveal-group] > * .icon path {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms + 250ms);
+  }
+  html.js [data-reveal].is-in .icon path,
+  html.js [data-reveal-group].is-in > * .icon path { stroke-dashoffset: 0; }
 }
