@@ -26,7 +26,6 @@ const faq: [string, string][] = [
   description="Free Shopify fees calculator: monthly plan cost, card processing and third-party transaction fees, as a total and as a share of your sales."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Shopify fees calculator", href: url }]}
   schema={toolSchema("Shopify Fees Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Shopify fees calculator" lead="Add up what Shopify and your payment provider take each month, and what it is per order." />
   <CalcLayout title="Shopify fees calculator">
@@ -57,7 +56,7 @@ const faq: [string, string][] = [
         <dt>Share of sales</dt><dd id="shareOut">—</dd>
         <dt>Per order</dt><dd id="perOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-fees")}>Include real fees in your profit</a>
+      <a class="btn cta" href={installUrl("tool-fees")}>Include real fees in your profit</a>
     </Fragment>
 
     <h2>How the fees add up</h2>

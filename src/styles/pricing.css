@@ -1,0 +1,45 @@
+/* Pricing page (redesign 2026-12), from experiments/looks/site.css. */
+.hero{text-align:center;padding:21vh 24px 0}
+h1{font-size:clamp(58px,12.4vw,212px);letter-spacing:-.06em;line-height:.92}
+.hero p.s{font-size:clamp(20px,1.7vw,25px);max-width:36ch;margin:36px auto 30px;line-height:1.4}
+.hero .a{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero .cap{margin-top:26px}
+.hows{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px;counter-reset:h}
+.hows li{border-top:1px solid var(--rule);padding-top:20px;counter-increment:h}
+.hows b{font-weight:550;font-size:26px;letter-spacing:-.035em}
+.hows b::before{content:counter(h) ". ";color:#4b9cf5}
+.hows p{color:var(--soft);margin-top:8px;max-width:38ch}
+.big3 b{font-size:clamp(28px,2.8vw,44px)}
+.ph1{padding-bottom:3vh}
+.ph1 h1{font-size:clamp(54px,9.5vw,164px)}
+.ph1 .s{margin-bottom:0}
+.plan{box-shadow:0 0 0 0 var(--b)}
+.plan.fit{box-shadow:0 0 0 3px var(--b)}
+.pick{background:var(--tile);border-radius:28px;padding:34px 40px;display:grid;grid-template-columns:1fr auto;gap:4px 30px;align-items:end;max-width:980px;margin:auto}
+.pick label{font-size:clamp(21px,2vw,30px);font-weight:550;letter-spacing:-.03em;line-height:1.15}
+.pick output{font-size:clamp(40px,5vw,78px);letter-spacing:-.045em;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+.pick input,.pick p{grid-column:1/-1}
+.pick p{font-size:20px}
+.cmp{width:100%;border-collapse:collapse;margin-top:60px;font-size:18px}
+.cmp th,.cmp td{border-bottom:1px solid var(--rule);padding:17px 14px;text-align:center;font-weight:500}
+.cmp tbody th{text-align:left;padding-left:0;width:38%}
+.cmp em{display:block;font-weight:450;color:var(--soft);font-size:16px}
+.cmp thead th{position:sticky;top:66px;background:var(--bg);z-index:3;font-size:24px;letter-spacing:-.03em;transition:background .6s}
+.cmp .g th{padding-top:54px;border-color:var(--fg)}
+.cmp h3{font-size:32px}
+.cmp td.pop1{background:var(--tile)}
+.cmp thead .pop1{color:var(--b)}
+.y svg{width:24px;fill:none;stroke:var(--b);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+@media(max-width:900px){.hero{padding:120px 20px 0}}
+@media(max-width:900px){.hows{grid-template-columns:1fr;gap:22px;margin-top:40px}.pick{padding:24px 20px}.cmp,.cmp tbody{display:block}.cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);padding:15px 0}.cmp th,.cmp td{border:0;padding:0}.cmp tbody th{grid-column:1/-1;width:auto;padding-bottom:10px}.cmp td{font-size:15px;padding:8px 2px}.cmp td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}.cmp .g th{padding-top:34px}}
+.hero{padding:clamp(130px,19vh,210px) 24px 0}
+.cmp{margin-top:var(--g)}
+.hows{margin-top:var(--g)}
+.cmp thead th{transition:none}
+/* The order slider: filled in blue from the left to the thumb. */
+#o-i{appearance:none;width:100%;height:38px;background:none;margin:0;cursor:grab;--f:50%;--z:0%}
+#o-i::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#257de0 var(--f),#d5d5d3 0)}
+#o-i::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#257de0 var(--f),#d5d5d3 0)}
+#o-i::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:8px solid #0b0b0b;box-shadow:0 3px 10px #0004;transition:border-width .2s}
+#o-i:active::-webkit-slider-thumb{border-width:4px}
+#o-i::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:8px solid #0b0b0b}

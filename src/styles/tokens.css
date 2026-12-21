@@ -1,110 +1,82 @@
-/* Optifin design tokens. Brand colours come from the logo: a teal → blue
-   gradient (#2DD4BF → #2563EB) on deep navy. Shared by the marketing pages
-   and Starlight (listed in customCss). Amber stays a status colour only. */
+/* Optifin design tokens (redesign 2026-12, from experiments/looks).
+   White page, near-black ink, one blue. Sections marked data-dk turn the page
+   black while they sit in the middle of the screen (.ink swaps the colours).
+   Shared by the marketing pages and Starlight (listed in customCss). */
 :root {
-  --navy-950: #050d1c;
-  --navy-900: #071529;
-  --navy-800: #0d1f3a;
-  --navy-700: #16304f;
-  --ink: #1d1d1f;
-  --ink-soft: #515154;
-  --ink-muted: #6e6e73;
-  --surface: #ffffff;
-  --surface-2: #f5f5f7;
-  --surface-3: #eef1f5;
-  --line: #e3e8ef;
-  --line-strong: #cfd6e0;
-  /* Theme-dependent surfaces (dark values below). */
-  --surface-raised: #ffffff;     /* tiles on a soft section */
-  --field-bg: #ffffff;           /* form inputs */
-  --menu-bg: #ffffff;            /* dropdowns, mobile menu */
-  --glass: rgb(255 255 255 / 0.82); /* stuck header on light */
-  --chip: #eaf2ff;               /* icon chips, small flags */
-  --soft-gradient: linear-gradient(160deg, #eef6ff, #fff 60%);
-  --featured-bg: #050d1c;        /* the highlighted plan tile */
-  --link: #2563eb;
-  --ctrl-bg: rgb(210 210 215 / 0.55);
-  --ctrl-ink: #1d1d1f;
-  --ctrl-dot: rgb(0 0 0 / 0.42);
-  --ctrl-dot-track: rgb(0 0 0 / 0.2);
-  --ctrl-dot-fill: rgb(0 0 0 / 0.6);
-
-  --brand-300: #5eead4;
-  --brand-400: #2dd4bf;
-  --brand-500: #3b82f6;
-  --brand-600: #2563eb;
-  --brand-700: #1d4ed8;
-  --brand-gradient: linear-gradient(135deg, #2dd4bf 0%, #3b82f6 55%, #2563eb 100%);
+  --b: #257de0;          /* the one accent */
+  --bg: #fff;
+  --fg: #0b0b0b;
+  --soft: #5c5c5c;
+  --tile: #f3f3f2;
+  --rule: #0000001f;
 
   --profit: #0f9f6e;
-  --loss: #d64545;
+  --loss: #c5280c;
   --amber-bg: #fff3c4;
   --amber-ink: #7a5300;
 
-  --font-display: "Inter Variable", "Inter", -apple-system, system-ui, sans-serif;
-  --font-body: "Inter Variable", "Inter", -apple-system, system-ui, sans-serif;
+  --font: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-ui: "Inter Variable", Inter, system-ui, sans-serif; /* app screens only */
+  --ease: cubic-bezier(.45, 0, .25, 1);
+  --wide: max(1520px, 76vw);
+  --pad: 44px;
+  --s: clamp(44px, 4.6vw, 84px); /* above and below a section */
+  --g: clamp(30px, 3vw, 54px);   /* between a heading and its content */
 
+  /* Older names, kept so every component reads the new colours. */
+  --ink: var(--fg);
+  --ink-soft: var(--soft);
+  --ink-muted: var(--soft);
+  --surface: var(--bg);
+  --surface-2: var(--tile);
+  --surface-3: var(--tile);
+  --surface-raised: var(--bg);
+  --line: var(--rule);
+  --line-strong: #0003;
+  --field-bg: var(--bg);
+  --menu-bg: var(--bg);
+  --chip: var(--tile);
+  --link: var(--b);
+  --brand-400: var(--b);
+  --brand-500: var(--b);
+  --brand-600: var(--b);
+  --brand-700: #1c64b8;
+  --font-display: var(--font);
+  --font-body: var(--font);
   --radius-sm: 10px;
-  --radius: 16px;
+  --radius: 18px;
   --radius-lg: 24px;
   --radius-xl: 28px;
-
-  --shadow-sm: 0 1px 2px rgb(7 21 41 / 0.06), 0 1px 1px rgb(7 21 41 / 0.04);
-  --shadow: 0 10px 30px -12px rgb(7 21 41 / 0.18), 0 2px 6px rgb(7 21 41 / 0.06);
-  --shadow-lg: 0 40px 80px -30px rgb(7 21 41 / 0.35), 0 12px 24px -12px rgb(7 21 41 / 0.18);
-  --shadow-glow: 0 30px 120px -20px rgb(37 99 235 / 0.45);
-
-  --container: 1200px;
-  --gutter: clamp(20px, 4vw, 40px);
-  --section: clamp(80px, 11vw, 160px);
+  --container: var(--wide);
+  --gutter: var(--pad);
+  --section: 16vh;
 }
-
-/* Dark theme for the marketing site. The choice lives in the same place as the
-   docs' (localStorage "starlight-theme": light, dark or empty for Auto) and is
-   applied as html[data-theme] before the page paints (BaseLayout). */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #f5f5f7;
-  --ink-soft: #b4b4bb;
-  --ink-muted: #8a8a93;
-  --surface: #070b14;
-  --surface-2: #0e1420;
-  --surface-3: #1a2232;
-  --surface-raised: #141b2a;
-  --line: #232c3d;
-  --line-strong: #334055;
-  --field-bg: #0e1420;
-  --menu-bg: #111827;
-  --glass: rgb(10 14 22 / 0.78);
-  --chip: #16233a;
-  --soft-gradient: linear-gradient(160deg, #0f1a2e, #0b1220 60%);
-  --featured-bg: #12213c;
-  --link: #2997ff;
-  --ctrl-bg: rgb(66 66 69 / 0.6);
-  --ctrl-ink: #f5f5f7;
-  --ctrl-dot: rgb(255 255 255 / 0.45);
-  --ctrl-dot-track: rgb(255 255 255 / 0.22);
-  --ctrl-dot-fill: rgb(255 255 255 / 0.75);
-  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+.ink {
+  --bg: #0a0a0a;
+  --fg: #fff;
+  --soft: #a6a6a6;
+  --tile: #191919;
+  --rule: #ffffff2b;
+  --line-strong: #fff4;
 }
-:root[data-theme="light"] { color-scheme: light; }
+@media (max-width: 900px) { :root { --pad: 22px; } }
 
-/* Starlight theme (its :root is dark, [data-theme='light'] is light). */
+/* Starlight (docs): same font and blue. Its :root is the dark theme and
+   [data-theme='light'] the light one; this file is unlayered, so values set
+   on plain :root win over Starlight's light theme too, hence the split. */
 :root {
-  --sl-font: var(--font-body);
-  --sl-color-accent-low: #0b2a5c;
-  --sl-color-accent: #3b82f6;
-  --sl-color-accent-high: #bfdbfe;
+  --sl-font: var(--font);
+  --sl-color-accent-low: #0d2a4d;
+  --sl-color-accent: #4b9cf5;
+  --sl-color-accent-high: #cfe3fb;
 }
-/* Navy surfaces for the dark theme only. This file is unlayered, so anything
-   set on plain :root beats Starlight's own light-theme colours; the light
-   theme must keep Starlight's white background and greys. */
 :root:not([data-theme="light"]) {
-  --sl-color-black: #050d1c;
-  --sl-color-gray-6: #0d1f3a;
+  --sl-color-black: #0a0a0a;
+  --sl-color-gray-6: #191919;
+  --sl-color-gray-5: #2a2a2a;
 }
 :root[data-theme="light"] {
-  --sl-color-accent-low: #dbeafe;
-  --sl-color-accent: #1d4ed8;
-  --sl-color-accent-high: #0b2a5c;
+  --sl-color-accent-low: #dcebfb;
+  --sl-color-accent: #1c64b8;
+  --sl-color-accent-high: #0d2a4d;
 }

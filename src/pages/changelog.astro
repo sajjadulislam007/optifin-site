@@ -1,7 +1,9 @@
 ---
 import ProseLayout from "../layouts/ProseLayout.astro";
 import { launched } from "../data/site";
-const ads = launched(["metaAds", "googleAds"]);
+const multiStore = launched(["multiStore"]);
+const sidekick = launched(["sidekick"]);
+const googleAds = launched(["googleAds"]);
 const delivery = ["Profit digest by email", "scheduled reports", launched(["googleSheets"]) && "Google Sheets"].filter(Boolean).join(", ");
 ---
 <ProseLayout
@@ -12,8 +14,19 @@ const delivery = ["Profit digest by email", "scheduled reports", launched(["goog
   lead="What shipped, and when."
   path="/changelog/"
 >
-  <h2>Version 1 (upcoming)</h2>
-  <p>The first public release of Optifin on the Shopify App Store.</p>
+  <h2>December 2026</h2>
+  <ul>
+    <li>New prices: Starter is free, Growth is $24.99, Scale is $59.99 and the new Plus plan is $129.99 a month. Every plan has every feature, there is no charge for extra orders, and yearly billing costs 10 months.</li>
+    {multiStore && <li>All your stores together: one total in one currency, rent and other shared costs split between stores, and 20% off every extra store.</li>}
+    {googleAds && <li>Google Ads in early access: spend, clicks and conversions by campaign, set against profit.</li>}
+    {sidekick && <li>Ask Shopify Sidekick about your profit, with a note when costs are still missing.</li>}
+    <li>To do: a short list of what only you can fix, with a bell on every page. News about your business sits beside it, and you choose what we tell you.</li>
+    <li>Bundle costs: a bundle's cost is built from the products inside it.</li>
+    <li>A faster first import.</li>
+  </ul>
+
+  <h2>Version 1</h2>
+  <p>The first public release of Optifin on the Shopify App Store, approved in December 2026.</p>
   <ul>
     <li>Profit dashboard with coverage on every number, executive briefing, performance trend, saved views, custom metrics and targets.</li>
     <li>Costs: effective-dated product costs, shipping, payment fees and custom costs.</li>
@@ -22,13 +35,12 @@ const delivery = ["Profit digest by email", "scheduled reports", launched(["goog
     <li>Discount and returns profitability.</li>
     <li>Profit and Loss report and custom reports.</li>
     <li>Profit simulator and profit planning.</li>
-    <li>Action Center and Data health page.</li>
+    <li>Data health and a list of what to fix.</li>
   </ul>
   <h3>Added before launch (November 2026)</h3>
   <ul>
     <li>Today so far: today against yesterday at the same time, at the top of the dashboard.</li>
     <li>Click any number to open the orders or products behind it.</li>
-    {ads && <li>Meta Ads and Google Ads, with a daily check that all ad spend was imported.</li>}
     <li>{delivery} and smart alerts. Critical problems are sent straight away instead of waiting for the next digest.</li>
     <li>Data health as one checklist: what is complete and what to fix next.</li>
     <li>Profit with missing costs is shown as a likely range, never as a final figure.</li>
@@ -40,7 +52,7 @@ const delivery = ["Profit digest by email", "scheduled reports", launched(["goog
     <li>Break-even ROAS and maximum ad cost per order for every product.</li>
     <li>Goals can be set from any KPI card, and a Refresh now button appears when Shopify data is more than six hours old.</li>
     <li>Gift card sales are kept out of revenue and profit until the card is spent.</li>
-    <li>Growth and Scale start with a 14-day free trial of the plan fee on your first paid plan.</li>
+    <li>Your first paid plan starts with a 14-day free trial.</li>
     <li>When Starter reaches its 100 orders, newer orders wait without changing what you have already seen, and reports and exports say they are partial.</li>
     <li>Profit and Loss rows built on incomplete costs carry a coverage note, in the app and in exports.</li>
     <li>A first-run screen shows your real import progress after install, so you know when your numbers are ready.</li>

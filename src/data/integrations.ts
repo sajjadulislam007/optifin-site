@@ -5,7 +5,7 @@
 // site.ts, so a missed gate turns them back into "Coming soon".
 import { LAUNCH } from "./site";
 
-export type IntegrationStatus = "live" | "soon";
+export type IntegrationStatus = "live" | "early" | "soon";
 
 export interface Integration {
   slug: string;
@@ -94,8 +94,8 @@ export const INTEGRATIONS: Integration[] = [
   {
     slug: "google-ads",
     name: "Google Ads",
-    status: LAUNCH.googleAds ? "live" : "soon",
-    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit Integration | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
+    status: LAUNCH.googleAds ? "early" : "soon",
+    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit (Early Access) | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
     description: LAUNCH.googleAds
       ? "Connect Google Ads to Optifin: read-only campaign, ad group and Shopping spend set against Shopify orders and costs."
       : "Coming soon to Optifin: read-only Google Ads campaign, ad group and Shopping spend set against Shopify orders and costs.",
@@ -146,7 +146,7 @@ export const INTEGRATIONS: Integration[] = [
 ];
 
 export const integrationUrl = (slug: string) => `/integrations/${slug}/`;
-export const STATUS_LABEL: Record<IntegrationStatus, string> = { live: "Available", soon: "Coming soon" };
+export const STATUS_LABEL: Record<IntegrationStatus, string> = { live: "Available", early: "Early access", soon: "Coming soon" };
 // Only items already on the Coming soon page (src/data/site.ts COMING_SOON).
 export const PLANNED = [
   { name: "Microsoft, Pinterest and Snapchat Ads", body: "More ad platforms set against profit." },

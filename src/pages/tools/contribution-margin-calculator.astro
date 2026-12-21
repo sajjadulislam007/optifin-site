@@ -17,7 +17,6 @@ const faq: [string, string][] = [
   description="Free contribution margin calculator for Shopify: subtract product cost, shipping, payment fees, returns and ads to see what each sale really leaves."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Contribution margin calculator", href: url }]}
   schema={toolSchema("Contribution Margin Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Contribution margin calculator" lead="See what your sales leave after every cost that grows with each order, before and after advertising." />
   <CalcLayout title="Contribution margin calculator">
@@ -38,7 +37,7 @@ const faq: [string, string][] = [
         <dt>Contribution after ads</dt><dd id="c2">—</dd>
         <dt>Kept from every $1 of revenue</dt><dd id="per">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-contribution")}>Track it for every order</a>
+      <a class="btn cta" href={installUrl("tool-contribution")}>Track it for every order</a>
     </Fragment>
 
     <h2>How contribution margin is calculated</h2>

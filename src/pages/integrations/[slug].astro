@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return INTEGRATIONS.map((integration) => ({ params: { slug: integration.slug }, props: { integration } }));
 }
 const { integration: i } = Astro.props as { integration: Integration };
-const live = i.status === "live";
+const live = i.status !== "soon";
 const others = INTEGRATIONS.filter((o) => o.slug !== i.slug);
 const schema = [{
   "@context": "https://schema.org", "@type": "FAQPage",
@@ -22,17 +22,21 @@ const notify = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`Tell m
   description={i.description}
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }, { name: i.name, href: integrationUrl(i.slug) }]}
   schema={schema}
-  headerTone="dark"
 >
   <PageHero eyebrow={`${i.name} integration`} title={i.headline} lead={i.lead}>
     <div class="hero-meta" data-reveal>
       <span class:list={["badge", live ? "badge--live" : "badge--soon"]}>{STATUS_LABEL[i.status]}</span>
       {live ? (
-        <a class="btn btn--primary" href={installUrl(`integration-${i.slug}`)}>Install on Shopify</a>
+        <a class="btn" href={installUrl(`integration-${i.slug}`)}>Install on Shopify</a>
       ) : (
-        <a class="btn btn--light" href={notify}>Tell me when it is ready</a>
+        <a class="btn btn--ghost" href={notify}>Tell me when it is ready</a>
       )}
     </div>
+    {i.status === "early" && (
+      <p class="status-note" data-reveal>
+        {i.name} is in early access. If sign-in does not work for your account, <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`${i.name} early access`)}`}>email us</a> and we will help.
+      </p>
+    )}
     {!live && (
       <p class="status-note" data-reveal>
         This connection is built and opens after launch, once {i.name}'s review is complete. It is not available yet.
@@ -91,9 +95,9 @@ const notify = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`Tell m
 
 <style>
   .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .badge--live { background: rgb(15 159 110 / 0.18); color: #6ee7b7; }
-  .hero-meta .badge--soon { background: rgb(45 212 191 / 0.14); color: var(--brand-300); }
-  .status-note { color: #b8c4d6; font-size: 15px; max-width: 62ch; }
+  .badge--live { background: #e3f4ec; color: #0a7a54; }
+    .status-note a { color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
+  .status-note { color: var(--soft); margin-top: 18px; font-size: 15px; max-width: 62ch; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
   .block { padding: 32px; display: grid; gap: 18px; }
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
@@ -109,7 +113,7 @@ const notify = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`Tell m
   .perm code { background: var(--surface-3); padding: 8px 10px; border-radius: 8px; font-size: 13px; word-break: break-word; }
   .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .steps li { padding: 28px; display: grid; gap: 10px; align-content: start; }
-  .steps .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-gradient); color: #fff; font-weight: 700; }
+  .steps .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-weight: 700; }
   .steps h3 { font-size: 20px; }
   .steps p { color: var(--ink-soft); }
   @media (max-width: 900px) { .cols, .steps { grid-template-columns: 1fr; } }

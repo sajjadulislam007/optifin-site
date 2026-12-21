@@ -17,7 +17,6 @@ const faq: [string, string][] = [
   description="Free POAS and MER calculator: compare profit on ad spend, blended marketing efficiency and ROAS to see whether your ads make money, not just revenue."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "POAS and MER calculator", href: url }]}
   schema={toolSchema("POAS and MER Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="POAS and MER calculator" lead="ROAS tells you revenue. POAS tells you profit. MER checks both against your whole store." />
   <CalcLayout title="POAS and MER calculator">
@@ -36,7 +35,7 @@ const faq: [string, string][] = [
         <dt>MER (blended)</dt><dd id="merOut">—</dd>
         <dt>Verdict</dt><dd id="verdict">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-poas")}>Track true profit free</a>
+      <a class="btn cta" href={installUrl("tool-poas")}>Track true profit free</a>
     </Fragment>
 
     <h2>Formulas</h2>

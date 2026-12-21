@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE } from "../data/site";
+import { SITE, installUrl } from "../data/site";
 
 interface Props {
   title: string;
@@ -13,9 +13,16 @@ interface Props {
   breadcrumbs?: { name: string; href: string }[];
   ogImage?: string;
   noindex?: boolean;
+  /** Kept for older pages; the header no longer changes tone. */
   headerTone?: "dark" | "light";
+  /** The black "Know what you keep" section above the footer. */
+  end?: boolean;
+  /** Campaign name for the closing install button. */
+  campaign?: string;
+  endTitle?: string;
 }
-const { title, description, schema = [], breadcrumbs = [], ogImage = "/og-image.png", noindex = false, headerTone = "light" } = Astro.props;
+const { title, description, schema = [], breadcrumbs = [], ogImage = "/og-image.png", noindex = false, end = true, campaign, endTitle = "Know what you keep" } = Astro.props;
+const endCampaign = campaign || (Astro.url.pathname.replace(/\//g, "-").replace(/^-|-$/g, "") || "home") + "-end";
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogUrl = new URL(ogImage, Astro.site).toString();
 const OG_ALT = "Optifin: your true Shopify profit, with nothing hidden.";
@@ -59,7 +66,7 @@ const jsonLd = [...sitewide, ...crumbs, ...schema];
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#071529" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -76,28 +83,27 @@ const jsonLd = [...sitewide, ...crumbs, ...schema];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={OG_ALT} />
-    <script is:inline>
-      document.documentElement.classList.add("js");
-      // Theme: the same saved choice as the docs (light, dark, or empty = Auto).
-      (function () {
-        var t = "";
-        try { t = localStorage.getItem("starlight-theme") || ""; } catch (e) {}
-        var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
-      })();
-    </script>
+    <script is:inline>document.documentElement.classList.add("js");</script>
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header tone={headerTone} />
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
     <main id="main">
       <slot />
+      {end && (
+        <section class="end" data-dk>
+          <h2>{endTitle}</h2>
+          <a class="btn" href={installUrl(endCampaign)}>Install on Shopify</a>
+        </section>
+      )}
     </main>
     <Footer />
     <script>
       import { initMotion } from "../scripts/motion/scroll";
+      import { initInk } from "../scripts/ink";
       initMotion();
+      initInk();
     </script>
   </body>
 </html>

@@ -11,7 +11,7 @@ export default defineConfig({
     starlight({
       title: "Optifin Docs",
       description: "Guides for Optifin, the Shopify profit analytics app.",
-      logo: { src: "./src/assets/brand/icon.svg", alt: "" },
+      logo: { light: "./src/assets/brand/icon.svg", dark: "./src/assets/brand/icon-dark.svg", alt: "" },
       favicon: "/favicon.svg",
       disable404Route: true,
       customCss: ["./src/styles/docs-fonts.css", "./src/styles/tokens.css", "./src/styles/starlight.css"],
@@ -47,11 +47,10 @@ export default defineConfig({
         { label: "Orders and products", items: [{ autogenerate: { directory: "docs/orders-and-products" } }] },
         { label: "Customers", items: [{ autogenerate: { directory: "docs/customers" } }] },
         { label: "Reports", items: [{ autogenerate: { directory: "docs/reports" } }] },
-        // "Ads and marketing" (docs/marketing) returns when Meta Ads and Google
-        // Ads go live; its page is a draft until then.
-        { label: "Alerts and delivery", items: [{ autogenerate: { directory: "docs/delivery" } }] },
+        { label: "Ads and marketing", items: [{ autogenerate: { directory: "docs/marketing" } }] },
+        { label: "News, alerts and delivery", items: [{ autogenerate: { directory: "docs/delivery" } }] },
         { label: "Planning and simulator", items: [{ autogenerate: { directory: "docs/planning" } }] },
-        { label: "Action Center and status", items: [{ autogenerate: { directory: "docs/action-center" } }] },
+        { label: "To do and data health", items: [{ autogenerate: { directory: "docs/action-center" } }] },
         { label: "Account and help", items: [{ autogenerate: { directory: "docs/account" } }] },
       ],
     }),

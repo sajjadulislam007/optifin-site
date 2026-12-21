@@ -1,0 +1,12 @@
+/* Home page: the hero and the sticky tab bar; everything else is in
+   screens.css. Loaded by pages/index.astro only. */
+@import "./screens.css";
+.hero{text-align:center}
+h1{font-size:clamp(58px,12.4vw,212px);letter-spacing:-.06em;line-height:.92}
+.hero p.s{font-size:clamp(20px,1.7vw,25px);max-width:36ch;margin:36px auto 30px;line-height:1.4}
+.hero .a{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero .cap{margin-top:26px}
+.tabs{position:sticky;bottom:18px;z-index:5;display:flex;gap:2px;width:max-content;max-width:100%;margin:0 auto;background:#0b0b0bee;color:#fff;border-radius:99px;padding:5px;overflow-x:auto;scrollbar-width:none;box-shadow:0 0 0 1px #ffffff2b}
+.tabs a{padding:9px 18px;border-radius:99px;font-size:16px;font-weight:550;white-space:nowrap;color:#b5b5b5;transition:.25s}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current]{background:#fff;color:#0b0b0b}

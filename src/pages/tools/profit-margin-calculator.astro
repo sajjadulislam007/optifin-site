@@ -13,7 +13,6 @@ const schema = [{
   description="Free Shopify profit margin calculator: enter price, product cost, shipping, payment fees and ad cost per order to see profit per order and margin."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Profit margin calculator", href: "/tools/profit-margin-calculator/" }]}
   schema={schema}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Shopify profit margin calculator" lead="See what one order really earns after product cost, shipping, payment fees and advertising." />
   <CalcLayout title="Profit margin calculator">
@@ -38,7 +37,7 @@ const schema = [{
         <dt>Total costs per order</dt><dd id="costOut">$0.00</dd>
         <dt>Break-even ROAS</dt><dd id="beOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-margin")}>Track every order in Optifin</a>
+      <a class="btn cta" href={installUrl("tool-margin")}>Track every order in Optifin</a>
     </Fragment>
 
     <h2>How the calculation works</h2>
@@ -62,7 +61,7 @@ const schema = [{
     const profit = beforeAds - v("ads");
     const cm = price ? beforeAds / price : 0;
     $("profitOut").textContent = money(profit);
-    ($("profitOut") as HTMLElement).style.color = profit >= 0 ? "#3ddc97" : "#ff8a80";
+    ($("profitOut") as HTMLElement).style.color = profit >= 0 ? "" : "#ff8a80";
     $("marginOut").textContent = price ? pct(profit / price) : "—";
     $("cmOut").textContent = price ? pct(cm) : "—";
     $("costOut").textContent = money(price - profit);

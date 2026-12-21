@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-**Data health** answers one question: can you trust your profit right now? Open it from the dashboard's status strip, the Action Center or Settings.
+**Data health** answers one question: can you trust your profit right now? Open it from the dashboard's status strip, the To do page or Settings.
 
 It is a short checklist. Each line is one thing behind your profit, with a plain status and one button to fix it:
 
@@ -20,11 +20,11 @@ Below the list, **Connections** shows each connected ad account and cost source,
 
 Need the details of a past import, export or report delivery? Choose **View update history** at the bottom of the page.
 
-Problems that need you also appear in the **Action Center**.
+Problems that need you also appear as tasks on the **To do** page.
 
 ## Related
 
 - [Your first sync](/docs/getting-started/first-sync/)
-- [Action Center cases](/docs/action-center/cases/)
+- [To do](/docs/action-center/cases/)
 
 Still stuck? Email [support@optifin.app](mailto:support@optifin.app).

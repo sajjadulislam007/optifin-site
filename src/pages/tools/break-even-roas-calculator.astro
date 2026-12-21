@@ -22,7 +22,6 @@ const schema = [
   description="Calculate your break-even ROAS: the return on ad spend at which Shopify ads stop losing money, from your price, product cost, shipping and fees."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Break-even ROAS calculator", href: "/tools/break-even-roas-calculator/" }]}
   schema={schema}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Break-even ROAS calculator" lead="Find the minimum return on ad spend your store needs before advertising starts making money." />
   <CalcLayout title="Break-even ROAS calculator">
@@ -41,7 +40,7 @@ const schema = [
         <dt>Contribution per order</dt><dd id="cOut">—</dd>
         <dt>Your ROAS vs break-even</dt><dd id="vsOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-roas")}>See it for your real store</a>
+      <a class="btn cta" href={installUrl("tool-roas")}>See it for your real store</a>
     </Fragment>
 
     <h2>What is break-even ROAS?</h2>

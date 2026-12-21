@@ -1,0 +1,28 @@
+---
+// Questions and answers, the first one open, with FAQPage data for search.
+// Used on the home and pricing pages.
+interface Props { items: { q: string; a: string }[]; title?: string; more?: boolean }
+const { items, title = "Questions? Answers.", more = true } = Astro.props;
+---
+<section id="faq">
+  <div class="w fq">
+    <h2>{title}</h2>
+    <div>
+      {items.map((f, i) => (
+        <details name="faq" open={i === 0}>
+          <summary><h3>{f.q}</h3></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      {more && <p class="more">More in the <a class="go" href="/docs/">docs</a>, or email <a class="go" href="mailto:support@optifin.app">support@optifin.app</a>.</p>}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+})} />
+<style>
+  .more { margin-top: 28px; }
+</style>

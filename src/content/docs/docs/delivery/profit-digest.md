@@ -10,7 +10,7 @@ The profit digest is built for your phone: your **net profit** in large type wit
 ## Create a digest
 
 1. Go to **Reports → Report delivery** and choose **Create digest**.
-2. Pick how often: weekly or monthly on Starter, and daily, weekly or monthly on Growth and Scale. Then choose the hour, in your store's time zone.
+2. Pick how often: daily, weekly or monthly. Then choose the hour, in your store's time zone.
 3. Add recipients and choose what to include: comparisons, data-reliability notes and recommended actions.
 
 Use **Send now** to see one straight away.

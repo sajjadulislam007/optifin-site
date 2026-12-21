@@ -19,7 +19,7 @@ Every cost has an **effective date**. When a supplier raises prices, add the new
 
 ## Check your coverage
 
-The dashboard shows how much of your sold units have a cost, for example **Based on 93% of product costs**, with an **Add missing costs** link. Products without a cost are listed in **Costs → Product costs** and in the **Action Center**, so you can fix the ones that matter most first. A missing cost is never counted as $0.
+The dashboard shows how much of your sold units have a cost, for example **Based on 93% of product costs**, with an **Add missing costs** link. Products without a cost are listed in **Costs → Product costs** and in the **To do page**, so you can fix the ones that matter most first. A missing cost is never counted as $0.
 
 ## Related
 

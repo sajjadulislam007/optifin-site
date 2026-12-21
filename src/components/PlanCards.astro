@@ -1,0 +1,58 @@
+---
+// The four plans with a monthly/yearly switch (home and pricing). Prices and
+// lines come from PLANS in data/site.ts (= optifin planCatalog.js). The switch
+// swaps every [data-m]/[data-y] text on the page and tells the page with a
+// "billing" event, so the pricing page can update its order slider.
+import { PLANS, TRIAL_DAYS, installUrl, usd } from "../data/site";
+interface Props { campaign: string; centerSwitch?: boolean; slot?: boolean }
+const { campaign, centerSwitch = false } = Astro.props;
+const perMonth = (y: number) => usd(Math.round((y / 12) * 100) / 100);
+---
+<div class:list={["ph", { cs1: centerSwitch }]}>
+  <slot />
+  <div class="seg" role="radiogroup" aria-label="How you pay">
+    <button type="button" role="radio" aria-checked="true">Monthly</button>
+    <button type="button" role="radio" aria-checked="false">Yearly <small>2 months free</small></button>
+  </div>
+</div>
+<div class="plans">
+  {PLANS.map((p) => (
+    <article class:list={["plan", { pop: p.featured }]} data-plan={p.name}>
+      <div class="pb">
+        <h3>{p.name}{p.featured && <small>Most popular</small>}</h3>
+        {p.price === 0 ? (
+          <p class="pp"><span data-m="Free" data-y="Free">Free</span></p>
+        ) : (
+          <p class="pp"><span data-m={usd(p.price)} data-y={usd(p.yearly)}>{usd(p.price)}</span> <small><span data-m="/ month" data-y="/ year">/ month</span></small></p>
+        )}
+        <p class="o">
+          {p.orders.toLocaleString("en-US")} orders each billing cycle.<br />
+          {p.price === 0
+            ? <span>No charge.</span>
+            : <span data-m={`Or ${usd(p.yearly)} a year.`} data-y={`That is ${perMonth(p.yearly)} a month.`}>Or {usd(p.yearly)} a year.</span>}
+        </p>
+        <ul>{p.lines.map((l) => <li>{l}</li>)}</ul>
+        <a class="btn" href={installUrl(`${campaign}-${p.key}`)}>{p.price === 0 ? "Start free" : `Choose ${p.name}`}</a>
+      </div>
+      <p class="trial">{p.price === 0 ? "Free for as long as you like" : `${TRIAL_DAYS}-day free trial`}</p>
+    </article>
+  ))}
+</div>
+
+<script>
+  const sgs = [...document.querySelectorAll<HTMLButtonElement>(".seg button")];
+  sgs.forEach((b, i) => {
+    b.onclick = () => {
+      sgs.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      document.querySelectorAll<HTMLElement>("[data-m]").forEach((e) => (e.textContent = (i ? e.dataset.y : e.dataset.m) ?? ""));
+      document.dispatchEvent(new CustomEvent("billing", { detail: { yearly: i === 1 } }));
+    };
+    b.onkeydown = (e) => {
+      if (/Arrow/.test(e.key)) { e.preventDefault(); sgs[1 - i].focus(); sgs[1 - i].click(); }
+    };
+  });
+</script>
+
+<style>
+  .cs1 { justify-content: center; margin-top: 60px; }
+</style>

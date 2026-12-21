@@ -25,7 +25,7 @@ If a field is missing, Optifin marks it in red and tells you what to fill in.
 | Discount share | Discounts / Gross Sales * 100 | Percentage |
 | Ad cost per order | Total Ad Spend / Orders | Currency |
 
-New custom metrics are added to the current view. Plan limits apply: 3 on Starter, 25 on Growth.
+New custom metrics are added to the current view. You can keep 3 on Starter and 25 on Growth, Scale and Plus.
 
 ## Related
 

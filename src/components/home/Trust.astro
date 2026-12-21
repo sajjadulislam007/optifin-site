@@ -1,0 +1,7 @@
+---
+import IncompleteScreen from "../screens/Incomplete.astro";
+import GapsScreen from "../screens/Gaps.astro";
+import ChecklistScreen from "../screens/Checklist.astro";
+import EvidenceScreen from "../screens/Evidence.astro";
+---
+<section id="trust"><div class="w"><h2>Can you trust the number?</h2><div class="trs"><details name="trust" open><summary><h3>It tells you what is missing</h3></summary><p>Any number that rests on incomplete costs says so, right on the card. You never have to guess.</p><div class="tf"><IncompleteScreen /></div></details><details name="trust"><summary><h3>A missing cost is never $0</h3></summary><p>Leaving a cost out would make profit look better than it is. Optifin marks the gap instead.</p><div class="tf"><GapsScreen /></div></details><details name="trust"><summary><h3>One checklist to finish</h3></summary><p>See what is complete, what needs you, and a button to fix each thing. Try the buttons.</p><div class="tf"><ChecklistScreen /></div></details><details name="trust"><summary><h3>Every line can be checked</h3></summary><p>Open an order to see where each figure came from. You can also compare your totals with Shopify's own.</p><div class="tf"><EvidenceScreen /></div></details></div></div></section>

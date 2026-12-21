@@ -17,7 +17,6 @@ const faq: [string, string][] = [
   description="Free LTV:CAC calculator with CAC payback: profit-based customer lifetime value, acquisition cost and the months it takes to earn it back."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "LTV to CAC and payback calculator", href: url }]}
   schema={toolSchema("LTV to CAC and Payback Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="LTV to CAC and payback calculator" lead="How much a customer is worth in profit, what you pay to win one, and how many months it takes to get that money back." />
   <CalcLayout title="LTV to CAC and payback calculator">
@@ -38,7 +37,7 @@ const faq: [string, string][] = [
         <dt>CAC payback</dt><dd id="payOut">—</dd>
         <dt>Most you can pay per customer at 3:1</dt><dd id="maxOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-ltv")}>See LTV by cohort for your store</a>
+      <a class="btn cta" href={installUrl("tool-ltv")}>See LTV by cohort for your store</a>
     </Fragment>
 
     <h2>Formulas</h2>

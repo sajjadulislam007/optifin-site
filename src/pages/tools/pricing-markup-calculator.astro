@@ -17,7 +17,6 @@ const faq: [string, string][] = [
   description="Free pricing calculator: set a selling price from a target margin, convert markup to margin, and see the profit per unit after costs."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Price, markup and margin calculator", href: url }]}
   schema={toolSchema("Price, Markup and Margin Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Price, markup and margin calculator" lead="Find the price that hits your target margin, and see why a 100% markup is only a 50% margin." />
   <CalcLayout title="Price, markup and margin calculator">
@@ -35,7 +34,7 @@ const faq: [string, string][] = [
         <dt>Markup on cost</dt><dd id="markupOut">—</dd>
         <dt>Profit per unit</dt><dd id="profitOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-pricing")}>See real margin per product</a>
+      <a class="btn cta" href={installUrl("tool-pricing")}>See real margin per product</a>
     </Fragment>
 
     <h2>Formulas</h2>

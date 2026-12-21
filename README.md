@@ -2,8 +2,9 @@
 
 Marketing site, feature pages, guides, free tools and documentation for
 Optifin (`https://www.optifin.app`). Built with **Astro 7** and **Starlight**
-(docs under `/docs`). Motion is plain CSS plus one small scroll script (no
-animation library). Deployed to the Contabo server by Jenkins (`ops/`).
+(docs under `/docs`). Motion is plain CSS plus small scripts (no animation
+library). The design comes from `experiments/looks/` (see
+`plan/12-redesign-2026-12.md`). Deployed to the Contabo server by Jenkins (`ops/`).
 
 ## Commands
 
@@ -19,24 +20,30 @@ animation library). Deployed to the Contabo server by Jenkins (`ops/`).
 ```
 plan/                     Planning docs (brand, sitemap, SEO, screenshots...)
 .claude/skills/           Project-only skills: astro, motion, starlight, SEO/claims
-public/                   favicon, apple-touch-icon.png, og-image.png, robots.txt, _headers
-src/data/site.ts          Single source of facts: features, coming soon, plans, FAQ
+public/                   favicon, apple-touch-icon.png, og-image.png, robots.txt, _headers, logos/
+src/data/site.ts          Single source of facts: launch switches, features, coming soon, plans, FAQ
+src/data/nav.ts           Header mega menus and footer columns
 src/pages/                Marketing pages (home, features, pricing, tools, legal...)
 src/content/docs/docs/    Documentation (Starlight) served at /docs
 src/content/guides/       SEO guides served at /guides
-src/components/           Header, Footer, Screen (screenshots), Icon, PageHero...
-src/scripts/motion/       scroll.ts: reveals and scroll-linked effects (reduced-motion aware)
-src/styles/               tokens.css (brand), global.css, motion.css, starlight.css
-src/assets/screens/       App screenshots (synthetic demo data, 2x)
-src/assets/brand/         Logo and icon (from the Optifin logo)
+src/components/           Header, Footer, PageHero, PlanCards, Faq, Logo, Icon...
+src/components/home/      Home page sections
+src/components/screens/   App-screen mock-ups (HTML, sample data), used on home and feature pages
+src/scripts/              header.ts (menus), ink.ts (black fade), home.ts (home scenes),
+                          screens.ts (mock-up behaviour), motion/scroll.ts (reveals)
+src/styles/               tokens.css, global.css, motion.css, home.css, screens.css,
+                          pricing.css, starlight.css
+src/assets/screens/       App screenshots for the docs (synthetic demo data, 2x)
+src/assets/brand/         Docs logo, light and dark (single-colour mark)
 ```
 
 ## Rules
 
 - Only claim what the released V1 app does; everything else is "Coming soon"
   (`src/data/site.ts`). Prices must match the App Store listing.
-- Screenshots come from the synthetic demo store and carry "Shown with sample
-  data".
+- App screens are mock-ups with sample data (footer: "App screens use sample
+  data"). Docs screenshots come from the synthetic demo store and carry "Shown
+  with sample data".
 - See `.claude/skills/*/SKILL.md` for Astro 7, motion, Starlight and SEO rules.
 - Keep marketing pages under 10 KB of JavaScript; no animation libraries or
   `<canvas>` (see `.claude/skills/motion/SKILL.md`).

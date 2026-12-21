@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Motion rules for the Optifin website (Apple-style, no animation library): reveals, scroll-linked sections, galleries, performance budget. Use whenever adding or changing an animation. GSAP and Lenis were removed on 2026-12-01; do not add them back.
+description: Motion rules for the Optifin website (Apple-style, no animation library): reveals, the black fade, home scenes, app-screen mock-ups, performance budget. Use whenever adding or changing an animation. GSAP and Lenis were removed on 2026-12-01; do not add them back.
 ---
 
 # Motion on optifin-site
@@ -10,34 +10,33 @@ fast. The canvas scenes, particle headlines, intro loader, smooth-scroll
 hijacking (Lenis) and GSAP were removed because they slowed the site. They are
 in git history (branch `site-redesign-ux-ui`) if ever needed.
 
+Redesign (2026-12-21, `plan/12-redesign-2026-12.md`): the theme from
+`experiments/looks/` now runs the whole site. Same rules: no libraries, CSS
+first, JavaScript only to set a class or a variable.
+
 ## Budget
-- Under 10 KB of JavaScript per marketing page (today: about 4 KB on the home
-  page). No animation libraries, no `<canvas>`, no per-frame loops while nothing
-  moves. One font family (Inter variable).
-- Animate only `transform` and `opacity` (and CSS variables that drive them).
-  `will-change` only on the one or two elements that scale with scroll.
+- Home page: at most about 20 KB of JavaScript before compression (today
+  16 KB: `scripts/home.ts` with its scenes, `screens.ts`, header, ink,
+  motion). Other marketing pages: under 10 KB (today 6 to 7 KB).
+- No animation libraries, no `<canvas>`, no per-frame loops while nothing
+  moves; scroll handlers are throttled with `requestAnimationFrame`.
+- Fonts: Hanken Grotesk variable (self-hosted, `@fontsource-variable`) for
+  the site; Inter only inside `.ui` app-screen mock-ups.
+- Animate only `transform`, `opacity` and the colour variables below.
 
-## The toolkit (`src/scripts/motion/scroll.ts`, `src/styles/motion.css`)
-- `data-reveal`: fade and rise once on entering the screen.
-  `data-reveal-group`: its children do the same, one after another.
-- `.enter` (with `style="--d:N"`): CSS-only entrance for content already on
-  screen at load (heroes). No JavaScript.
-- `data-scroll`: the element gets `--p` (0 to 1) while it crosses the screen.
-  `data-scroll="sticky"`: `--p` runs while a tall section's sticky child is
-  pinned. CSS turns `--p` into the effect (zoom, words lighting up).
-- `onScrollProgress(el, fn)`: for the rare case that needs text (the ledger
-  counter on the home page).
-- Galleries: `HighlightsGallery.astro` (native scroll-snap, autoplay with a
-  progress dot and play/pause, stops off screen, on hover/focus and under
-  reduced motion).
-
-## Patterns used (from the apple.com research, 2026-12-01)
-- One idea per section; huge type (Inter 700, about -0.045em at display size).
-- Product shot that opens to full width as you scroll (home `.zoom`).
-- A sentence whose words light up as you read (home `.statement`).
-- "Get the highlights" gallery; a tabbed viewer for one topic.
-- One pinned scene per page at most (home ledger), 2-3 screen heights long.
-- Dark and light sections alternate; the header follows (Header.astro DARK list).
+## The toolkit
+- `data-reveal` / `data-reveal-group` / `.enter`: `src/scripts/motion/scroll.ts`
+  and `src/styles/motion.css` (fade and rise once; CSS-only hero entrance).
+- `data-dk` on a section: the page fades to black while it is on screen.
+  `src/scripts/ink.ts` adds `.ink` to `<html>`; `@property` colour variables
+  (`--bg`, `--fg`, `--soft`, `--tile`, `--rule`) make the change a transition.
+  The footer and the closing "Know what you keep" section use it.
+- Home scenes (`src/scripts/home.ts`): hero line, dashboard zoom, compare,
+  cost steps, screen tabs, stores, simulator, integrations hub, calculators.
+- App-screen mock-ups (`src/components/screens/*.astro`) share
+  `src/scripts/screens.ts` (switches, charts, goal slider, checklist) on the
+  home page and the feature pages.
+- Header mega menus and the phone menu: `src/scripts/header.ts`.
 
 ## Accessibility
 - Reduced motion: everything visible at once, nothing linked to scroll, no

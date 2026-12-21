@@ -14,7 +14,6 @@ const schema = [{
   description="Free Shopify calculators for profit margin, contribution margin, fees, pricing, discounts, break-even ROAS, POAS, MER and LTV:CAC. No sign-up, formulas shown."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }]}
   schema={schema}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tools" title="Shopify profit calculators." lead="Eight free calculators for the numbers that decide whether your store makes money. No sign-up, and every formula is on the page." />
   <section class="section">
@@ -41,8 +40,8 @@ const schema = [{
   .groups { display: grid; gap: 56px; }
   .group { display: grid; gap: 20px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .tool { padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
-  .tool:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .tool { padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform .5s var(--ease); }
+  .tool:hover { transform: translateY(-4px); }
   .tool p { color: var(--ink-soft); }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 </style>

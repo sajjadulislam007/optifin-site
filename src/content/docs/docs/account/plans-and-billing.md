@@ -1,34 +1,52 @@
 ---
 title: "Plans and billing"
-description: "Optifin plans (Starter, Growth, Scale), order allowances, usage pricing, upgrading, downgrading and cancelling."
+description: "Optifin plans (Starter, Growth, Scale, Plus): fixed prices, orders per billing cycle, yearly billing, the free trial, extra stores and cancelling."
 sidebar:
   order: 1
 ---
 
-| Plan | Price | Includes |
-|---|---|---|
-| **Starter** | Free | 100 eligible orders per billing cycle, 90 days of history |
-| **Growth** | $19.99/month base | 500 orders, then $0.02 per order up to 2,000; maximum $49.99 |
-| **Scale** | $49.99/month base | 2,000 orders, then $0.01 per order up to 10,000; maximum $129.99 |
+Every plan has every feature. Plans differ in how many orders they count each billing cycle, how far back your history goes and how many saved items you can keep.
 
-Billing runs through Shopify and appears on your Shopify invoice.
+| Plan | Price | Orders every 30 days | History |
+|---|---|---|---|
+| **Starter** | Free | 100 | 90 days |
+| **Growth** | $24.99 a month, or $249.90 a year | 1,000 | 1 year |
+| **Scale** | $59.99 a month, or $599.90 a year | 5,000 | Full |
+| **Plus** | $129.99 a month, or $1,299.90 a year | 25,000 | Full |
 
-## Free plan: what happens at 100 orders
+Prices are in USD and billed through Shopify, on your Shopify invoice. Optifin never asks for card details. Paying yearly costs 10 months and gives you 12. See the [pricing page](/pricing/) for every limit side by side.
 
-The free plan counts up to 100 orders each billing cycle. Newer orders wait until the cycle resets, or until you upgrade, and they are not in your figures meanwhile. Optifin tells you at 80 orders and again at 100, shows how many orders are waiting, and stamps reports and exports as partial while any wait (exported CSV files get "-partial" in the file name). Everything already counted stays available, and the free plan never charges.
+## There is no charge for extra orders
+
+Each paid plan has one fixed price. Nothing is added to the bill when you get more orders than your plan includes.
+
+- **The first time you pass your limit on a paid plan,** every order is still counted and the price stays the same.
+- **If it happens again in a later cycle,** newer orders wait until the next cycle or until you move to a larger plan. Moving up brings the waiting orders in.
+- **On Plus,** orders never wait. If you regularly pass 25,000 orders, write to us.
+
+Each new order counts once. Test orders, refunds, order updates and past orders imported at install do not count.
+
+## Starter: what happens at 100 orders
+
+Starter counts up to 100 orders each billing cycle. Newer orders wait until the cycle resets or until you move up, and they are not in your figures meanwhile. Optifin tells you at 80 orders and again at 100, shows how many orders are waiting, and marks reports and exports as partial while any wait (exported CSV files get "-partial" in the file name). Everything already counted stays, and Starter never charges.
 
 ## Usage emails
 
-Optifin emails the account owner once per billing cycle when you reach 80% of your order limit, when you reach the limit, and a reminder three days later if orders are still waiting. Change plans in **Settings → Billing**. To cancel, uninstall Optifin from your Shopify admin; access ends immediately.
+Optifin emails the account owner once per billing cycle when you reach 80% of your order limit, when you reach the limit, and a reminder three days later if orders are still waiting.
 
-## No surprise bills
+## Free trial
 
-- Every paid plan has a hard maximum per billing cycle. Shopify does not let Optifin charge above it.
-- Your first paid plan (Growth or Scale) starts with a 14-day free trial of the plan fee. Shopify shows the trial on its approval screen. Charges for orders above the included amount can still apply during the trial, and the hard maximum still holds. Cancel before the trial ends and you pay no plan fee.
-- You only pay for the plan you choose.
-- When you reach 80% of your included orders, Optifin tells you on the dashboard and in **Settings → Billing**, with the extra cost per order and your maximum bill, before any extra charge starts.
-- **Settings → Billing** always shows your bill so far this cycle, the maximum and when the count resets.
-- Uninstalling cancels the plan, and Shopify stops all Optifin charges.
+Your first paid plan starts with a 14-day free trial. Shopify shows the trial and the first charge date before you approve. If you change plan during the trial, you keep the days you have left. Cancel before the trial ends and you pay nothing.
+
+## More than one store
+
+One store pays the full price. Every other store you connect gets 20% off when it chooses a paid plan: Growth is $19.99, Scale is $47.99 and Plus is $103.99 a month. Add and switch stores from **Manage stores** on the Dashboard; the **All stores** tab shows their total in one currency.
+
+## Changing or cancelling
+
+- Change plan in **Settings → Billing**. The page always shows your plan, the orders counted this cycle and when the count resets.
+- Going back to Starter during a paid year returns the unused months as a Shopify app credit. Shopify moves a yearly plan to monthly, or to a smaller yearly plan, at the end of the paid year.
+- To cancel, switch to Starter or uninstall Optifin. It takes effect straight away and Shopify stops the charges.
 
 ## Related
 

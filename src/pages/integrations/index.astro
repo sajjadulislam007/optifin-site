@@ -12,7 +12,6 @@ const adsLive = launched(["metaAds", "googleAds"]);
     ? "What Optifin connects to: Shopify, Meta Ads and Google Ads today, TikTok Ads next, with the exact data each one reads."
     : "What Optifin connects to: Shopify today, with Meta Ads, Google Ads and TikTok Ads next, and the exact data each one reads."}
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }]}
-  headerTone="dark"
 >
   <PageHero eyebrow="Integrations" title="What Optifin connects to." lead="A short, honest list. Each page says exactly what data is read, what is not, and whether the connection is available today." />
   <section class="section">
@@ -20,7 +19,7 @@ const adsLive = launched(["metaAds", "googleAds"]);
       <div class="grid" data-reveal-group>
         {INTEGRATIONS.map((i) => (
           <a class="card item" href={integrationUrl(i.slug)}>
-            <span class:list={["badge", i.status === "live" ? "badge--live" : "badge--soon"]}>{STATUS_LABEL[i.status]}</span>
+            <span class:list={["badge", i.status !== "soon" ? "badge--live" : "badge--soon"]}>{STATUS_LABEL[i.status]}</span>
             <h2 class="h3">{i.name}</h2>
             <p>{i.lead}</p>
             <span class="link-arrow">What it reads <Icon name="arrow" size={16} /></span>
@@ -38,11 +37,11 @@ const adsLive = launched(["metaAds", "googleAds"]);
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .item { padding: 30px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
-  .item:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .item { padding: 30px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform .5s var(--ease); }
+  .item:hover { transform: translateY(-4px); }
   .item .badge { justify-self: start; }
   .item p { color: var(--ink-soft); }
-  .badge--live { background: rgb(15 159 110 / 0.12); color: #0a7a54; }
+  .badge--live { background: #e3f4ec; color: #0a7a54; }
   .planned-title { margin-top: 64px; margin-bottom: 6px; }
   .planned { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .planned li { padding: 18px 20px; display: grid; gap: 6px; font-size: 15px; box-shadow: none; }

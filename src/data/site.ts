@@ -1,17 +1,17 @@
 // Single source for site-wide facts. Every claim here must be true for the
-// released V1 app (see plan/04-features.md). Prices mirror
-// optifin/app/utils/planCatalog.js and must match the App Store listing.
+// released app (checked against ../optifin on 2026-12-21: production main
+// 8529f6c, app version optifin-11). Prices mirror
+// optifin/app/utils/planCatalog.js (FIXED_2026) and the App Store listing.
 
 export const SITE = {
   name: "Optifin",
   url: "https://www.optifin.app",
   appUrl: "https://app.optifin.app",
-  // TODO(before launch): confirm the final App Store handle.
   appStoreUrl: "https://apps.shopify.com/optifin",
   supportEmail: "support@optifin.app",
-  tagline: "Your true Shopify profit, with nothing hidden.",
+  tagline: "Your true Shopify profit, after every cost.",
   description:
-    "Optifin shows your real Shopify profit after product costs, fees, shipping, ads and operating costs, and tells you exactly how complete every number is.",
+    "See your true Shopify profit after product costs, shipping, payment fees, ads and running costs. Optifin shows what is missing. Free Starter plan.",
 };
 
 /** App Store link with campaign tracking for the page it is used on. */
@@ -41,24 +41,25 @@ export type Feature = {
   seoDescription: string;
 };
 
-// V1 launch scope (owner decision 2026-11-15, optifin V1 checklist "V1 Launch
-// Scope Decision"). Each item is live only after its release gate passes. If
-// one misses go/no-go, set it to false: it then leaves the feature pages and
-// returns to Coming soon everywhere on the site.
+// What is switched on in production (PUBLIC_FEATURES in the app server's
+// .env, checked 2026-12-20). Set an item to false if the app turns it off:
+// it then leaves the feature pages and returns to Coming soon everywhere.
 //
-// Production state 2026-11-15 (app.optifin.app first deploy): Meta Ads and
-// Google Ads wait for platform approval (the app keeps them off until
-// certified); Google Sheets waits for its production OAuth app. Slack was
-// removed from V1 (owner decision 2026-11-16: no merchant demand).
+// Google Ads is live as early access (Google approved its access 2026-12-12).
+// Meta, TikTok and every cost connector stay off until each is tested
+// (owner decision 2026-12-19). Google Sheets delivery is switched on in the
+// app, but the App Store listing does not name it, so the site does not either.
 export const LAUNCH = {
   metaAds: false,
-  googleAds: false,
+  googleAds: true, // early access
   // Parked 2026-11-15 (no merchant demand); not shown anywhere on the site.
   productFunnel: false,
   surveys: false,
   alerts: true,
   reportDelivery: true, // profit digest email and scheduled email reports
-  googleSheets: false, // Google Sheets sync
+  googleSheets: false,
+  multiStore: true, // All stores (Module 33), paid plans
+  sidekick: true, // read-only Sidekick tools (Module 32)
 } as const;
 export type LaunchKey = keyof typeof LAUNCH;
 export const launched = (keys: LaunchKey[] = []) => keys.every((k) => LAUNCH[k]);
@@ -69,24 +70,24 @@ const ALL_FEATURES: Feature[] = [
     slug: "profit-dashboard",
     name: "Profit dashboard",
     eyebrow: "Dashboard",
-    title: "Net profit first. Every number shows how complete it is.",
+    title: "Your true profit, and what is still missing.",
     summary:
-      "See net profit, revenue, margin, orders and contribution profit for any period, with coverage on every card and comparisons that pause when they would mislead.",
+      "Profit, sales, margin and orders for any dates. Every number says whether it rests on complete costs, and a missing cost is never counted as $0.",
     screen: "dashboard-key-performance",
     points: [
-      { title: "Coverage on every card", body: "Notes such as “Based on 93% of product costs” show when a number rests on incomplete inputs. Missing costs are never shown as $0." },
-      { title: "Honest comparisons", body: "Compare with the previous period, month or year. When the data would mislead, the change pauses and the card says why." },
-      { title: "Today so far", body: "Revenue, orders, AOV and gross profit for today, compared with yesterday up to the same time, so half a day is never set against a whole one." },
-      { title: "Click any number", body: "Open the orders or products behind any card, on the same dates, sorted by what drives the figure." },
-      { title: "Executive briefing", body: "The biggest changes for the period in plain language, next to the actions that need a decision." },
-      { title: "Performance trend", body: "Chart up to four metrics together, daily, weekly or monthly, with partial data clearly marked." },
-      { title: "Make it yours", body: "Saved views with revision history, templates, custom formula metrics and targets with pacing." },
-      { title: "Export", body: "Download the dashboard as CSV, Excel or PDF, depending on your plan." },
+      { title: "It tells you what is missing", body: "A card that rests on incomplete costs says so, such as “Ad spend is not counted yet”. A missing cost is never shown as $0." },
+      { title: "Fair comparisons", body: "Compare with the previous period, month or year. When a comparison would mislead, it pauses and the card says why." },
+      { title: "Today so far", body: "Today against yesterday at the same time of day, so half a day is never set against a whole one." },
+      { title: "Click any number", body: "Open the orders or products behind a card, on the same dates." },
+      { title: "Where your sales went", body: "One bar shows the product costs, shipping, fees, ads and running costs taken from your sales, and what you kept." },
+      { title: "Trend", body: "Sales and profit day by day or week by week, with partial days marked." },
+      { title: "Make it yours", body: "Choose the cards, keep several dashboards, set goals and write your own formulas." },
+      { title: "Export", body: "Download the dashboard as CSV, Excel or PDF." },
     ],
     docs: "/docs/dashboard/overview/",
-    seoTitle: "Shopify Profit Dashboard with Cost Coverage | Optifin",
+    seoTitle: "Shopify Profit Dashboard That Shows Gaps | Optifin",
     seoDescription:
-      "A Shopify profit dashboard that shows net profit, margin and contribution profit, with coverage on every number so missing costs are never hidden.",
+      "A Shopify profit dashboard that shows profit, margin and where your sales went, and says when a cost is missing instead of counting it as $0.",
   },
   {
     slug: "costs",
@@ -94,37 +95,39 @@ const ALL_FEATURES: Feature[] = [
     eyebrow: "Costs",
     title: "Every cost in one place, with nothing silently missing.",
     summary:
-      "Product costs with effective dates, shipping, payment fees and your own operating costs. Optifin shows how much of each is covered and what changes when you edit a cost.",
+      "Product costs with start dates, shipping rules and label costs, payment fees, bundles and your running costs such as rent and apps.",
     screen: "costs-overview",
     points: [
-      { title: "Product costs over time", body: "Effective-dated costs with supplier details, CSV import and full history, so past periods use the cost that applied then." },
-      { title: "Shipping and payment fees", body: "Rules for shipping costs and payment gateway fees, applied to every order." },
-      { title: "Custom costs", body: "Recurring or one-off, per order or operating, with conditions such as country or sales channel." },
-      { title: "Coverage you can see", body: "Know exactly which products and orders still lack a cost, and fix them from the same screen." },
-      { title: "Split shipments and VAT done right", body: "An order shipped in parts counts every label, and VAT inside tax-inclusive prices is never counted as sales." },
+      { title: "Product costs with history", body: "From Shopify's cost per item, a CSV file or your own entry. Costs have start dates, so old orders keep the old cost." },
+      { title: "Shipping", body: "Rules by country, method or weight, or import the label costs you paid." },
+      { title: "Payment fees", body: "The fee Shopify recorded, or your own rates for each way your customers pay." },
+      { title: "Bundles", body: "Give a bundle a recipe and its cost comes from the products inside it." },
+      { title: "Running costs", body: "Rent, staff, apps and packaging, once or every month, spread over the right days." },
+      { title: "See what is missing", body: "Know which products and orders still lack a cost, and fix them from the same screen." },
     ],
     docs: "/docs/costs/product-costs/",
     seoTitle: "Shopify COGS and Cost Tracking | Optifin",
     seoDescription:
-      "Track product costs (COGS), shipping, payment fees and operating costs for your Shopify store, with coverage that shows what is still missing.",
+      "Track product costs (COGS), shipping, payment fees, bundles and running costs for your Shopify store, and see which costs are still missing.",
   },
   {
     slug: "orders-and-products",
     name: "Orders and products",
-    eyebrow: "Orders & products",
-    title: "Profit for every order and every product.",
+    eyebrow: "Orders and products",
+    title: "Profit on every order and every product.",
     summary:
-      "Open any order to see exactly how its profit was calculated, and rank products by real profit, not just sales.",
+      "Open any order to see the sale, each cost and what was left. Rank products by profit after their costs and ads, not by how much they sell.",
     screen: "orders",
     points: [
-      { title: "Order profit breakdown", body: "Revenue, discounts, refunds, product costs, shipping and fees for each order." },
-      { title: "Product profitability", body: "Margins, missing-cost flags and side-by-side comparison of up to five products." },
-      { title: "Reconciliation", body: "Check Optifin's figures against Shopify's own and investigate any difference." },
+      { title: "Every order, line by line", body: "Sale, discounts, refunds, product cost, shipping and fees for each order, and where each figure came from." },
+      { title: "Orders that lost money", body: "One click shows only the orders that cost more than they brought in." },
+      { title: "Products ranked by profit", body: "Margins, missing-cost flags, break-even ROAS and side-by-side comparison of products." },
+      { title: "Check against Shopify", body: "Compare Optifin's totals with Shopify's own and look into any difference." },
     ],
     docs: "/docs/orders-and-products/order-profit/",
     seoTitle: "Shopify Order and Product Profitability | Optifin",
     seoDescription:
-      "See profit for every Shopify order and product, with a full cost breakdown, missing-cost flags and reconciliation against Shopify.",
+      "See profit for every Shopify order and product, with each cost line by line, missing-cost flags and a check against Shopify's own totals.",
   },
   {
     slug: "customers",
@@ -132,58 +135,58 @@ const ALL_FEATURES: Feature[] = [
     eyebrow: "Customers",
     title: "Know what a customer is really worth.",
     summary:
-      "Customer lifetime value on revenue and on profit, retention curves, cohorts and segments built on contribution, not just order counts.",
+      "Lifetime value on profit, repeat orders by first-order month, and customer groups such as loyal, new or slipping away.",
     screen: "customer-value",
     points: [
-      { title: "Lifetime value", body: "Revenue LTV and contribution LTV side by side, with CAC where ad spend is available." },
-      { title: "Cohorts and retention", body: "Compare cohorts by month and see how many customers come back, and when." },
-      { title: "Segments", body: "Built-in segments based on recency, frequency and profit, plus your own rules." },
+      { title: "Lifetime value on profit", body: "What customers bring in sales and in profit, side by side, with acquisition cost where ad spend is known." },
+      { title: "Customers by first-order month", body: "See how much profit each month's new customers bring, and how many come back." },
+      { title: "Customer groups", body: "Ready-made groups such as loyal, new or slipping away, plus your own rules." },
     ],
     docs: "/docs/customers/lifetime-value/",
-    seoTitle: "Shopify Customer Lifetime Value and Cohorts | Optifin",
+    seoTitle: "Shopify Customer Lifetime Value on Profit | Optifin",
     seoDescription:
-      "Measure Shopify customer lifetime value on revenue and profit, with cohorts, retention curves and profit-based customer segments.",
+      "Measure Shopify customer lifetime value on profit, see repeat orders by first-order month, and group customers by what they are worth.",
   },
   {
     slug: "marketing",
-    name: "Ads and marketing",
-    eyebrow: "Meta Ads, Google Ads & attribution",
-    title: "Judge every campaign on profit, not platform revenue.",
+    name: "Marketing",
+    eyebrow: "Google Ads, early access",
+    title: "Judge ads by profit, not clicks.",
     summary:
-      "Connect Meta Ads and Google Ads, see ad spend inside net profit, and compare what platforms claim with the orders Shopify actually recorded.",
+      "Connect Google Ads and see ad spend next to the sales Shopify recorded and the profit that was left, campaign by campaign.",
     screen: "marketing-trend",
     points: [
-      { title: "Meta Ads and Google Ads", body: "Read-only connections import daily spend, clicks and platform conversions by campaign, ad set and ad. Starter connects one platform, Growth and Scale connect both." },
-      { title: "Profit after ads", body: "ROAS next to POAS and profit after ads, so a campaign that brings revenue but loses money stands out." },
-      { title: "Platform vs Shopify", body: "Platform-reported conversions sit next to Shopify-verified orders, always labelled which is which." },
-      { title: "Ad spend you can trust", body: "Every day Optifin checks the imported spend against each ad account's own total, so a gap is flagged instead of silently understating your costs." },
-      { title: "UTM and channel analysis", body: "Attribution from Shopify order data works even before any ad platform is connected." },
+      { title: "Google Ads, early access", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
+      { title: "Profit after ads", body: "ROAS next to profit after ads, so a campaign that brings sales but loses money stands out." },
+      { title: "Google's numbers and Shopify's", body: "Conversions Google reports sit next to the orders Shopify recorded, always labelled which is which." },
+      { title: "Ad spend you can trust", body: "Optifin checks the imported spend against the ad account's own total and flags a gap instead of quietly leaving costs out." },
+      { title: "Channels and UTM links", body: "Sales by channel and campaign from your Shopify orders, even before an ad account is connected." },
     ],
     docs: "/docs/marketing/ad-connections/",
-    seoTitle: "Meta Ads and Google Ads Profit Tracking for Shopify | Optifin",
+    seoTitle: "Google Ads Profit Tracking for Shopify | Optifin",
     seoDescription:
-      "Connect Meta Ads and Google Ads to see Shopify profit after ad spend, POAS and ROAS side by side, with a daily check that every dollar of ad spend was imported.",
-    launch: ["metaAds", "googleAds"],
+      "Connect Google Ads to see Shopify profit after ad spend, ROAS next to profit, and a check that every dollar of ad spend was imported.",
+    launch: ["googleAds"],
   },
   {
     slug: "alerts-and-delivery",
-    name: "Alerts and delivery",
-    eyebrow: "Alerts & email reports",
-    title: "Your numbers come to you.",
+    name: "Email and alerts",
+    eyebrow: "Email and alerts",
+    title: "Your profit, sent to you.",
     summary:
-      "A daily profit email, scheduled reports and alerts when profit, costs or data move unusually, all with the same coverage notes as the app.",
+      "A profit email daily, weekly or monthly, scheduled reports with a file attached, and news when something about your business changes.",
     screen: "alerts",
     points: [
-      { title: "Profit digest", body: "Revenue, contribution profit, net profit and margin with the change from the last period. Weekly or monthly on Starter, daily on Growth and Scale." },
-      { title: "Scheduled reports", body: "Profit and Loss, saved custom reports and dashboards delivered as CSV, Excel or PDF on your schedule." },
-      ...when(["googleSheets"], [{ title: "Google Sheets", body: "Keep a saved report in sync with a spreadsheet you choose. Scale plan." }]),
-      { title: "Smart alerts", body: "Net profit drops, fee and shipping spikes, unprofitable promotions and more, only when the change is material and unusual for your store." },
-      { title: "Protection that is always on", body: "Missing product costs, sync failures and missing exchange rates are flagged on every plan, so incomplete profit is never presented as final." },
+      { title: "Profit by email", body: "Sales, profit and margin with the change from last time, daily, weekly or monthly." },
+      { title: "Scheduled reports", body: "Profit and loss, saved reports and dashboards, sent as CSV, Excel or PDF on your schedule." },
+      ...when(["googleSheets"], [{ title: "Google Sheets", body: "Keep a saved report in sync with a spreadsheet you choose." }]),
+      { title: "Good to know", body: "When profit drops, refunds rise or a discount loses money, you hear about it. You choose what you are told, and when." },
+      { title: "Missing costs are never quiet", body: "A missing cost always becomes a task on your To do list, on every plan." },
     ],
     docs: "/docs/delivery/profit-digest/",
-    seoTitle: "Shopify Profit Alerts and Daily Profit Email | Optifin",
+    seoTitle: "Shopify Profit Email and Alerts | Optifin",
     seoDescription:
-      "Get a daily Shopify profit email, scheduled reports and smart alerts when profit or costs move unusually, with coverage notes on every number.",
+      "Get your Shopify profit by email daily, weekly or monthly, scheduled reports with a file attached, and news when profit or costs change.",
     launch: ["alerts", "reportDelivery"],
   },
   {
@@ -192,148 +195,187 @@ const ALL_FEATURES: Feature[] = [
     eyebrow: "Reports",
     title: "A real profit and loss, and reports you can build.",
     summary:
-      "A Profit and Loss report for any period, plus a custom report builder with templates and exports.",
+      "A profit and loss report from gross sales to net profit, plus 12 report templates you can change, save and export.",
     screen: "profit-and-loss",
     points: [
-      { title: "Profit and Loss", body: "From gross sales to net profit, line by line, for any date range." },
-      { title: "Custom reports", body: "Start from a template or build your own, then save and export it." },
-      { title: "Exports", body: "CSV on every plan; Excel and PDF on Growth and Scale." },
+      { title: "Profit and loss", body: "From gross sales to net profit, line by line, for any dates, in amounts or as a share of sales." },
+      { title: "Your own reports", body: "Start from one of 12 templates or build your own, then save it." },
+      { title: "Files", body: "Export to CSV, Excel or PDF, or have it emailed on a schedule." },
     ],
     docs: "/docs/reports/profit-and-loss/",
     seoTitle: "Shopify Profit and Loss Report | Optifin",
     seoDescription:
-      "Build a Shopify profit and loss report from gross sales to net profit, plus custom reports with CSV, Excel and PDF export.",
+      "A Shopify profit and loss report from gross sales to net profit, plus 12 report templates with CSV, Excel and PDF export.",
   },
   {
     slug: "action-center",
-    name: "Action Center",
-    eyebrow: "Action Center",
+    name: "To do",
+    eyebrow: "To do",
     title: "Problems become a short to-do list.",
     summary:
-      "Missing costs, unusual changes and data issues turn into cases with clear next steps, so you fix what matters first.",
+      "Only what you can fix, one question at a time. Each item goes when it is solved, and a bell on every page shows what is waiting.",
     screen: "action-center",
     points: [
-      { title: "Prioritised cases", body: "Each case explains what happened, how much it affects profit and what to do." },
-      { title: "Fix and verify", body: "Work a case from open to resolved, and see when the fix took effect." },
-      { title: "Data health", body: "One page shows what is complete, what is still syncing and what happened, so you know when to trust a number." },
+      { title: "Only what you can fix", body: "Missing product costs, shipping or payment fees, each with how much of your sales it affects and one question to answer." },
+      { title: "A bell on every page", body: "See how many things are waiting without leaving the page you are on." },
+      { title: "Data health", body: "One checklist shows what is complete and what needs you, so you know when to trust a number." },
     ],
     docs: "/docs/action-center/cases/",
-    seoTitle: "Shopify Profit Action Center | Optifin",
+    seoTitle: "Shopify Profit To Do List and Data Health | Optifin",
     seoDescription:
-      "Optifin turns missing costs, unusual changes and data issues into a prioritised to-do list with clear next steps.",
+      "Optifin turns missing costs into a short to-do list, one question at a time, with a data health checklist that shows when to trust your profit.",
   },
   {
     slug: "simulator",
-    name: "Profit simulator",
-    eyebrow: "Simulator & planning",
+    name: "Planning",
+    eyebrow: "Simulator and planning",
     title: "Test a decision before you make it.",
     summary:
-      "See what a price change, cost change or new ad budget does to profit, and plan your months and quarters against actual results.",
+      "Try a price, a supplier or an ad budget and see every step between sales and profit move. Then set a profit goal for the month and watch your real results against it.",
     screen: "simulator",
     points: [
-      { title: "What-if scenarios", body: "Change price, product cost, shipping or ad spend and see the effect on profit and break-even." },
-      { title: "Profit planning", body: "Monthly or quarterly plans with base, best and downside scenarios, then actual versus plan." },
-      { title: "Targets", body: "Publish plan targets to your dashboard and track pacing." },
+      { title: "What if you…", body: "Change your prices, product costs, shipping or ad spend and see what happens to profit." },
+      { title: "A plan for the month", body: "Monthly or quarterly plans with a base, best and worst case, then your real results against the plan." },
+      { title: "Goals on the dashboard", body: "Put the plan's goal next to the number on your dashboard and see if you are ahead." },
     ],
     docs: "/docs/planning/simulator/",
     seoTitle: "Shopify Profit Simulator and Planning | Optifin",
     seoDescription:
-      "Simulate price, cost and ad-spend changes for your Shopify store, and plan monthly or quarterly profit against actual results.",
+      "Test price, cost and ad-spend changes for your Shopify store before you make them, and plan monthly profit against your real results.",
   },
 ];
 
 export const FEATURES: Feature[] = ALL_FEATURES.filter((f) => launched(f.launch));
 
 export const ALSO_INCLUDED = [
-  "Discount and promotion profitability",
-  "Returns and refund profitability",
-  "Customer segments and exports",
-  "Attribution and UTM analysis from Shopify data",
-  "Currency handling and accounting policies",
-  "Readiness checklist to trusted profit",
-  "Data health checklist: what is complete and what to fix",
-  "Correct VAT handling for tax-inclusive prices",
+  "Discounts: which codes made or lost money",
+  "Returns: what each reason cost you",
+  ...(LAUNCH.multiStore ? ["All your stores in one total, up to 10 stores"] : []),
+  ...(LAUNCH.sidekick ? ["Ask about your profit in Shopify's Sidekick"] : []),
+  "Many currencies, read as one set of numbers",
+  "Channels and UTM links from your Shopify orders",
+  "Correct VAT for prices that include tax",
+  "Data health: what is complete and what to fix",
 ];
 
 // Items leave Coming soon automatically when their launch keys are live.
 const ROADMAP: { title: string; body: string; icon: string; launch?: LaunchKey[] }[] = [
-  { title: "Daily profit email", body: "Yesterday's profit, sales and biggest change, every morning.", icon: "mail", launch: ["reportDelivery"] },
-  { title: "Smart alerts", body: "Notifications when profit, refunds or costs move unusually.", icon: "bell", launch: ["alerts"] },
-  { title: "Scheduled reports", body: "Reports delivered by email on a schedule.", icon: "calendar", launch: ["reportDelivery"] },
+  { title: "Meta Ads", body: "Facebook and Instagram ad spend next to your real sales.", icon: "plug", launch: ["metaAds"] },
+  { title: "TikTok Ads", body: "TikTok ad spend next to your Shopify sales.", icon: "plug" },
+  { title: "Payment fee connections", body: "Exact fees from Shopify Payments, Stripe and PayPal.", icon: "coins" },
+  { title: "Shipping connections", body: "What each label cost, from ShipStation and Shopify Shipping.", icon: "box" },
+  { title: "Supplier connections", body: "Printing and shipping costs from Printful, Printify, Gelato and CJ Dropshipping.", icon: "box" },
   { title: "Google Sheets sync", body: "A saved report kept in sync with a spreadsheet you choose.", icon: "calendar", launch: ["googleSheets"] },
-  { title: "Meta Ads and Google Ads", body: "Ad spend imported and set against Shopify profit.", icon: "plug", launch: ["metaAds", "googleAds"] },
-  { title: "TikTok Ads and more ad platforms", body: "TikTok, Microsoft, Pinterest and Snapchat ad spend set against profit.", icon: "plug" },
-  { title: "Custom-metric upgrades", body: "Choose whether higher is better or worse, and insert metrics into formulas.", icon: "formula" },
 ];
 export const COMING_SOON = ROADMAP.filter((item) => !item.launch || !launched(item.launch));
 
-export const PLANS = [
+// Plans: optifin/app/utils/planCatalog.js (FIXED_2026, owner decision
+// 2026-12-15). Every plan has every feature; plans differ by amounts. Yearly
+// is ten months' price. No charge for extra orders.
+export type Plan = {
+  key: string;
+  name: string;
+  price: number; // per 30 days, USD
+  yearly: number; // per year, USD
+  orders: number; // each billing cycle
+  lines: string[];
+  featured?: boolean;
+};
+export const PLANS: Plan[] = [
   {
-    key: "starter",
-    name: "Starter",
-    price: 0,
-    priceLabel: "Free",
-    note: "For new and small stores. Free to start, no trial needed.",
-    highlights: [
-      "Up to 100 orders each billing cycle, free (newer orders wait until the cycle resets, and reports say so)",
-      "Profit dashboard, costs, orders, products and customers",
-      "90 days of history to compare against",
-      "Save one view per report and build three custom metrics",
-      "Save one report template and export it to CSV",
-      ...(launched(["reportDelivery"]) ? ["One weekly or monthly profit report sent by email"] : []),
-      ...((launched(["metaAds"]) || launched(["googleAds"])) ? ["Connect one ad platform to see profit after ad spend"] : []),
-      ...(launched(["alerts"]) ? ["Six essential alerts, such as missing costs, sync problems and loss-making products"] : []),
-    ],
+    key: "starter", name: "Starter", price: 0, yearly: 0, orders: 100,
+    lines: ["Every report included", "One ad platform", "One scheduled report", "One saved custom report", "90 days of history"],
   },
   {
-    key: "growth",
-    name: "Growth",
-    price: 19.99,
-    priceLabel: "$19.99",
-    note: "500 orders included, then $0.02 per extra order, up to 2,000. Maximum $49.99 a month. 14-day free trial available on your first paid plan.",
-    highlights: [
-      "Everything in Starter",
-      "A full year of history (365 days)",
-      "Build custom reports, keep 10, and export to CSV, Excel or PDF",
-      "10 saved views per report and 25 custom metrics",
-      ...(launched(["reportDelivery"]) ? ["Reports emailed daily, weekly or monthly", "Share a report with a secure link"] : []),
-      ...((launched(["metaAds"]) || launched(["googleAds"])) ? ["Meta Ads and Google Ads together"] : []),
-      ...(launched(["alerts"]) ? ["Alerts you control: your own thresholds, impact controls and daily delivery"] : []),
-    ],
-    featured: true,
+    key: "growth", name: "Growth", price: 24.99, yearly: 249.9, orders: 1_000, featured: true,
+    lines: ["Everything in Starter", ...(LAUNCH.multiStore ? ["All your stores together, 20% off extra stores"] : []), "All supported ad platforms", "10 scheduled reports", "10 saved custom reports", "A full year of history"],
   },
   {
-    key: "scale",
-    name: "Scale",
-    price: 49.99,
-    priceLabel: "$49.99",
-    note: "2,000 orders included, then $0.01 per extra order, up to 10,000. Maximum $129.99 a month. 14-day free trial available on your first paid plan.",
-    highlights: [
-      "Everything in Growth",
-      "Extended reporting history",
-      "Keep 50 custom reports, each with a full revision history",
-      "Built for high-volume stores",
-      ...(launched(["googleSheets"]) ? ["Sync reports to Google Sheets, with higher destination limits"] : []),
-      ...(launched(["alerts"]) ? ["Longer alert history and advanced scopes"] : []),
-    ],
+    key: "scale", name: "Scale", price: 59.99, yearly: 599.9, orders: 5_000,
+    lines: ["Everything in Growth", "25 scheduled reports", "50 saved custom reports", "Full order history"],
+  },
+  {
+    key: "plus", name: "Plus", price: 129.99, yearly: 1299.9, orders: 25_000,
+    lines: ["Everything in Scale", "Room for hundreds of orders a day"],
   },
 ];
+/** "$24.99" or "$1,299.90". */
+export const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const MULTI_STORE_DISCOUNT = 0.2;
 
-// 14-day free trial (owner decision 2026-11-28, app module 23 and the App Store
-// listing): it covers the plan fee of the first paid plan only. Order charges
-// above the included amount can still apply during the trial. Keep this wording
-// in step with the listing.
+// Plan comparison (pricing page). Values in plan order. Checked against
+// planCatalog.js entitlements on 2026-12-21.
+type Row = { name: string; note: string; v: string[] };
+const Y = ["Yes", "Yes", "Yes", "Yes"];
+export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
+  { group: "Orders and history", rows: [
+    { name: "Orders each billing cycle", note: "Each new order counts once. Test orders, refunds, updates and imported past orders do not count.", v: ["100", "1,000", "5,000", "25,000"] },
+    { name: "Charge for extra orders", note: "The price never goes up because you sold more.", v: ["None", "None", "None", "None"] },
+    { name: "Order history", note: "How far back your reports can go.", v: ["90 days", "1 year", "Full", "Full"] },
+  ] },
+  { group: "Profit", rows: [
+    { name: "Profit dashboard", note: "Sales, every cost and what you keep, for any dates.", v: Y },
+    { name: "Profit by order, product and customer", note: "Open any of them to see each cost.", v: Y },
+    { name: "Profit and loss report", note: "From gross sales to net profit, line by line.", v: Y },
+    { name: "Saved dashboards", note: "Keep a different set of cards for each person or job.", v: ["1", "5", "20", "20"] },
+    { name: "Your own metrics", note: "Write a formula once and use it as a card.", v: ["3", "25", "25", "25"] },
+    { name: "Goals on each dashboard", note: "Put a target next to a number.", v: ["3", "12", "40", "40"] },
+  ] },
+  { group: "Costs", rows: [
+    { name: "Product, shipping and payment costs", note: "From Shopify, rules, files or your own entry.", v: Y },
+    { name: "Running costs", note: "Rent, apps, staff and packaging, spread over the right days.", v: Y },
+    { name: "Missing-cost warnings", note: "A missing cost is shown as a gap, never as $0.", v: Y },
+    { name: "Rows in a cost export", note: "For checking or editing in a spreadsheet.", v: ["500", "5,000", "20,000", "20,000"] },
+  ] },
+  { group: "Marketing and customers", rows: [
+    { name: "Ad platforms", note: "Google Ads is in early access. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
+    { name: "Customer value and repeat orders", note: "What each group of new customers is worth.", v: Y },
+    { name: "Your own customer groups", note: "Besides the groups that are ready to use.", v: ["3", "10", "50", "50"] },
+    { name: "Discounts and returns", note: "See which ones made or lost money.", v: Y },
+  ] },
+  { group: "Planning", rows: [
+    { name: "Profit simulator", note: "Test a price, an ad budget or a shipping change.", v: Y },
+    { name: "Saved simulations", note: "Keep a test and come back to it.", v: ["3", "10", "50", "50"] },
+    { name: "Financial plans", note: "A goal for the month or quarter, against real results.", v: ["1", "5", "20", "20"] },
+  ] },
+  { group: "Reports and stores", rows: [
+    { name: "Scheduled reports", note: "Sent by email, daily, weekly or monthly.", v: ["1", "10", "25", "25"] },
+    { name: "People on each schedule", note: "How many can get the same email.", v: ["1", "5", "10", "10"] },
+    { name: "Saved custom reports", note: "Choose the columns and keep the report.", v: ["1", "10", "50", "50"] },
+    { name: "Files", note: "Download what you see.", v: ["CSV, Excel, PDF", "CSV, Excel, PDF", "CSV, Excel, PDF", "CSV, Excel, PDF"] },
+    ...(LAUNCH.multiStore ? [{ name: "All your stores together", note: "Up to 10 stores in one total. Each needs a paid plan.", v: ["No", "Yes", "Yes", "Yes"] }] : []),
+  ] },
+];
+
+// 14-day free trial on the first paid plan (app module 23). Plans sold since
+// 2026-12-15 have no usage charge, so nothing is charged during a trial.
 export const TRIAL_DAYS = 14;
 export const TRIAL_NOTE =
-  "Growth and Scale start with a 14-day free trial of the plan fee on your first paid plan. Charges for orders above the included amount can still apply during the trial, up to the plan's maximum bill.";
+  "All charges are in USD and billed through Shopify, every 30 days or once a year. There is no charge for extra orders. The free trial is for your first paid plan.";
 
-export const FAQ = [
+export const OVER_LIMIT =
+  "The price stays the same. On a paid plan, the first time you pass the limit, every order is still counted. If it happens again in a later cycle, newer orders wait until the next cycle or until you move up. On Starter, new orders wait after the first 100.";
+
+export const FAQ: { q: string; a: string }[] = [
+  { q: "What does Optifin do?", a: "Optifin is a Shopify app that shows your true profit. It takes product costs, shipping, payment fees, ads and running costs off your sales, and tells you when a cost is missing." },
   { q: "Does Optifin work inside Shopify?", a: "Yes. You install it from the Shopify App Store and use it inside your Shopify admin. There is no separate account or login." },
-  { q: "Where do my costs come from?", a: "Product costs can come from Shopify's cost per item, a CSV import or manual entry. Shipping, payment fees and your own operating costs are added with simple rules." },
-  { q: "What happens if some costs are missing?", a: "Optifin shows it. Cards carry a note such as “Based on 93% of product costs”, and a missing cost is never counted as $0. The Action Center lists what to fix." },
-  { q: "Why might Optifin differ from Shopify reports?", a: "Shopify reports sales; Optifin subtracts costs Shopify does not track. Timezone, refunds and tax settings can also differ. The docs explain every difference, and the reconciliation view compares the two." },
-  { q: "Is my data safe?", a: "Optifin only reads data from Shopify, keeps every store's data separate, and does not intentionally store customer names, emails or addresses. Uninstalling removes access immediately." },
-  { q: "Is there a free trial?", a: "Yes. Your first paid plan (Growth or Scale) starts with a 14-day free trial of the plan fee. Shopify shows the trial on its approval screen. Charges for orders above the included amount can still apply during the trial, and there is a hard maximum per billing cycle. Cancel any time before the trial ends and you pay no plan fee." },
-  { q: "What happens when I pass 100 orders on the free plan?", a: "Orders beyond 100 in a billing cycle wait until the cycle resets or you upgrade. Everything already counted stays available. Reports and exports say how many orders are waiting, so a partial figure is never presented as a full total. The free plan never charges." },
-  { q: "Can I cancel anytime?", a: "Yes. Billing runs through Shopify, and you can change plans or uninstall at any time from your Shopify admin." },
+  { q: "Where do my costs come from?", a: "Product costs can come from Shopify's cost per item, a CSV file or your own entry. Shipping, payment fees and running costs such as rent are added with simple rules or files." },
+  { q: "What happens if a cost is missing?", a: "Optifin shows the gap and never counts it as $0. The To do page and Data health list what to fix." },
+  { q: "Why can Optifin differ from Shopify's reports?", a: "Shopify reports sales. Optifin also takes off costs that Shopify does not track. Time zone, refunds and tax settings can differ too. You can compare the two totals inside the app." },
+  { q: "How much does Optifin cost?", a: "Starter is free for up to 100 orders each billing cycle. Growth is $24.99, Scale is $59.99 and Plus is $129.99 a month. If you pay yearly, you pay for 10 months and get 12. There is no charge for extra orders." },
+  { q: "What if I get more orders than my plan includes?", a: OVER_LIMIT },
+  { q: "How does the free trial work?", a: "Your first paid plan starts with 14 free days. Shopify shows the first charge date before you approve." },
+  ...(LAUNCH.multiStore ? [{ q: "Can I see all my stores together?", a: "Yes, with stores on a paid plan. The total converts currencies, and you can split shared costs such as rent between stores." }] : []),
+  { q: "Is my data safe?", a: "Optifin only reads your store and keeps each store's data separate. It does not store customer names, emails or street addresses." },
+  { q: "How do I cancel?", a: "Switch to Starter or uninstall Optifin. It takes effect straight away and Shopify stops the charges." },
+];
+
+export const PRICING_FAQ: { q: string; a: string }[] = [
+  { q: "How am I charged?", a: "Through Shopify, on your Shopify bill. Optifin never asks for card details." },
+  { q: "What if I get more orders than my plan includes?", a: OVER_LIMIT },
+  { q: "Which orders count?", a: "Each new order counts once. Test orders, refunds, updates and imported past orders do not count." },
+  { q: "How does the free trial work?", a: "Your first paid plan starts with 14 free days. Shopify shows the first charge date before you approve. If you change plan during the trial, you keep the days you have left." },
+  { q: "What do I save by paying yearly?", a: "You pay for 10 months and get 12. If you go back to Starter during the year, the unused months come back as a Shopify app credit." },
+  ...(LAUNCH.multiStore ? [{ q: "What do I pay for more than one store?", a: "One store pays the full price. Every other store gets 20% off when it chooses a paid plan: Growth is $19.99, Scale is $47.99 and Plus is $103.99 a month." }] : []),
+  { q: "How do I cancel?", a: "Switch to Starter or uninstall Optifin. It takes effect straight away and Shopify stops the charges." },
 ];

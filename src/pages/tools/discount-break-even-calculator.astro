@@ -17,7 +17,6 @@ const faq: [string, string][] = [
   description="Free discount calculator: see how many extra sales a discount needs to pay for itself, the largest discount you can afford, and break-even ROAS on sale."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Discount break-even calculator", href: url }]}
   schema={toolSchema("Discount Break-even Calculator", faq)}
-  headerTone="dark"
 >
   <PageHero eyebrow="Free tool" title="Discount break-even calculator" lead="Before a sale or Black Friday, see how many more orders a discount needs just to earn what you earn today." />
   <CalcLayout title="Discount break-even calculator">
@@ -36,7 +35,7 @@ const faq: [string, string][] = [
         <dt>Largest discount before loss</dt><dd id="maxOut">—</dd>
         <dt>Break-even ROAS on sale</dt><dd id="beOut">—</dd>
       </dl>
-      <a class="btn btn--primary cta" href={installUrl("tool-discount")}>See what past discounts earned</a>
+      <a class="btn cta" href={installUrl("tool-discount")}>See what past discounts earned</a>
     </Fragment>
 
     <h2>Formulas</h2>

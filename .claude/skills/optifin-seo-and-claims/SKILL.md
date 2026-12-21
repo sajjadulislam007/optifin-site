@@ -22,17 +22,32 @@ Planning source: `plan/06-seo-strategy.md` and `plan/01-brand-and-messaging.md`.
   a shop-domain form.
 
 ## Claims
-- Only what the released V1 app does. Built-but-disabled features are labelled
-  "Coming soon": daily profit email/Slack, today vs yesterday glance,
-  click-through to orders/products, custom-metric upgrades, alerts, scheduled
-  reports and Google Sheets, ad platform connections, more cost sources,
-  Klaviyo, post-purchase surveys, product funnel.
+- Only what the released app does. The switches are `LAUNCH` in
+  `src/data/site.ts` (checked against `optifin` production on 2026-12-21):
+  live are Google Ads (always "early access"; sign-in may need an invite, so
+  offer "email us" rather than promising instant access), All stores
+  (multi-store), Plus, Shopify Sidekick, the To do list with its bell, news
+  and alert emails, scheduled reports. "Coming soon" (from `ROADMAP`): Meta
+  Ads, TikTok Ads, payment, shipping and supplier connections, Google Sheets
+  sync, custom-metric upgrades. Google Sheets is on in the app but not named
+  in the App Store listing, so the site keeps it off.
+- Use the app's names: "To do" (never "Action Center"), "Data health",
+  "Good to know". There is no Alerts page.
 - No "best", "#1", "first", "only", "most accurate", invented statistics, or
-  testimonials without written permission. No AI claims.
-- Prices: Starter free (100 eligible orders), Growth $19.99/month base
-  (500 orders, $0.02/extra to 2,000, max $49.99), Scale $49.99/month base
-  (2,000 orders, $0.01/extra to 10,000, max $129.99). Re-check against
+  testimonials without written permission. No AI claims about Optifin itself;
+  Sidekick is Shopify's assistant, which can answer from Optifin's numbers.
+- Prices (`FIXED_2026`): Starter free (100 orders every 30 days), Growth
+  $24.99 (1,000 orders), Scale $59.99 (5,000), Plus $129.99 (25,000). Yearly
+  costs 10 months. No charge for extra orders. 14-day trial on the first paid
+  plan. Extra stores 20% off ($19.99, $47.99, $103.99). Every plan has every
+  feature; plans differ only by amounts. Re-check against
   `optifin/app/utils/planCatalog.js` and the listing before publishing.
-- App screenshots come from synthetic demo data and carry the caption
+- Privacy: say "read-only" and "each store's data kept separate". Do not add
+  new claims about customer data until the protected customer data request
+  is settled in the app repo.
+- App screens on the marketing site are HTML mock-ups
+  (`src/components/screens/`) with sample data; the footer says "App screens
+  use sample data". Keep them in step with the app's real screens. Docs
+  screenshots come from synthetic demo data and carry the caption
   "Shown with sample data".
 - Comparison content: facts with a source link and "checked on <date>".

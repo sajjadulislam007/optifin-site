@@ -1,40 +1,13 @@
 ---
+// Pricing (redesign 2026-12, from experiments/looks/pricing.html). Plans,
+// limits and the comparison table come from data/site.ts, which mirrors
+// optifin/app/utils/planCatalog.js (FIXED_2026).
+import "../styles/pricing.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import Icon from "../components/Icon.astro";
-import { PLANS, TRIAL_NOTE, installUrl, launched } from "../data/site";
+import PlanCards from "../components/PlanCards.astro";
+import Faq from "../components/Faq.astro";
+import { PLANS, PLAN_TABLE, PRICING_FAQ, TRIAL_DAYS, TRIAL_NOTE, usd } from "../data/site";
 
-const rows: [string, string, string, string][] = [
-  ["Eligible orders included", "100 per cycle", "500", "2,000"],
-  ["Extra orders", "—", "$0.02 each, up to 2,000", "$0.01 each, up to 10,000"],
-  ["Maximum monthly bill", "Free", "$49.99", "$129.99"],
-  ["Profit dashboard, costs, orders, products, customers", "✓", "✓", "✓"],
-  ["Reporting history", "90 days", "365 days", "Full history"],
-  ["Saved views per report", "1", "10", "10"],
-  ["Custom metrics", "3", "25", "25"],
-  ["Custom report builder", "1 saved template", "10 saved reports", "50 with revision history"],
-  ["Exports", "CSV", "CSV, Excel, PDF", "CSV, Excel, PDF"],
-  ["Profit planning", "—", "✓", "✓"],
-  // Launch features (shown only once live; see LAUNCH in data/site.ts).
-  ...(launched(["reportDelivery"]) ? ([
-    ["Profit digest email", "Weekly or monthly", "Daily, weekly or monthly", "Daily, weekly or monthly"],
-    ["Scheduled reports", "1 schedule", "10 schedules", "25 schedules"],
-    ["Secure report links", "—", "10 active", "50 active"],
-  ] as [string, string, string, string][]) : []),
-  ...(launched(["googleSheets"]) ? ([
-    ["Google Sheets sync", "—", "—", "25 destinations"],
-  ] as [string, string, string, string][]) : []),
-  ...(launched(["alerts"]) ? ([
-    ["Alerts", "Essential data-safety alerts", "Profit, fee, promotion and stock alerts with your thresholds", "All alerts, longer baselines and advanced scopes"],
-  ] as [string, string, string, string][]) : []),
-  ...((launched(["metaAds"]) || launched(["googleAds"])) ? ([
-    ["Ad platforms (Meta Ads, Google Ads)", "One platform", "Both", "Both"],
-    ["Attribution history", "90 days", "365 days", "Full history"],
-  ] as [string, string, string, string][]) : []),
-  ...(launched(["surveys"]) ? ([
-    ["Post-purchase surveys", "1 survey", "5 surveys with exports", "25 surveys with exports"],
-  ] as [string, string, string, string][]) : []),
-];
 const schema = [{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -43,71 +16,108 @@ const schema = [{
   operatingSystem: "Shopify",
   offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.price.toFixed(2), priceCurrency: "USD" })),
 }];
+const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const pln = JSON.stringify(PLANS.map((p) => [p.name, p.orders, p.price, p.yearly]));
 ---
 <BaseLayout
-  title="Pricing: Free Starter Plan | Optifin"
-  description="Optifin pricing: Starter is free for 100 orders, Growth from $19.99/month, Scale from $49.99/month. Billed through Shopify, cancel any time."
+  title="Pricing: Free for 100 Orders, Then Fixed | Optifin"
+  description="Optifin pricing: Starter is free for 100 orders. Growth $24.99, Scale $59.99, Plus $129.99 a month, with no charge for extra orders. Billed through Shopify."
   breadcrumbs={[{ name: "Pricing", href: "/pricing/" }]}
   schema={schema}
-  headerTone="dark"
+  endTitle="Start with Starter"
+  campaign="pricing-footer"
 >
-  <PageHero eyebrow="Pricing" title="Start free. Pay as your store grows." lead="Billed through Shopify on your normal invoice. Change plans or cancel any time." center />
-
-  <section class="plans-wrap">
-    <div class="container plans" data-reveal-group>
-      {PLANS.map((p) => (
-        <article class:list={["plan card", { featured: p.featured }]}>
-          {p.featured && <span class="badge badge--soon flag">Most popular</span>}
-          <h2 class="h3">{p.name}</h2>
-          <p class="price"><span class="tabular">{p.priceLabel}</span>{p.price > 0 && <small>/month base</small>}</p>
-          <p class="note">{p.note}</p>
-          <a class:list={["btn", p.featured ? "btn--primary" : "btn--ghost"]} href={installUrl(`pricing-${p.key}`)}>Install on Shopify</a>
-          <ul>{p.highlights.map((h) => <li><Icon name="check" size={16} /> {h}</li>)}</ul>
-        </article>
-      ))}
-    </div>
+  <section class="hero ph1">
+    <h1 class="enter">One fixed price</h1>
+    <p class="s enter" style="--d:1">Start free. Move up only when you get more orders. The price never grows because you had a good month.</p>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <h2 class="h2 table-title" data-reveal>Compare plans</h2>
-      <div class="table-wrap" data-reveal>
-        <table>
-          <thead><tr><th scope="col">Feature</th>{PLANS.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
-          <tbody>{rows.map(([label, ...vals]) => <tr><th scope="row">{label}</th>{vals.map((v) => <td>{v}</td>)}</tr>)}</tbody>
-        </table>
+  <section class="plans-s">
+    <div class="w">
+      <div class="pick" data-plans={pln}>
+        <label for="o-i">How many orders do you get in a month?</label>
+        <output for="o-i" id="o-n">600</output>
+        <input type="range" id="o-i" min="0" max="100" value="52" aria-describedby="o-t" />
+        <p id="o-t" aria-live="polite"><b>Growth</b> fits you. That is about 4 cents an order.</p>
       </div>
-      <p class="small muted fine">
-        {TRIAL_NOTE} Prices in USD. An eligible order is a Shopify order Optifin processes in the billing cycle. Usage charges never exceed the plan's maximum.
-        Features marked coming soon on this site are not included in any plan yet.
-      </p>
+      <PlanCards campaign="pricing" centerSwitch />
+      <p class="cap">{TRIAL_NOTE}</p>
     </div>
   </section>
+
+  <section id="compare-plans">
+    <div class="w">
+      <h2>Every plan, line by line</h2>
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col"><span class="vis">Feature</span></th>
+            {PLANS.map((p) => (
+              <th scope="col" class:list={{ pop1: p.featured }}>{p.name}<em>{p.price === 0 ? <span>Free</span> : <span data-m={usd(p.price)} data-y={usd(p.yearly)}>{usd(p.price)}</span>}</em></th>
+            ))}
+          </tr>
+        </thead>
+        {PLAN_TABLE.map((g) => (
+          <tbody>
+            <tr class="g"><th colspan="5" scope="rowgroup"><h3>{g.group}</h3></th></tr>
+            {g.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.name}<em>{r.note}</em></th>
+                {r.v.map((v, i) => (
+                  <td data-l={PLANS[i].name} class:list={{ pop1: PLANS[i].featured }}>
+                    {v === "Yes" ? <span class="y"><Fragment set:html={tick} /><span class="vis">Yes</span></span> : v}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  </section>
+
+  <section data-dk>
+    <div class="w">
+      <div class="ih">
+        <h2>A busy month costs the same</h2>
+        <p class="lead">You will hear from us at 80% of your plan's orders. There is no surprise on your bill.</p>
+      </div>
+      <ol class="hows big3">
+        <li><b>First time over</b><p>On a paid plan, every order is still counted. You pay nothing extra.</p></li>
+        <li><b>If it happens again</b><p>Newer orders wait until the next cycle, or until you move up. Nothing is lost.</p></li>
+        <li><b>On Starter</b><p>New orders wait after the first 100. Move up when you are ready, with {TRIAL_DAYS} free days.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={PRICING_FAQ} title="Questions about paying" more={false} />
 </BaseLayout>
 
+<script>
+  // Which plan fits this many orders. The slider is logarithmic (10 to 25,000
+  // orders), and the cost per order follows the monthly/yearly switch.
+  const box = document.querySelector<HTMLElement>(".pick")!;
+  const PLN: [string, number, number, number][] = JSON.parse(box.dataset.plans!);
+  const i = document.querySelector<HTMLInputElement>("#o-i")!;
+  let yearly = false;
+  const fill = () => i.style.setProperty("--f", ((+i.value - +i.min) / (+i.max - +i.min)) * 100 + "%");
+  function pick() {
+    const raw = 10 * 2500 ** (+i.value / 100);
+    const st = raw < 200 ? 10 : raw < 1000 ? 50 : raw < 5000 ? 250 : 1000;
+    const n = Math.min(25000, Math.round(raw / st) * st);
+    const p = PLN.find((x) => n <= x[1]) ?? PLN[PLN.length - 1];
+    const c = ((yearly ? p[3] / 12 : p[2]) / n) * 100;
+    fill();
+    document.querySelector("#o-n")!.textContent = n.toLocaleString("en-US") + (n === 25000 ? "+" : "");
+    const each = c < 1 ? "half a cent" : Math.round(c) + (Math.round(c) === 1 ? " cent" : " cents");
+    document.querySelector("#o-t")!.innerHTML = `<b>${p[0]}</b> fits you. ` + (p[2] ? `That is about ${each} an order${yearly ? ", paid yearly" : ""}.` : "It is free.");
+    document.querySelectorAll<HTMLElement>(".plan").forEach((x) => x.classList.toggle("fit", x.dataset.plan === p[0]));
+  }
+  i.oninput = pick;
+  document.addEventListener("billing", (e) => { yearly = (e as CustomEvent).detail.yearly; pick(); });
+  pick();
+</script>
+
 <style>
-  .plans-wrap { background: linear-gradient(var(--navy-950) 0 40%, var(--surface) 40%); padding-bottom: 20px; }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .plan { padding: 34px; display: grid; gap: 16px; align-content: start; position: relative; box-shadow: var(--shadow); }
-  .plan.featured { border: 2px solid transparent;
-    background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a, 0deg), #2dd4bf, #2563eb, #3b82f6, #2dd4bf) border-box; }
-  @property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-  @media (prefers-reduced-motion: no-preference) { .plan.featured { animation: plan-spin 9s linear infinite; } }
-  @keyframes plan-spin { to { --a: 360deg; } }
-  .flag { position: absolute; top: -13px; left: 30px; background: var(--chip); }
-  .price { font-family: var(--font-display); font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .price small { font-size: 15px; color: var(--ink-muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
-  .note { color: var(--ink-soft); font-size: 14.5px; min-height: 3.2em; }
-  .plan ul { list-style: none; padding: 16px 0 0; margin: 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 15px; }
-  .plan li { display: flex; gap: 8px; }
-  .plan :global(svg) { color: var(--profit); flex: none; margin-top: 4px; }
-  .table-title { margin-bottom: 28px; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; }
-  th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-  thead th { background: var(--surface-2); font-family: var(--font-display); font-size: 16px; }
-  tbody th { font-weight: 500; }
-  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-  .fine { margin-top: 18px; max-width: 80ch; }
-  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+  .plans-s { padding-top: 4vh; }
 </style>

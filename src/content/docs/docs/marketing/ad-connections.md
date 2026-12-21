@@ -1,27 +1,26 @@
 ---
-title: "Connect Meta Ads and Google Ads"
-description: "Connect Meta Ads and Google Ads to Optifin to see ad spend inside net profit, with ROAS and POAS side by side. Read-only access."
+title: "Connect Google Ads"
+description: "Connect Google Ads to Optifin (early access) to see ad spend inside net profit, with ROAS and POAS side by side. Read-only access."
 sidebar:
   order: 1
-# Hidden until Meta Ads and Google Ads are live (LAUNCH in src/data/site.ts);
-# remove this line and restore the "Ads and marketing" sidebar group then.
-draft: true
 ---
 
 Connecting an ad platform brings your ad spend into Optifin, so net profit, profit after ads and POAS include what you actually paid for advertising.
 
+Google Ads is available in early access. If sign-in does not work for your account, email [support@optifin.app](mailto:support@optifin.app) and we will help. Meta Ads and TikTok Ads are [coming soon](/docs/account/coming-soon/); until then, you can add their spend as a [custom cost](/docs/costs/custom-costs/).
+
 ## Connect
 
-1. Go to **Settings → Integrations** and choose **Connect** next to Meta Ads or Google Ads.
-2. Sign in to the platform and approve **read-only** access.
-3. Choose the ad account. For Google Ads, choose the client account that runs your ads, not a manager (MCC) account.
+1. Go to **Settings → Integrations** and choose **Connect** next to Google Ads.
+2. Sign in to Google and approve **read-only** access.
+3. Choose the ad account: the client account that runs your ads, not a manager (MCC) account.
 4. Check the account's currency, time zone and the import window (up to 365 days), then choose **Start import**. Nothing is imported until you confirm.
 
 Use **Verify connection** to check access without importing anything.
 
 ## What is imported
 
-- Daily spend, impressions and clicks by campaign, ad set or ad group, and ad.
+- Daily spend, impressions and clicks by campaign, ad group and ad.
 - Conversions and conversion value as the platform reports them.
 - For Google Shopping and Performance Max, which products the spend went to.
 
@@ -33,7 +32,7 @@ Spend refreshes automatically twice an hour, and you can refresh on demand. Amou
 
 ## Ad spend check
 
-Every day Optifin compares the spend it imported with the ad account's own daily total. Differences of up to 1% are normal and ignored. A bigger gap opens an Action Center case to refresh or reconnect the account, and when 5% or more is missing, ad figures (ad spend, ROAS, POAS, profit after ads) show a note such as "Ad spend: 85% of Meta's reported spend imported". The case closes by itself once the numbers match.
+Every day Optifin compares the spend it imported with the ad account's own daily total. Differences of up to 1% are normal and ignored. A bigger gap adds a To do task to refresh or reconnect the account, and when 5% or more is missing, ad figures (ad spend, ROAS, POAS, profit after ads) show a note such as "Ad spend: 85% of Google's reported spend imported". The task closes by itself once the numbers match.
 
 ## Platform numbers vs Shopify numbers
 
@@ -41,11 +40,11 @@ Ad platforms count conversions with their own attribution windows, so they often
 
 ## Plans
 
-Starter connects one ad platform of your choice. Growth and Scale connect both Meta Ads and Google Ads.
+Starter connects one ad platform. Growth, Scale and Plus connect every supported ad platform.
 
 ## Disconnect
 
-Choose **Disconnect** in Settings → Integrations, or remove Optifin in the platform's own settings. Access stops immediately.
+Choose **Disconnect** in Settings → Integrations, or remove Optifin's access in your Google account settings. Access stops immediately.
 
 ## Related
 

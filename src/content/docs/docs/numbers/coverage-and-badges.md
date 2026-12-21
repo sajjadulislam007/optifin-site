@@ -19,7 +19,7 @@ In lists and tables the same note is shortened, for example **93% of costs**. Co
 
 ## Missing is never $0
 
-If a product has no cost, Optifin does **not** treat it as free. Profit that depends on it is marked, and the product appears in **Costs → Product costs** and the **Action Center**.
+If a product has no cost, Optifin does **not** treat it as free. Profit that depends on it is marked, and the product appears in **Costs → Product costs** and the **To do page**.
 
 ## How to clear a note
 
