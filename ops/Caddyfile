@@ -17,6 +17,20 @@
 		-Server
 	}
 
+	# Addresses from the earlier optifin.app site (crawled by Google in
+	# Aug-Sep 2026) that this site does not have: send them, permanently, to
+	# the closest page so search engines move them over instead of keeping 404s.
+	@old_data_requests path /data-requests /data-requests/
+	redir @old_data_requests /privacy/#your-rights permanent
+	@old_dpa path /dpa /dpa/
+	redir @old_dpa /terms/#data-protection permanent
+	@old_about path /about /about/
+	redir @old_about / permanent
+	@old_contact path /contact /contact/
+	redir @old_contact /support/ permanent
+	@old_readiness path /features/financial-readiness /features/financial-readiness/
+	redir @old_readiness /docs/getting-started/trusted-profit/ permanent
+
 	@assets path /_astro/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 

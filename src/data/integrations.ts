@@ -68,8 +68,10 @@ export const INTEGRATIONS: Integration[] = [
     slug: "meta-ads",
     name: "Meta Ads",
     status: LAUNCH.metaAds ? "live" : "soon",
-    title: "Meta Ads + Shopify Profit Integration | Optifin",
-    description: "Connect Meta Ads to Optifin: read-only Facebook and Instagram ad spend set against Shopify orders and costs for ROAS and POAS.",
+    title: LAUNCH.metaAds ? "Meta Ads + Shopify Profit Integration | Optifin" : "Meta Ads + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.metaAds
+      ? "Connect Meta Ads to Optifin: read-only Facebook and Instagram ad spend set against Shopify orders and costs for ROAS and POAS."
+      : "Coming soon to Optifin: read-only Meta Ads (Facebook and Instagram) spend set against Shopify orders and costs, for ROAS and POAS.",
     headline: "Meta ad spend, measured in profit.",
     lead: "Bring Facebook and Instagram ad spend into Optifin so every campaign is judged on profit after costs, not just platform-reported revenue.",
     reads: ["Ad account name, currency and time zone", "Daily spend, impressions and clicks by campaign, ad set and ad", "Platform-reported conversions and conversion value", "Ad names, status and creative thumbnails"],
@@ -93,8 +95,10 @@ export const INTEGRATIONS: Integration[] = [
     slug: "google-ads",
     name: "Google Ads",
     status: LAUNCH.googleAds ? "live" : "soon",
-    title: "Google Ads + Shopify Profit Integration | Optifin",
-    description: "Connect Google Ads to Optifin: read-only campaign, ad group and Shopping spend set against Shopify orders and costs.",
+    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit Integration | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.googleAds
+      ? "Connect Google Ads to Optifin: read-only campaign, ad group and Shopping spend set against Shopify orders and costs."
+      : "Coming soon to Optifin: read-only Google Ads campaign, ad group and Shopping spend set against Shopify orders and costs.",
     headline: "Google Ads judged on profit.",
     lead: "Import Google Ads spend, including Shopping and Performance Max, and see which campaigns make money after product, shipping and fees.",
     reads: ["Campaign, ad group and ad: daily cost, impressions, clicks", "Platform-reported conversions and conversion value", "Shopping and Performance Max product breakdown (item ID and title)", "Account currency and time zone"],
