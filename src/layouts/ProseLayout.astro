@@ -1,19 +1,26 @@
 ---
+// Text pages: security, privacy, terms (redesign 2, 2026-12-22). The hero,
+// then the text with a contents list built from its h2 headings.
 import BaseLayout from "./BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-interface Props { title: string; heading: string; description: string; lead?: string; eyebrow?: string; updated?: string; path: string }
-const { title, heading, description, lead, eyebrow, updated, path } = Astro.props;
+import Toc from "../components/Toc.astro";
+interface Props { title: string; heading: string; accent?: string; description: string; lead?: string; eyebrow?: string; updated?: string; path: string }
+const { title, heading, accent, description, lead, eyebrow, updated, path } = Astro.props;
 ---
-<BaseLayout title={title} description={description} breadcrumbs={[{ name: heading, href: path }]}>
-  <PageHero eyebrow={eyebrow} title={heading} lead={lead} />
-  <section class="section">
-    <div class="container">
-      {updated && <p class="updated">Last updated: {updated}</p>}
-      <div class="prose"><slot /></div>
+<BaseLayout title={title} description={description} breadcrumbs={[{ name: accent ? `${heading} ${accent.replace(/\.$/, "")}` : heading, href: path }]}>
+  <PageHero eyebrow={eyebrow} title={heading} accent={accent} lead={lead} />
+  <section class="pt">
+    <div class="w doc">
+      <Toc />
+      <div>
+        {updated && <p class="upd xst">Last updated {updated}</p>}
+        <div class="prose"><slot /></div>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .updated { color: var(--ink-muted); font-size: 15px; margin-bottom: 28px; }
+  .pt { padding-top: 0 !important; }
+  .upd { background: var(--tile); }
 </style>

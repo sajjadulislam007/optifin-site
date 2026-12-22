@@ -5,14 +5,17 @@ sidebar:
   order: 1
 ---
 
-import { Image } from "astro:assets";
-import dashboardKeyPerformance from "../../../../assets/screens/dashboard-key-performance.png";
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
-
-<Image src={dashboardKeyPerformance} alt="Key performance cards with comparisons and coverage badges" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
+<Walkthrough title="Read the dashboard" steps={[
+  { img: "dash-top", x: 341, y: 189, label: "Choose the dates and comparison" },
+  { img: "dash-top", x: 1100, y: 261, label: "Today so far, against yesterday" },
+  { img: "dash-metrics", x: 594, y: 339, label: "Click a card to see what is behind it" },
+  { img: "dash-metrics", x: 1265, y: 288, label: "Add a metric" },
+  { img: "dash-top", x: 1262, y: 189, label: "Export as CSV, Excel or PDF" },
+]} />
 
 <p class="sample-note">Shown with sample data.</p>
-
 
 ## Date range and comparison
 

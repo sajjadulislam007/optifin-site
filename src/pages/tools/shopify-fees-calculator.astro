@@ -6,18 +6,19 @@ import CalcField from "../../components/CalcField.astro";
 import { installUrl } from "../../data/site";
 import { toolSchema, toolUrl } from "../../data/tools";
 const url = toolUrl("shopify-fees-calculator");
-// Plan prices (monthly billing) and third-party transaction fees as listed on
-// shopify.com/pricing for the US, checked 2026-11-14. Card processing rates
+// Plan prices (monthly and yearly billing) and third-party transaction fees as
+// listed on shopify.com/pricing for the US, updated 2026-12-22. Card processing rates
 // vary by country and plan and are not listed there, so the merchant enters
 // their own; the default is an example only.
 const PLANS = [
-  { key: "basic", name: "Basic", price: 25, thirdParty: 2 },
-  { key: "grow", name: "Grow", price: 65, thirdParty: 1 },
-  { key: "advanced", name: "Advanced", price: 399, thirdParty: 0.6 },
+  { key: "basic", name: "Basic", price: 39, yearly: 29, thirdParty: 2 },
+  { key: "grow", name: "Grow", price: 105, yearly: 79, thirdParty: 1 },
+  { key: "advanced", name: "Advanced", price: 399, yearly: 299, thirdParty: 0.6 },
 ];
 const faq: [string, string][] = [
   ["What fees does Shopify charge?", "A monthly plan subscription, card processing on each payment, and, if you use a payment provider other than Shopify Payments, an extra transaction fee on each order. Apps, themes and domains are billed separately."],
   ["What is the Shopify third-party transaction fee?", "On US plans listed at shopify.com/pricing it is 2% on Basic, 1% on Grow and 0.6% on Advanced, charged on orders paid through a provider other than Shopify Payments, Shop Pay or Shop Pay Installments."],
+  ["How much is Shopify a month?", "On Shopify's US pricing page: Basic is $39, Grow $105 and Advanced $399 a month when paid monthly, or $29, $79 and $299 a month when paid yearly. Prices differ by country, so check shopify.com/pricing for yours."],
   ["Where do I find my exact card rate?", "In your Shopify admin under Settings → Payments. Rates depend on your country, plan and card type, so use the rate shown there rather than a published example."],
 ];
 ---
@@ -27,12 +28,18 @@ const faq: [string, string][] = [
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Shopify fees calculator", href: url }]}
   schema={toolSchema("Shopify Fees Calculator", faq)}
 >
-  <PageHero eyebrow="Free tool" title="Shopify fees calculator" lead="Add up what Shopify and your payment provider take each month, and what it is per order." />
+  <PageHero eyebrow="Free tool" title="Shopify fees" accent="calculator." lead="Add up what Shopify and your payment provider take each month, and what it is per order." />
   <CalcLayout title="Shopify fees calculator">
     <Fragment slot="inputs">
-      <label for="plan">Shopify plan <span class="hint">US monthly prices from shopify.com/pricing.</span>
+      <label for="plan">Shopify plan <span class="hint">US prices from shopify.com/pricing.</span>
         <select id="plan">
-          {PLANS.map((p) => <option value={p.key} data-price={p.price} data-third={p.thirdParty} selected={p.key === "basic"}>{p.name}: ${p.price}/month, {p.thirdParty}% third-party fee</option>)}
+          {PLANS.map((p) => <option value={p.key} data-price={p.price} data-yearly={p.yearly} data-third={p.thirdParty} selected={p.key === "basic"}>{p.name}: ${p.price}/month, {p.thirdParty}% third-party fee</option>)}
+        </select>
+      </label>
+      <label for="billing">Billing
+        <select id="billing">
+          <option value="monthly" selected>Paid monthly</option>
+          <option value="yearly">Paid yearly (lower monthly price)</option>
         </select>
       </label>
       <label for="provider">Payment provider
@@ -61,7 +68,7 @@ const faq: [string, string][] = [
 
     <h2>How the fees add up</h2>
     <p><strong>Card processing = sales × card rate + orders × fixed fee.</strong> <strong>Third-party fee = sales × plan's third-party rate</strong>, only when you do not use Shopify Payments. Add the plan subscription for the monthly total.</p>
-    <p>Plan prices and third-party rates come from Shopify's US pricing page (monthly billing; yearly billing is cheaper). The card rate fields are an example: rates differ by country, plan and card type, and international cards or currency conversion can cost more.</p>
+    <p>Plan prices and third-party rates come from Shopify's US pricing page: Basic $39, Grow $105 and Advanced $399 a month paid monthly, or $29, $79 and $299 a month paid yearly. The card rate fields are an example: rates differ by country, plan and card type, and international cards or currency conversion can cost more.</p>
     <h2>What this calculator leaves out</h2>
     <p>App subscriptions, Shopify Plus pricing, chargebacks and taxes. <a href="/features/costs/">Optifin</a> records the actual payment fee on each order, or applies the rule you set, so fees are part of every profit figure.</p>
     <h2>Questions</h2>
@@ -76,7 +83,8 @@ const faq: [string, string][] = [
     const third = (document.getElementById("provider") as HTMLSelectElement).value === "third";
     const sales = num("sales");
     const orders = num("orders");
-    const planFee = Number(plan.dataset.price);
+    const yearly = (document.getElementById("billing") as HTMLSelectElement).value === "yearly";
+    const planFee = Number(yearly ? plan.dataset.yearly : plan.dataset.price);
     const card = sales * (num("rate") / 100) + orders * num("fixed");
     const thirdFee = third ? sales * (Number(plan.dataset.third) / 100) : 0;
     const total = planFee + card + thirdFee;

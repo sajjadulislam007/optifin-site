@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CalcLayout from "../../components/CalcLayout.astro";
+import CalcField from "../../components/CalcField.astro";
+import { installUrl } from "../../data/site";
+import { toolSchema, toolUrl } from "../../data/tools";
+const url = toolUrl("free-shipping-threshold-calculator");
+const faq: [string, string][] = [
+  ["How do I set a free shipping threshold?", "Set it at the order value where an order with free shipping leaves at least as much profit as your average order does today. Most stores then round it up to a tidy number a little above their average order value."],
+  ["Should the threshold be above my average order value?", "Usually, yes. A threshold above your average order value nudges customers to add an item, which pays for the shipping. A threshold below it mostly gives shipping away on orders that would have happened anyway."],
+  ["Does free shipping always pay?", "No. It can raise conversion and order size, but it also moves the shipping cost onto you. Check after a few weeks whether orders over the threshold really leave more profit."],
+];
+---
+<BaseLayout
+  title="Free Shipping Threshold Calculator for Shopify | Optifin"
+  description="Free calculator: the order value at which you can offer free shipping and still keep the same profit per order as today, plus your break-even order value."
+  breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Free shipping threshold calculator", href: url }]}
+  schema={toolSchema("Free Shipping Threshold Calculator", faq)}
+>
+  <PageHero eyebrow="Free tool" title="Free shipping threshold" accent="calculator." lead="The order value at which free shipping still leaves you the profit you make today." />
+  <CalcLayout title="Free shipping threshold calculator">
+    <Fragment slot="inputs">
+      <CalcField id="aov" label="Average order value today" hint="Products only, before shipping." prefix="$" value="45" />
+      <CalcField id="m" label="Product margin" hint="What is left of the price after product cost." suffix="%" value="55" />
+      <CalcField id="ship" label="What shipping costs you per order" prefix="$" value="8" />
+      <CalcField id="paid" label="What customers pay for shipping today" prefix="$" value="5" />
+      <CalcField id="fee" label="Payment fee" suffix="%" value="2.9" />
+    </Fragment>
+    <Fragment slot="result">
+      <p class="label">Free shipping from</p>
+      <p class="big" id="th">—</p>
+      <dl>
+        <dt>Exact order value to keep today's profit</dt><dd id="ex">—</dd>
+        <dt>Profit per order today</dt><dd id="now">—</dd>
+        <dt>Lowest order you can ship free without a loss</dt><dd id="zero">—</dd>
+        <dt>Above today's average order</dt><dd id="over">—</dd>
+      </dl>
+      <a class="btn cta" href={installUrl("tool-free-shipping")}>See your shipping profit in Optifin</a>
+    </Fragment>
+
+    <h2>How the threshold is calculated</h2>
+    <p><strong>Profit today = order value × margin + shipping paid − shipping cost − payment fee on the whole payment.</strong></p>
+    <p><strong>Threshold = (profit today + shipping cost) ÷ (margin − payment fee)</strong>: the order value at which a free-shipping order leaves the same profit. We round it up to the next $5. The lowest order without a loss is shipping cost ÷ (margin − payment fee).</p>
+    <h2>Example</h2>
+    <p>A $45 order at 55% margin, $8 shipping cost and $5 paid by the customer leaves $20.30 after a 2.9% fee. With free shipping, an order needs to be $54.32 to leave the same $20.30, so set free shipping <strong>from $55</strong>, about 22% above today's average.</p>
+    <h2>What this calculator leaves out</h2>
+    <p>It assumes the same margin on every product and one shipping cost. <a href="/features/costs/">Optifin</a> uses the real shipping cost of each order, shows shipping profit (what customers paid against what it cost you) and how free-shipping offers performed, so you can check the threshold once it is live.</p>
+    <h2>Questions</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+  </CalcLayout>
+</BaseLayout>
+
+<script>
+  import { bind, num, set, money, pct } from "../../scripts/calc";
+  bind(() => {
+    const aov = num("aov"), m = Math.min(num("m"), 100) / 100, fee = num("fee") / 100, ship = num("ship"), paid = num("paid");
+    const now = aov * m + paid - ship - fee * (aov + paid);
+    set("now", money(now));
+    const k = m - fee;
+    if (k <= 0) { ["th", "ex", "zero", "over"].forEach((id) => set(id, "—")); return; }
+    const ex = Math.max(0, (now + ship) / k);
+    const th = Math.ceil(ex / 5) * 5;
+    set("ex", money(ex));
+    set("th", "$" + th.toLocaleString("en-US"));
+    set("zero", money(ship / k));
+    set("over", aov ? pct(th / aov - 1, 0) : "—");
+  });
+</script>

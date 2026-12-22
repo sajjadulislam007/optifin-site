@@ -1,0 +1,44 @@
+---
+title: "Add your product costs"
+description: "Product costs (COGS) are the biggest input to profit. Use Shopify's cost per item, the setup guide, manual entry or a CSV import, and check coverage."
+sidebar:
+  order: 3
+---
+
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
+
+Product costs (cost of goods sold, or COGS) are usually your largest cost. Without them, profit is overstated, so Optifin makes this the first setup step.
+
+## Four ways to add costs
+
+1. **Shopify cost per item.** If you already fill in *Cost per item* on your Shopify products, Optifin copies it for you.
+2. **The setup guide on the Dashboard.** It lists the products sold without a cost, best sellers first. Type what one unit costs you and move on.
+3. **Manual entry.** Open **Costs → Products** and choose **Edit** on any product or variant.
+4. **CSV import.** In **Costs → Products**, choose **Import CSV**, fill in costs by SKU or variant and import. You see every change before it is applied.
+
+## Add a cost, step by step
+
+<Walkthrough title="Add a product cost" steps={[
+  { img: "dash-top", x: 59, y: 637, label: "Open Costs" },
+  { img: "costs-overview", x: 386, y: 173, label: "Choose Products" },
+  { img: "costs-products", x: 1173, y: 640, label: "Click Edit on a product" },
+  { img: "costs-product-modal", x: 380, y: 522, label: "Type what one unit costs you" },
+  { img: "costs-product-modal", x: 1093, y: 802, label: "Save cost" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
+
+## Costs change over time
+
+Every cost has a start date. When a supplier raises prices, add the new cost from that date; older orders keep the cost that applied when they were sold. Choose **Past orders too** only when the old cost was wrong.
+
+## Check your coverage
+
+The **Products** tab shows how many variants have a cost and how many are missing. Missing costs are also tasks on the **To do** page and steps in the Dashboard's setup guide. A missing cost is never counted as $0.
+
+## Related
+
+- [Product costs in detail](/docs/costs/product-costs/)
+- [Coverage notes](/docs/numbers/coverage-and-badges/)
+
+Still stuck? Email [support@optifin.app](mailto:support@optifin.app).

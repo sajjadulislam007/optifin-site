@@ -11,7 +11,7 @@ export const SITE = {
   supportEmail: "support@optifin.app",
   tagline: "Your true Shopify profit, after every cost.",
   description:
-    "See your true Shopify profit after product costs, shipping, payment fees, ads and running costs. Optifin shows what is missing. Free Starter plan.",
+    "Shopify profit tracking after product costs, shipping, payment fees, ads and running costs, on every order. Optifin shows what is missing. Free plan.",
 };
 
 /** App Store link with campaign tracking for the page it is used on. */
@@ -33,6 +33,9 @@ export type Feature = {
   title: string;
   summary: string;
   screen: string;
+  /** One large sentence for the feature page. Words in *stars* are blue. */
+  statement: string;
+  icon: string;
   points: { title: string; body: string }[];
   docs: string;
   seoTitle: string;
@@ -47,8 +50,8 @@ export type Feature = {
 //
 // Google Ads is live as early access (Google approved its access 2026-12-12).
 // Meta, TikTok and every cost connector stay off until each is tested
-// (owner decision 2026-12-19). Google Sheets delivery is switched on in the
-// app, but the App Store listing does not name it, so the site does not either.
+// (owner decision 2026-12-19). Google Sheets delivery went live with the
+// December release (owner, 2026-12-22).
 export const LAUNCH = {
   metaAds: false,
   googleAds: true, // early access
@@ -57,9 +60,9 @@ export const LAUNCH = {
   surveys: false,
   alerts: true,
   reportDelivery: true, // profit digest email and scheduled email reports
-  googleSheets: false,
+  googleSheets: true, // in production (owner confirmed 2026-12-22)
   multiStore: true, // All stores (Module 33), paid plans
-  sidekick: true, // read-only Sidekick tools (Module 32)
+  sidekick: true, // read-only Sidekick tools (Module 32), in production (owner confirmed 2026-12-22)
 } as const;
 export type LaunchKey = keyof typeof LAUNCH;
 export const launched = (keys: LaunchKey[] = []) => keys.every((k) => LAUNCH[k]);
@@ -68,6 +71,8 @@ const when = <T,>(keys: LaunchKey[], items: T[]): T[] => (launched(keys) ? items
 const ALL_FEATURES: Feature[] = [
   {
     slug: "profit-dashboard",
+    statement: "A missing cost is *never* counted as *$0.*",
+    icon: "chart",
     name: "Profit dashboard",
     eyebrow: "Dashboard",
     title: "Your true profit, and what is still missing.",
@@ -77,6 +82,7 @@ const ALL_FEATURES: Feature[] = [
     points: [
       { title: "It tells you what is missing", body: "A card that rests on incomplete costs says so, such as “Ad spend is not counted yet”. A missing cost is never shown as $0." },
       { title: "Fair comparisons", body: "Compare with the previous period, month or year. When a comparison would mislead, it pauses and the card says why." },
+      { title: "A setup guide", body: "While a cost is missing, the dashboard shows what is left and lets you type a unit cost right there." },
       { title: "Today so far", body: "Today against yesterday at the same time of day, so half a day is never set against a whole one." },
       { title: "Click any number", body: "Open the orders or products behind a card, on the same dates." },
       { title: "Where your sales went", body: "One bar shows the product costs, shipping, fees, ads and running costs taken from your sales, and what you kept." },
@@ -85,12 +91,14 @@ const ALL_FEATURES: Feature[] = [
       { title: "Export", body: "Download the dashboard as CSV, Excel or PDF." },
     ],
     docs: "/docs/dashboard/overview/",
-    seoTitle: "Shopify Profit Dashboard That Shows Gaps | Optifin",
+    seoTitle: "Shopify Profit Tracker Dashboard That Shows Gaps | Optifin",
     seoDescription:
       "A Shopify profit dashboard that shows profit, margin and where your sales went, and says when a cost is missing instead of counting it as $0.",
   },
   {
     slug: "costs",
+    statement: "Old orders keep their *old* costs.",
+    icon: "coins",
     name: "Costs",
     eyebrow: "Costs",
     title: "Every cost in one place, with nothing silently missing.",
@@ -100,6 +108,7 @@ const ALL_FEATURES: Feature[] = [
     points: [
       { title: "Product costs with history", body: "From Shopify's cost per item, a CSV file or your own entry. Costs have start dates, so old orders keep the old cost." },
       { title: "Shipping", body: "Rules by country, method or weight, or import the label costs you paid." },
+      { title: "Shipping profit", body: "What customers paid for shipping against what it cost you, and your rules against the real label cost." },
       { title: "Payment fees", body: "The fee Shopify recorded, or your own rates for each way your customers pay." },
       { title: "Bundles", body: "Give a bundle a recipe and its cost comes from the products inside it." },
       { title: "Running costs", body: "Rent, staff, apps and packaging, once or every month, spread over the right days." },
@@ -112,6 +121,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "orders-and-products",
+    statement: "See what *every* order left you.",
+    icon: "box",
     name: "Orders and products",
     eyebrow: "Orders and products",
     title: "Profit on every order and every product.",
@@ -131,6 +142,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "customers",
+    statement: "Value customers by *profit,* not by sales.",
+    icon: "users",
     name: "Customers",
     eyebrow: "Customers",
     title: "Know what a customer is really worth.",
@@ -149,6 +162,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "marketing",
+    statement: "A campaign that sells but *loses* money stands out.",
+    icon: "target",
     name: "Marketing",
     eyebrow: "Google Ads, early access",
     title: "Judge ads by profit, not clicks.",
@@ -170,6 +185,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "alerts-and-delivery",
+    statement: "Missing costs are *never* quiet.",
+    icon: "mail",
     name: "Email and alerts",
     eyebrow: "Email and alerts",
     title: "Your profit, sent to you.",
@@ -191,6 +208,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "reports",
+    statement: "From gross sales to *net profit,* line by line.",
+    icon: "doc",
     name: "Reports",
     eyebrow: "Reports",
     title: "A real profit and loss, and reports you can build.",
@@ -209,6 +228,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "action-center",
+    statement: "Only what *you* can fix, one question at a time.",
+    icon: "check",
     name: "To do",
     eyebrow: "To do",
     title: "Problems become a short to-do list.",
@@ -227,6 +248,8 @@ const ALL_FEATURES: Feature[] = [
   },
   {
     slug: "simulator",
+    statement: "Try it here before you try it in your *store.*",
+    icon: "sliders",
     name: "Planning",
     eyebrow: "Simulator and planning",
     title: "Test a decision before you make it.",
@@ -242,6 +265,56 @@ const ALL_FEATURES: Feature[] = [
     seoTitle: "Shopify Profit Simulator and Planning | Optifin",
     seoDescription:
       "Test price, cost and ad-spend changes for your Shopify store before you make them, and plan monthly profit against your real results.",
+  },
+  {
+    slug: "all-stores",
+    statement: "All your stores, *one* profit.",
+    icon: "globe",
+    name: "All your stores",
+    eyebrow: "All your stores",
+    title: "Every store, one profit.",
+    summary:
+      "See up to 10 Shopify stores as one business, in one currency, with rent and other shared costs split between them.",
+    screen: "all-stores",
+    points: [
+      { title: "One total", body: "Profit, sales and orders of every store together, each day converted to the currency you choose." },
+      { title: "Which store moved your profit", body: "Step by step, what each store added or took away since the period before." },
+      { title: "Shared costs", body: "Rent, staff or an app you pay once, split by sales, by orders or equally. Each store's own profit stays the same." },
+      { title: "Compare two stores", body: "Two stores side by side, and the same product across stores by SKU." },
+      { title: "You choose who sees it", body: "Only you at first. Choose Everyone in a store to share the total with the people who work there." },
+      { title: "20% off extra stores", body: "Every store in the total needs a paid plan. One store pays the full price and every other store gets 20% off." },
+    ],
+    docs: "/docs/dashboard/all-stores/",
+    seoTitle: "Shopify Multi-Store Profit Dashboard | Optifin",
+    seoDescription:
+      "See the profit of up to 10 Shopify stores together, in one currency, with shared costs split by sales, orders or equally. Compare stores side by side.",
+    launch: ["multiStore"],
+  },
+  {
+    slug: "sidekick",
+    statement: "Ask a question. Get *Optifin's* numbers.",
+    icon: "chat",
+    name: "Ask Sidekick",
+    eyebrow: "Ask Sidekick",
+    title: "Ask Sidekick about your profit.",
+    summary:
+      "Ask Shopify's Sidekick about your profit and get Optifin's own figures back: the same numbers as your dashboard, with a note when costs are still missing.",
+    screen: "sidekick",
+    points: [
+      { title: "Profit for any dates", body: "Profit, sales, orders and costs for the dates you name, marked as profit so far when a cost is missing." },
+      { title: "Compare periods", body: "Against the period before or last year. Changes are held back while either period is missing costs." },
+      { title: "Products", body: "Your best and worst products by profit, the ones losing money and the ones with no cost." },
+      { title: "Missing costs", body: "What is missing, how much it affects, and the page where you fix it." },
+      { title: "Ads", body: "Spend, ROAS, MER and profit after ads, by channel." },
+      { title: "Your To do list", body: "What only you can fix, most important first." },
+      { title: "Read only", body: "Sidekick only reads Optifin's figures. It cannot change your store or your settings, and gets no customer names or emails." },
+      { title: "From the dashboard", body: "Open More on the dashboard and choose Ask Sidekick about this period." },
+    ],
+    docs: "/docs/dashboard/ask-sidekick/",
+    seoTitle: "Ask Shopify Sidekick About Your Profit | Optifin",
+    seoDescription:
+      "Ask Shopify Sidekick about your store's profit, products, ads and missing costs, and get the same figures as your Optifin dashboard. Read only.",
+    launch: ["sidekick"],
   },
 ];
 
@@ -262,7 +335,7 @@ export const ALSO_INCLUDED = [
 const ROADMAP: { title: string; body: string; icon: string; launch?: LaunchKey[] }[] = [
   { title: "Meta Ads", body: "Facebook and Instagram ad spend next to your real sales.", icon: "plug", launch: ["metaAds"] },
   { title: "TikTok Ads", body: "TikTok ad spend next to your Shopify sales.", icon: "plug" },
-  { title: "Payment fee connections", body: "Exact fees from Shopify Payments, Stripe and PayPal.", icon: "coins" },
+  { title: "Payment fee connections", body: "Exact fees from Shopify Payments, Stripe and PayPal, and a walk from card sales to your payout.", icon: "coins" },
   { title: "Shipping connections", body: "What each label cost, from ShipStation and Shopify Shipping.", icon: "box" },
   { title: "Supplier connections", body: "Printing and shipping costs from Printful, Printify, Gelato and CJ Dropshipping.", icon: "box" },
   { title: "Google Sheets sync", body: "A saved report kept in sync with a spreadsheet you choose.", icon: "calendar", launch: ["googleSheets"] },

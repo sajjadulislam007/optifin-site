@@ -1,11 +1,17 @@
 ---
-// Shared shell for the free calculators: inputs on one side, live result on
-// the other, explanation below.
+// Shared shell for the free calculators (redesign 2, 2026-12-22): inputs in a
+// grey tile, the live result in a black one, then the explanation with a
+// contents list, and three more calculators.
+import Toc from "./Toc.astro";
+import Icon from "./Icon.astro";
+import { TOOLS, toolUrl } from "../data/tools";
 interface Props { title: string }
 const { title } = Astro.props;
+const here = TOOLS.findIndex((t) => Astro.url.pathname.startsWith(toolUrl(t.slug)));
+const more = [1, 2, 3].map((n) => TOOLS[(Math.max(here, 0) + n) % TOOLS.length]);
 ---
-<section class="section calc-section">
-  <div class="container calc">
+<section class="calc-section">
+  <div class="w calc enter" style="--d:3">
     <form class="calc-form card" aria-label={title} onsubmit="return false">
       <slot name="inputs" />
     </form>
@@ -14,18 +20,34 @@ const { title } = Astro.props;
     </div>
   </div>
 </section>
-<section class="section section--soft">
-  <div class="container prose">
-    <slot />
+<section class="calc-text">
+  <div class="w doc">
+    <Toc />
+    <div class="prose"><slot /></div>
+  </div>
+</section>
+<section>
+  <div class="w">
+    <div class="sh"><h2>More free calculators</h2></div>
+    <div class="lts" data-reveal-group>
+      {more.map((t, i) => (
+        <a class:list={["lt", { dk: i === 0 }]} href={toolUrl(t.slug)}>
+          <span class="k">{t.group}</span>
+          <b>{t.name}</b>
+          <span class="d">{t.summary}</span>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
   /* A grey tile for the inputs and a black tile for the live result, like the
      calculator strip on the home page. */
-  .calc-section { padding-top: 0; }
+  .calc-section { padding-top: 0; margin-top: calc(var(--s) * -.35); }
   .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-  .calc-form { padding: 34px; display: grid; gap: 18px; border-radius: 28px; }
+  .calc-form { padding: clamp(28px, 3vw, 46px); display: grid; gap: 20px; border-radius: 34px; }
   .calc-form :global(label) { display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
   .calc-form :global(.hint) { font-weight: 450; color: var(--soft); font-size: 14px; }
   .calc-form :global(.field) { position: relative; display: flex; align-items: center; }
@@ -39,7 +61,7 @@ const { title } = Astro.props;
   .calc-form :global(select) { padding: 0 16px; font-size: 17px; }
   .calc-form :global(input.pct) { padding: 0 96px 0 16px; }
   .calc-form :global(input:focus), .calc-form :global(select:focus) { outline: none; box-shadow: inset 0 0 0 2px var(--b); }
-  .calc-result { border-radius: 28px; background: #0b0b0b; color: #fff; padding: 38px; display: grid; align-content: center; gap: 24px; --soft: #a6a6a6; --rule: #ffffff2b; }
+  .calc-result { border-radius: 34px; background: #0b0b0b; color: #fff; padding: clamp(30px, 3.4vw, 54px); position: relative; overflow: hidden; box-shadow: 0 40px 80px -40px #0008; display: grid; align-content: center; gap: 24px; --soft: #a6a6a6; --rule: #ffffff2b; }
   .calc-result :global(.big) { font-size: clamp(56px, 6.4vw, 104px); font-weight: 500; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
   .calc-result :global(.label) { color: var(--soft); font-size: 17px; font-weight: 500; }
   .calc-result :global(dl) { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 0; font-size: 17px; }
@@ -48,6 +70,8 @@ const { title } = Astro.props;
   .calc-result :global(dd) { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
   .calc-result :global(.cta) { justify-self: start; background: #fff; color: #0b0b0b; }
   .calc-result :global(.cta:hover) { background: var(--b); color: #fff; }
+  .calc-result::after { content: ""; position: absolute; right: -25%; top: -35%; width: 75%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #257de04d, transparent); pointer-events: none; }
+  .calc-result > :global(*) { position: relative; z-index: 1; }
   .calc > *, .calc-result :global(dt), .calc-result :global(dd) { min-width: 0; }
   .calc-result :global(dt) { padding-right: 12px; }
   @media (max-width: 900px) { .calc { grid-template-columns: 1fr; } .calc-form, .calc-result { padding: 24px; } }

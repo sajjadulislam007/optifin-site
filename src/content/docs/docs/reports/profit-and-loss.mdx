@@ -5,16 +5,25 @@ sidebar:
   order: 1
 ---
 
-import { Image } from "astro:assets";
-import profitAndLoss from "../../../../assets/screens/profit-and-loss.png";
-
-
-<Image src={profitAndLoss} alt="Profit and Loss report" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
-
-<p class="sample-note">Shown with sample data.</p>
-
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
 The Profit and Loss report shows every line from gross sales to net profit for the selected period. Choose a **report interval** (daily, weekly or monthly; intervals that do not fit the range are disabled) and export the statement.
+
+- **Data reliability** says how complete the numbers behind the statement are, so you know when to trust it.
+- **New and returning customers** shows sales and profit from first orders next to repeat orders.
+- Show lines as amounts or as a share of sales, and export to CSV, Excel or PDF.
+
+<Walkthrough title="Profit and loss" steps={[
+  { img: "pl-top", x: 65, y: 608, label: "Open Reports" },
+  { img: "pl-top", x: 308, y: 173, label: "Profit and loss" },
+  { img: "pl-top", x: 318, y: 303, label: "Choose the dates" },
+  { img: "pl-top", x: 320, y: 360, label: "How complete the data is" },
+  { img: "pl-statement", x: 306, y: 381, label: "From gross sales to net sales" },
+  { img: "pl-statement", x: 313, y: 630, label: "Gross profit after product costs" },
+  { img: "pl-top", x: 1296, y: 239, label: "Export the statement" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
 
 ## Related
 

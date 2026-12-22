@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CalcLayout from "../../components/CalcLayout.astro";
+import CalcField from "../../components/CalcField.astro";
+import { installUrl } from "../../data/site";
+import { toolSchema, toolUrl } from "../../data/tools";
+const url = toolUrl("fixed-cost-break-even-calculator");
+const faq: [string, string][] = [
+  ["What are fixed costs for a Shopify store?", "Costs you pay whether you sell or not: your Shopify plan, apps, staff, rent, software, insurance and an accountant. Product cost, shipping, payment fees and most ad spend grow with each order, so they are not fixed."],
+  ["How many orders do I need to break even?", "Divide your monthly fixed costs by what one order leaves after its own costs and ads. If an order leaves $18 and fixed costs are $4,000 a month, you need 223 orders a month before you make any profit."],
+  ["What if each order leaves nothing?", "Then no number of orders covers your fixed costs: selling more only loses more. Raise prices, lower product or shipping cost, or spend less on ads per order first."],
+];
+---
+<BaseLayout
+  title="Break-Even Orders Calculator for Fixed Costs | Optifin"
+  description="Free break-even calculator for Shopify: how many orders a month you need to cover rent, apps, staff and subscriptions, and your profit at today's orders."
+  breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Fixed-cost break-even calculator", href: url }]}
+  schema={toolSchema("Fixed-Cost Break-Even Calculator", faq)}
+>
+  <PageHero eyebrow="Free tool" title="Fixed-cost break-even" accent="calculator." lead="How many orders a month you need before rent, apps, staff and subscriptions are paid for." />
+  <CalcLayout title="Fixed-cost break-even calculator">
+    <Fragment slot="inputs">
+      <CalcField id="staff" label="Staff and rent, a month" prefix="$" value="3000" />
+      <CalcField id="apps" label="Shopify plan, apps and software, a month" prefix="$" value="400" />
+      <CalcField id="other" label="Other fixed costs, a month" hint="Accountant, insurance, storage." prefix="$" value="600" />
+      <CalcField id="aov" label="Average order value" prefix="$" value="60" />
+      <CalcField id="varc" label="Costs per order" hint="Product cost, shipping and payment fees for one order." prefix="$" value="34" />
+      <CalcField id="ads" label="Ad spend per order" prefix="$" value="8" />
+      <CalcField id="now" label="Orders a month today" value="300" step="1" />
+    </Fragment>
+    <Fragment slot="result">
+      <p class="label">Orders a month to break even</p>
+      <p class="big" id="be">—</p>
+      <dl>
+        <dt>Fixed costs a month</dt><dd id="fix">—</dd>
+        <dt>Each order leaves</dt><dd id="per">—</dd>
+        <dt>Orders a day</dt><dd id="day">—</dd>
+        <dt>Sales needed a month</dt><dd id="rev">—</dd>
+        <dt>Profit a month at today's orders</dt><dd id="pnow">—</dd>
+      </dl>
+      <a class="btn cta" href={installUrl("tool-fixed-break-even")}>Plan your month in Optifin</a>
+    </Fragment>
+
+    <h2>How the break-even point is calculated</h2>
+    <p><strong>Each order leaves = average order value − costs per order − ad spend per order.</strong></p>
+    <p><strong>Break-even orders = monthly fixed costs ÷ what each order leaves</strong>, rounded up. Profit at today's orders = today's orders × what each order leaves − fixed costs.</p>
+    <h2>Example</h2>
+    <p>Fixed costs of $4,000 a month. A $60 order costs $34 to make, ship and get paid for, and $8 in ads, so it leaves $18. You need <strong>223 orders a month</strong>, about 7.4 a day, or $13,380 in sales. At 300 orders you keep $1,400.</p>
+    <h2>What this calculator leaves out</h2>
+    <p>It assumes every order is average and every month is the same. <a href="/features/simulator/">Optifin</a> spreads your running costs over the right days, works out what each real order left, and lets you plan a month with a base, best and worst case, then shows your real results against the plan.</p>
+    <h2>Questions</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+  </CalcLayout>
+</BaseLayout>
+
+<script>
+  import { bind, num, set, money } from "../../scripts/calc";
+  bind(() => {
+    const fix = num("staff") + num("apps") + num("other");
+    const per = num("aov") - num("varc") - num("ads");
+    set("fix", money(fix));
+    set("per", money(per));
+    set("pnow", money(num("now") * per - fix));
+    if (per <= 0) { set("be", "Never"); set("day", "—"); set("rev", "—"); return; }
+    const be = Math.ceil(fix / per);
+    set("be", be.toLocaleString("en-US"));
+    set("day", (fix / per / 30).toFixed(1));
+    set("rev", money(be * num("aov")));
+  });
+</script>

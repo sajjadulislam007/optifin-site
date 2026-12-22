@@ -1,31 +1,40 @@
 ---
 title: "Custom costs"
-description: "Add operating and per-order costs in Optifin: recurring or one-off, with conditions such as country or sales channel."
+description: "Add running costs and per-order costs in Optifin: one-off or repeating, with conditions such as country or sales channel."
 sidebar:
   order: 3
 ---
 
-import { Image } from "astro:assets";
-import costsCustom from "../../../../assets/screens/costs-custom.png";
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
+Custom costs cover everything Shopify does not know about: apps, staff, rent, packaging, agency fees.
 
-Custom costs cover everything that is not a product, shipping or payment cost: app subscriptions, salaries, rent, packaging, agency fees.
-
-<Image src={costsCustom} alt="Custom costs list with behaviors and statuses" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
+<Walkthrough title="Add a custom cost" steps={[
+  { img: "costs-overview", x: 722, y: 173, label: "Open the Custom tab" },
+  { img: "costs-custom", x: 1273, y: 251, label: "Add custom cost" },
+  { img: "costs-custom-form", x: 402, y: 401, label: "Name it" },
+  { img: "costs-custom-form", x: 665, y: 401, label: "Enter the amount" },
+  { img: "costs-custom-form", x: 928, y: 401, label: "Choose how often" },
+  { img: "costs-custom-form", x: 286, y: 513, label: "Per order, or a running cost" },
+  { img: "costs-custom-form", x: 313, y: 713, label: "Add cost" },
+]} />
 
 <p class="sample-note">Shown with sample data.</p>
 
+## Two kinds of cost
 
-## Two behaviors
-
-- **Operating** costs are fixed costs for the business. They reduce net profit.
-- **Per-order (variable)** costs apply to each matching order. They reduce contribution profit.
+- **Part of each order**, like packaging. It comes off profit before ads.
+- **A running cost of the business**, like rent or apps. It comes off net profit, spread over the right days.
 
 ## Schedule and conditions
 
-Costs can be one-off or recurring, start and end on set dates, and apply only to orders that match conditions such as country, sales channel or order value.
+Costs can be one-off or repeating (weekly, monthly and more), start and end on set dates, and apply only to orders that match conditions such as country, sales channel or order value (**Only apply to some orders**). A cost can also be a share of ad spend, such as an agency fee.
 
-Every change is kept in the cost's history.
+Every change is kept in the cost's history, and **Archive** retires a cost without losing it.
+
+## Costs shared by several stores
+
+If you run several stores and pay a cost once for all of them, such as rent, staff or an app, add it as a **shared cost** on the All stores tab instead of in one store. It is split between the stores by sales, by orders or equally, and lowers only the total of all stores. See [All your stores](/docs/dashboard/all-stores/#shared-costs).
 
 ## Related
 

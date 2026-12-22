@@ -1,7 +1,31 @@
 ---
+// Features (redesign 2, 2026-12-22): a centred hero, then one large panel per
+// feature with its live app screen (sample data) cropped beside the words,
+// then the smaller things that are included, as a bento.
+import "../../styles/screens.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import Statement from "../../components/Statement.astro";
+import Icon from "../../components/Icon.astro";
+import MailMock from "../../components/MailMock.astro";
 import { ALSO_INCLUDED, FEATURES, installUrl } from "../../data/site";
+import Dashboard from "../../components/screens/Dashboard.astro";
+import Gaps from "../../components/screens/Gaps.astro";
+import Orders from "../../components/screens/Orders.astro";
+import Customers from "../../components/screens/Customers.astro";
+import Marketing from "../../components/screens/Marketing.astro";
+import Reports from "../../components/screens/Reports.astro";
+import Checklist from "../../components/screens/Checklist.astro";
+import Planning from "../../components/screens/Planning.astro";
+import AllStores from "../../components/screens/AllStores.astro";
+import Sidekick from "../../components/screens/Sidekick.astro";
+
+const screens: Record<string, any> = {
+  "profit-dashboard": Dashboard, costs: Gaps, "orders-and-products": Orders, customers: Customers,
+  marketing: Marketing, reports: Reports, "action-center": Checklist, simulator: Planning,
+  "all-stores": AllStores, sidekick: Sidekick,
+};
+const ALSO_ICONS = ["tag", "undo", "layers", "chat", "globe", "funnel", "coins", "check"];
 ---
 <BaseLayout
   title="Features: Shopify Profit Analytics | Optifin"
@@ -9,52 +33,85 @@ import { ALSO_INCLUDED, FEATURES, installUrl } from "../../data/site";
   breadcrumbs={[{ name: "Features", href: "/features/" }]}
   campaign="features-end"
 >
-  <PageHero eyebrow="Features" title="Everything behind your true profit." lead="Every report starts from profit, not from sales. Every plan has every feature.">
+  <PageHero eyebrow="Features" title="Everything behind" accent="your true profit." lead="Every report starts from profit, not from sales. And every plan has every feature.">
     <a class="btn" href={installUrl("features")}>Install on Shopify</a>
     <a class="go" href="/pricing/">See the plans</a>
   </PageHero>
 
-  <section class="list-s">
+  <section class="chap">
     <div class="w">
-      <ul class="rows">
-        {FEATURES.map((f) => (
-          <li data-reveal>
-            <a href={`/features/${f.slug}/`}>
-              <span class="ey">{f.eyebrow}</span>
-              <span class="tt">{f.title}</span>
-              <span class="sm">{f.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <nav class="jump" aria-label="Features on this page">
+        {FEATURES.map((f) => <a href={`#${f.slug}`}>{f.name}</a>)}
+      </nav>
+      {FEATURES.map((f, i) => {
+        const S = screens[f.slug];
+        return (
+          <article class:list={["pan", { dk: i % 3 === 1 }]} id={f.slug} data-reveal>
+            <div class="pt">
+              <span class="kicker">{f.eyebrow}</span>
+              <h2>{f.title}</h2>
+              <p>{f.summary}</p>
+              <a class="go" href={`/features/${f.slug}/`}>Learn more<span class="vis"> about {f.name.toLowerCase()}</span></a>
+            </div>
+            <div class="pv keep" aria-hidden="true">
+              {S ? <div class="mini"><S /></div> : <div class="mailw"><MailMock /></div>}
+            </div>
+          </article>
+        );
+      })}
+      <p class="note">App screens are shown with sample data.</p>
     </div>
   </section>
 
+  <Statement text="Every plan has *every* feature." sub="Plans differ only by how many orders they include and how much you can save. Starter is free." />
+
   <section>
     <div class="w">
-      <div class="ih">
+      <div class="sh">
         <h2>Also included</h2>
         <p class="lead">The details that make the number complete.</p>
       </div>
-      <ul class="also ticks">
-        {ALSO_INCLUDED.map((x) => <li>{x}</li>)}
+      <ul class="xb also" data-reveal-group>
+        {ALSO_INCLUDED.map((x, i) => (
+          <li class:list={["xt", "w3", { dk: i === 0, bl: i === 5 }]}>
+            <span class="xic"><Icon name={ALSO_ICONS[i % ALSO_ICONS.length]} size={26} /></span>
+            <h3>{x}</h3>
+          </li>
+        ))}
       </ul>
       <p class="cap"><a class="go" href="/coming-soon/">See what is coming next</a></p>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  import { initScreens } from "../../scripts/screens";
+  initScreens();
+</script>
+
 <style>
-  .list-s { padding-top: 0; }
-  .rows li { border-top: 1px solid var(--rule); }
-  .rows li:last-child { border-bottom: 1px solid var(--rule); }
-  .rows a { display: grid; grid-template-columns: 14em 1.2fr 1fr; gap: 12px 44px; align-items: baseline; padding: 30px 0; transition: color .2s; }
-  .rows a:hover .tt { color: var(--b); }
-  .ey { color: var(--b); font-weight: 600; font-size: 17px; }
-  .tt { font-size: clamp(26px, 2.6vw, 40px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; transition: color .2s; }
-  .sm { color: var(--soft); font-size: 18px; }
-  .also { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
-  .also li { border-top: 1px solid var(--rule); padding: 16px 0 16px 26px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
-  .also li::before { top: 1.45em; }
-  @media (max-width: 900px) { .rows a { grid-template-columns: 1fr; } .also { grid-template-columns: 1fr; } }
+  .chap { padding-top: 0; }
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto var(--g); max-width: 1000px; }
+  .jump a { padding: 10px 18px; border-radius: 99px; background: var(--tile); font-size: 16px; font-weight: 550; transition: background .25s, color .25s; }
+  .jump a:hover { background: var(--b); color: #fff; }
+  .pan { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(30px, 4vw, 70px); align-items: center; background: var(--tile); border-radius: 36px; padding: clamp(30px, 4vw, 64px); overflow: hidden; scroll-margin-top: 100px; }
+  .pan + .pan { margin-top: 18px; }
+  .pan:nth-of-type(even) .pt { order: 2; }
+  .pan.dk { background: #0b0b0b; color: #fff; --soft: #a6a6a6; }
+  .pt h2 { font-size: clamp(36px, 4.2vw, 72px); letter-spacing: -.055em; line-height: .98; max-width: 14ch; }
+  .pt p { color: var(--soft); margin: 22px 0 28px; max-width: 40ch; font-size: clamp(18px, 1.4vw, 21px); }
+  .pv { position: relative; height: clamp(320px, 34vw, 520px); border-radius: 22px; overflow: hidden; background: #f1f2f4; box-shadow: 0 0 0 1px #0000000f, 0 40px 90px -50px #0008; }
+  .pv::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(#f1f2f400, #f1f2f4); pointer-events: none; }
+  .mini { zoom: .56; pointer-events: none; }
+  .mailw { padding: 34px; zoom: .8; }
+  .also .xt { min-height: clamp(200px, 15vw, 250px); }
+  .also .xt h3 { font-size: clamp(24px, 2.1vw, 34px); max-width: 18ch; }
+  @media (max-width: 1100px) { .mini { zoom: .5; } }
+  @media (max-width: 900px) {
+    .pan { grid-template-columns: 1fr; }
+    .pan:nth-of-type(even) .pt { order: 0; }
+    .pv { height: 300px; }
+    .mini { zoom: .42; }
+    .mailw { zoom: .6; padding: 20px; }
+  }
 </style>

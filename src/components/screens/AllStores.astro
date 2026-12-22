@@ -1,0 +1,31 @@
+---
+// App screen mock-up (sample data): the All stores tab on the Dashboard.
+// Figures match the home page's stores section.
+const stores = [
+  { n: "US store", e: "Sells in dollars", p: "$5,065.78", w: 100, c: "#2fe0d0", k: "US" },
+  { n: "UK store", e: "Sells in pounds", p: "$1,921.90", w: 37.9, c: "#ffd35c", k: "UK" },
+  { n: "Europe store", e: "Sells in euros", p: "$1,256.00", w: 24.8, c: "#c9b6ff", k: "EU" },
+];
+---
+<div class="uiw"><div class="ui">
+  <div class="rw hd"><p><b>Dashboard</b></p><div class="sg"><button type="button" aria-pressed="false">This store</button><button type="button" aria-pressed="true">All stores (3)</button></div></div>
+  <div class="cd as-top">
+    <p class="mu">Profit, all stores · USD</p>
+    <p class="big">$8,243.68</p>
+    <p class="say1">Your stores kept $12.93 of every $100 in sales. US store earned the most.</p>
+    <p class="as-sh"><b>Shared costs −$900.00</b> <span class="mu">Rent, staff and apps, split by sales</span></p>
+  </div>
+  <div class="cd fl0">
+    <div class="srt">
+      {stores.map((s, i) => (
+        <div><span class="rk as-lg" style={`background:${s.c}`}>{s.k}</span><span><b>{s.n}</b></span><span class="br"><i style={`width:${s.w}%`}></i></span><span class="vl">{s.p}</span></div>
+      ))}
+    </div>
+  </div>
+</div></div>
+
+<style>
+  .as-top { margin-bottom: 1em; display: grid; gap: .35em; }
+  .as-lg { width: 2.2em !important; height: 2.2em; border-radius: .5em; display: grid !important; place-items: center; color: #111; font-size: .75em; font-weight: 700; }
+  .as-sh { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4em; }
+</style>

@@ -5,19 +5,21 @@ sidebar:
   order: 1
 ---
 
-import { Image } from "astro:assets";
-import customerValue from "../../../../assets/screens/customer-value.png";
-
-
-<Image src={customerValue} alt="Customer value with LTV and cohorts" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
-
-<p class="sample-note">Shown with sample data.</p>
-
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
 - Choose the **LTV basis**: revenue or contribution profit.
 - Compare cohorts by the month customers first ordered, and see how many came back and when.
 - Filter by country, source or discount code.
 - Where ad spend is available, CAC is shown next to LTV.
+
+<Walkthrough title="Customer value" steps={[
+  { img: "customer-value", x: 455, y: 257, label: "Open the Customers tab" },
+  { img: "customer-value", x: 634, y: 691, label: "How many came back" },
+  { img: "customer-value", x: 1162, y: 691, label: "What it cost to win them" },
+  { img: "customer-value", x: 1040, y: 191, label: "Save and switch views" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
 
 ## Related
 

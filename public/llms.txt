@@ -1,0 +1,24 @@
+# Optifin
+
+> Optifin is a Shopify app for profit tracking and profit analytics. It applies product costs, shipping, payment fees, advertising and running costs to every Shopify order, and shows what is missing instead of counting a missing cost as $0. Read-only access to the store. Free Starter plan for 100 orders a month, with every feature on every plan.
+
+## Product
+- [Features](https://www.optifin.app/features/): profit dashboard, costs, order and product profit, customer lifetime value, marketing, reports, planning, To do and data health.
+- [Pricing](https://www.optifin.app/pricing/): Starter free, then fixed monthly prices by order volume, no charge for extra orders.
+- [Integrations](https://www.optifin.app/integrations/): Shopify, Google Ads (early access); other ad platforms coming soon.
+- [Install on the Shopify App Store](https://apps.shopify.com/optifin)
+
+## Free calculators
+- [Shopify profit calculator](https://www.optifin.app/tools/profit-margin-calculator/)
+- [All 12 calculators](https://www.optifin.app/tools/): contribution margin, Shopify fees, break-even ROAS, POAS and MER, landed cost, returns cost and more.
+
+## Guides
+- [Shopify profit tracking](https://www.optifin.app/guides/shopify-profit-tracking/)
+- [How to calculate true profit on Shopify](https://www.optifin.app/guides/how-to-calculate-true-profit-on-shopify/)
+- [How to track COGS in Shopify](https://www.optifin.app/guides/how-to-track-cogs-in-shopify/)
+- [Contribution margin for e-commerce](https://www.optifin.app/guides/contribution-margin-ecommerce/)
+- [Break-even ROAS explained](https://www.optifin.app/guides/break-even-roas-explained/)
+
+## Documentation
+- [Docs](https://www.optifin.app/docs/)
+- [How net profit is calculated](https://www.optifin.app/docs/numbers/how-profit-is-calculated/)

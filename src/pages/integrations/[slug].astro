@@ -1,7 +1,11 @@
 ---
+// One integration (redesign 2, 2026-12-22): the logo next to Optifin's,
+// what is read and what is not, three steps on black, what it unlocks as a
+// bento, and the questions. Facts come from data/integrations.ts.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Icon from "../../components/Icon.astro";
+import Logo from "../../components/Logo.astro";
 import { INTEGRATIONS, STATUS_LABEL, integrationUrl, type Integration } from "../../data/integrations";
 import { SITE, installUrl } from "../../data/site";
 
@@ -16,6 +20,14 @@ const schema = [{
   mainEntity: i.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 }];
 const notify = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`Tell me when ${i.name} is available`)}`;
+const LOGO: Record<string, { src: string; bg?: string; full?: boolean; size?: string }> = {
+  shopify: { src: "/logos/shopify.svg" },
+  "google-ads": { src: "/logos/googleads.svg" },
+  "meta-ads": { src: "/logos/meta.svg", size: "64%" },
+  "tiktok-ads": { src: "/logos/tiktok.webp", bg: "#000", full: true },
+};
+const lg = LOGO[i.slug];
+const ICONS = ["chart", "target", "users", "eye", "layers", "sparkle"];
 ---
 <BaseLayout
   title={i.title}
@@ -23,98 +35,122 @@ const notify = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`Tell m
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }, { name: i.name, href: integrationUrl(i.slug) }]}
   schema={schema}
 >
-  <PageHero eyebrow={`${i.name} integration`} title={i.headline} lead={i.lead}>
-    <div class="hero-meta" data-reveal>
-      <span class:list={["badge", live ? "badge--live" : "badge--soon"]}>{STATUS_LABEL[i.status]}</span>
-      {live ? (
-        <a class="btn" href={installUrl(`integration-${i.slug}`)}>Install on Shopify</a>
-      ) : (
-        <a class="btn btn--ghost" href={notify}>Tell me when it is ready</a>
-      )}
-    </div>
-    {i.status === "early" && (
-      <p class="status-note" data-reveal>
-        {i.name} is in early access. If sign-in does not work for your account, <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`${i.name} early access`)}`}>email us</a> and we will help.
-      </p>
-    )}
-    {!live && (
-      <p class="status-note" data-reveal>
-        This connection is built and opens after launch, once {i.name}'s review is complete. It is not available yet.
-      </p>
-    )}
-  </PageHero>
-
-  <section class="section">
-    <div class="container cols">
-      <div class="card block" data-reveal>
-        <h2 class="h3">What Optifin reads</h2>
-        <ul class="list yes">{i.reads.map((r) => <li><Icon name="check" size={16} /> {r}</li>)}</ul>
-        <p class="perm"><span>Permission requested</span><code>{i.permission}</code></p>
+  <section class="phero ih2">
+    <div class="w">
+      <div class="pair enter" aria-hidden="true">
+        {lg && <i class:list={["lo2", { full: lg.full }]} style={lg.bg ? `background:${lg.bg}` : undefined}><img src={lg.src} alt="" style={lg.size ? `width:${lg.size};height:${lg.size}` : undefined} /></i>}
+        <span class="dots"><i></i><i></i><i></i></span>
+        <i class="lo2 me"><Logo /></i>
       </div>
-      <div class="card block" data-reveal>
-        <h2 class="h3">What it does not read</h2>
-        <ul class="list no">{i.notRead.map((r) => <li><span aria-hidden="true">—</span> {r}</li>)}</ul>
+      <p class="pill enter" style="--d:1">{i.name} integration · {STATUS_LABEL[i.status]}</p>
+      <h1 class="enter" style="--d:1">{i.headline}</h1>
+      <p class="lead enter" style="--d:2">{i.lead}</p>
+      <div class="a enter" style="--d:3">
+        {live ? (
+          <a class="btn" href={installUrl(`integration-${i.slug}`)}>Install on Shopify</a>
+        ) : (
+          <a class="btn" href={notify}>Tell me when it is ready</a>
+        )}
+        <a class="go" href="/integrations/">All integrations</a>
+      </div>
+      {i.status === "early" && (
+        <p class="snote enter" style="--d:3">{i.name} is in early access. If sign-in does not work for your account, <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent(`${i.name} early access`)}`}>email us</a> and we will help.</p>
+      )}
+      {!live && <p class="snote enter" style="--d:3">This connection is built and opens once it has been tested. It is not available yet.</p>}
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="yesno" data-reveal-group>
+        <div class="dk">
+          <h3>What Optifin reads</h3>
+          <ul class="tl2">{i.reads.map((r) => <li>{r}</li>)}</ul>
+          <p class="perm"><span>Permission requested</span><code>{i.permission}</code></p>
+        </div>
+        <div>
+          <h3>What it does not read</h3>
+          <ul class="tl2 no">{i.notRead.map((r) => <li>{r}</li>)}</ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft">
-    <div class="container">
-      <h2 class="h2" data-reveal>Set up in three steps</h2>
-      <ol class="steps" data-reveal-group>
-        {i.setup.map((s, n) => (
-          <li class="card"><span class="n">{n + 1}</span><h3>{s.step}</h3><p>{s.detail}</p></li>
-        ))}
+  <section data-dk>
+    <div class="w">
+      <div class="sh"><h2>Set up in three steps</h2>{live && <p class="lead">A few minutes, inside your Shopify admin.</p>}</div>
+      <ol class="steps-x" data-reveal-group>
+        {i.setup.map((s, n) => <li><span class="n">0{n + 1}</span><h3>{s.step}</h3><p>{s.detail}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container cols">
-      <div data-reveal>
-        <h2 class="h3">What it unlocks</h2>
-        <ul class="list yes">{i.unlocks.map((u) => <li><Icon name="check" size={16} /> {u}</li>)}</ul>
-      </div>
-      <div data-reveal>
-        <h2 class="h3">Sync and currency</h2>
-        <ul class="list plain">{i.sync.map((s) => <li>{s}</li>)}</ul>
-        <h2 class="h3 gap">Limitations</h2>
-        <ul class="list plain">{i.limits.map((s) => <li>{s}</li>)}</ul>
+  <section>
+    <div class="w">
+      <div class="sh"><h2>What it unlocks</h2></div>
+      <ul class="xb" data-reveal-group>
+        {i.unlocks.map((u, n) => (
+          <li class:list={["xt", i.unlocks.length === 3 ? "" : n < 2 ? "w3" : "w3", { bl: n === 0 }]}>
+            <span class="xic"><Icon name={ICONS[n % ICONS.length]} size={26} /></span>
+            <h3 class="u">{u}</h3>
+          </li>
+        ))}
+      </ul>
+      <div class="facts" data-reveal-group>
+        <div><b>How it stays up to date</b><ul class="tl2">{i.sync.map((s) => <li>{s}</li>)}</ul></div>
+        <div><b>Good to know</b><ul class="tl2 no">{i.limits.map((s) => <li>{s}</li>)}</ul></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft">
-    <div class="container prose">
+  <section>
+    <div class="w fq">
       <h2>Questions</h2>
-      {i.faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
-      <p>Other integrations: {others.map((o, n) => (<>{n > 0 && ", "}<a href={integrationUrl(o.slug)}>{o.name}</a></>))}. <a href="/integrations/">All integrations</a>.</p>
+      <div>
+        {i.faq.map(([q, a], n) => (
+          <details name="faq" open={n === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="sh"><h2>Other integrations</h2></div>
+      <div class="lts" data-reveal-group>
+        {others.map((o) => (
+          <a class="lt" href={integrationUrl(o.slug)}>
+            <span class="k">{STATUS_LABEL[o.status]}</span>
+            <b>{o.name}</b>
+            <span class="d">{o.lead}</span>
+            <span class="ar"><Icon name="arrow" size={20} /></span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .badge--live { background: #e3f4ec; color: #0a7a54; }
-    .status-note a { color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
-  .status-note { color: var(--soft); margin-top: 18px; font-size: 15px; max-width: 62ch; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  .block { padding: 32px; display: grid; gap: 18px; }
-  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .list li { display: flex; gap: 10px; line-height: 1.5; }
-  .list.yes :global(svg) { color: var(--profit); flex: none; margin-top: 5px; }
-  .list.no span { color: var(--ink-muted); }
-  .list.plain li { display: list-item; margin-left: 1.1em; list-style: disc; color: var(--ink-soft); }
-  .list.plain { margin-top: 14px; }
-  .h3.gap { margin-top: 36px; }
-  .cols > div > .list { margin-top: 18px; }
-  .perm { display: grid; gap: 6px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-  .perm span { color: var(--ink-muted); font-weight: 600; }
-  .perm code { background: var(--surface-3); padding: 8px 10px; border-radius: 8px; font-size: 13px; word-break: break-word; }
-  .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .steps li { padding: 28px; display: grid; gap: 10px; align-content: start; }
-  .steps .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-weight: 700; }
-  .steps h3 { font-size: 20px; }
-  .steps p { color: var(--ink-soft); }
-  @media (max-width: 900px) { .cols, .steps { grid-template-columns: 1fr; } }
+  .pair { display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+  .pair .lo2 { width: 96px; height: 96px; border-radius: 28px; }
+  .pair .me { background: #0b0b0b; color: #fff; font-size: 52px; }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--b); animation: dot 1.6s infinite both; }
+  .dots i:nth-child(2) { animation-delay: .2s; }
+  .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: none; } }
+  .ih2 h1 { max-width: 14ch; }
+  .snote { margin-top: 22px; color: var(--soft); font-size: 16px; max-width: 60ch; }
+  .snote a { color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
+  .perm { display: grid; gap: 8px; margin-top: 26px; font-size: 14px; }
+  .perm span { color: var(--soft); font-weight: 600; }
+  .perm code { background: #ffffff14; padding: 10px 12px; border-radius: 12px; font-size: 13px; word-break: break-word; line-height: 1.5; }
+  .xt .u { font-size: clamp(24px, 2.1vw, 34px); max-width: 20ch; }
+  .xt { min-height: clamp(220px, 17vw, 290px); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 60px; margin-top: calc(var(--g) * 1.2); }
+  .facts b { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.04em; margin-bottom: 14px; }
+  .facts .tl2 li { font-size: 17px; color: var(--soft); }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } .pair .lo2 { width: 72px; height: 72px; } .pair .me { font-size: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: 1; } }
 </style>

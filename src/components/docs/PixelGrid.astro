@@ -1,9 +1,10 @@
 ---
-// Grid for <PixelCard>s on the docs home page. "not-content" keeps Starlight's
-// article spacing out of the cards.
+// Grid for the docs home link cards. "not-content" keeps Starlight's article
+// spacing out of the cards.
 ---
-<div class="px-grid not-content"><slot /></div>
+<div class="dc-grid not-content"><slot /></div>
 
 <style>
-  .px-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 1rem 0 2rem; }
+  .dc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 1.2rem 0 2.6rem; }
+  @media (max-width: 560px) { .dc-grid { grid-template-columns: 1fr; } }
 </style>

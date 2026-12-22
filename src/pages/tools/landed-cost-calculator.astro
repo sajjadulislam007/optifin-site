@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CalcLayout from "../../components/CalcLayout.astro";
+import CalcField from "../../components/CalcField.astro";
+import { installUrl } from "../../data/site";
+import { toolSchema, toolUrl } from "../../data/tools";
+const url = toolUrl("landed-cost-calculator");
+const faq: [string, string][] = [
+  ["What is landed cost?", "Landed cost is what one unit really costs you by the time it is on your shelf: the supplier price plus freight to you, duty, customs and broker fees, the fee to pay your supplier and packaging, spread across every unit in the shipment."],
+  ["Why not just use the supplier price as my product cost?", "Because freight, duty and fees often add 20% to 50% on top of it. If your product cost leaves them out, every margin, break-even ROAS and price you work out from it is too optimistic."],
+  ["How do I spread freight across different products?", "The simplest way is per unit, as this calculator does. If products differ a lot in size or value, split freight by weight or volume, and duty by each product's value."],
+];
+---
+<BaseLayout
+  title="Landed Cost Calculator for Shopify (Free) | Optifin"
+  description="Free landed cost calculator: add freight, duty, customs, supplier payment fees and packaging to the supplier price to get your true cost per unit."
+  breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Landed cost calculator", href: url }]}
+  schema={toolSchema("Landed Cost Calculator", faq)}
+>
+  <PageHero eyebrow="Free tool" title="Landed cost" accent="calculator." lead="What one unit really costs you once freight, duty, fees and packaging are added to the supplier price." />
+  <CalcLayout title="Landed cost calculator">
+    <Fragment slot="inputs">
+      <CalcField id="units" label="Units in the shipment" value="500" step="1" />
+      <CalcField id="price" label="Supplier price per unit" prefix="$" value="8" />
+      <CalcField id="freight" label="Freight to you, for the shipment" hint="Sea, air or courier, including fuel and insurance." prefix="$" value="600" />
+      <CalcField id="duty" label="Duty and tariff" hint="As a share of the supplier price." suffix="%" value="12" />
+      <CalcField id="customs" label="Customs and broker fees, for the shipment" prefix="$" value="150" />
+      <CalcField id="payfee" label="Fee to pay your supplier" hint="Bank transfer, PayPal or card, as a share of the order." suffix="%" value="3" />
+      <CalcField id="pack" label="Packaging per unit" prefix="$" value="0.40" />
+    </Fragment>
+    <Fragment slot="result">
+      <p class="label">Landed cost per unit</p>
+      <p class="big" id="unit">—</p>
+      <dl>
+        <dt>Supplier price per unit</dt><dd id="sp">—</dd>
+        <dt>Added on top of the supplier price</dt><dd id="up">—</dd>
+        <dt>Freight per unit</dt><dd id="fu">—</dd>
+        <dt>Duty, customs and fees per unit</dt><dd id="du">—</dd>
+        <dt>Whole shipment, landed</dt><dd id="tot">—</dd>
+      </dl>
+      <a class="btn cta" href={installUrl("tool-landed-cost")}>Keep every cost part in Optifin</a>
+    </Fragment>
+
+    <h2>How landed cost is calculated</h2>
+    <p><strong>Landed cost per unit = (supplier price × units + freight + duty + customs fees + supplier payment fee + packaging) ÷ units.</strong> Duty and the payment fee are worked out as a share of the goods value (supplier price × units).</p>
+    <h2>Example</h2>
+    <p>500 units at $8.00 is $4,000 of goods. Add $600 freight, $480 duty (12%), $150 customs, $120 to pay the supplier (3%) and $200 of packaging: $5,550 in all, or <strong>$11.10 a unit</strong>. That is almost 39% more than the supplier price.</p>
+    <h2>Why it matters</h2>
+    <p>Every other number depends on product cost: margin, break-even ROAS, the price you set and how deep a discount can go. Using $8.00 instead of $11.10 here would overstate profit by $3.10 on every unit sold.</p>
+    <h2>What this calculator leaves out</h2>
+    <p>It gives one cost for one shipment. Costs change from one shipment to the next. In <a href="/features/costs/">Optifin</a> a product cost can be split into its parts (supplier cost, freight, duty, packaging, handling) and each cost has a start date, so older orders keep the cost they were bought at.</p>
+    <h2>Questions</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+  </CalcLayout>
+</BaseLayout>
+
+<script>
+  import { bind, num, set, money, pct } from "../../scripts/calc";
+  bind(() => {
+    const units = num("units"), price = num("price");
+    const goods = units * price;
+    const duty = goods * num("duty") / 100, pay = goods * num("payfee") / 100;
+    const total = goods + num("freight") + duty + num("customs") + pay + units * num("pack");
+    const unit = units ? total / units : null;
+    set("unit", money(unit));
+    set("sp", money(price));
+    set("up", unit !== null && price ? pct(unit / price - 1) : "—");
+    set("fu", units ? money(num("freight") / units) : "—");
+    set("du", units ? money((duty + num("customs") + pay) / units) : "—");
+    set("tot", money(total));
+  });
+</script>

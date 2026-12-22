@@ -1,0 +1,39 @@
+---
+// Contents list for long text pages (redesign 2, 2026-12-22). It is built in
+// the browser from the h2 headings inside the nearest `.doc` and marks the
+// section being read. Without JavaScript it stays hidden.
+interface Props { label?: string }
+const { label = "On this page" } = Astro.props;
+---
+<nav class="toc" aria-label={label} data-toc><b>{label}</b></nav>
+
+<style>
+  .toc { visibility: hidden; }
+  :global(html.js) .toc.ready { visibility: visible; }
+</style>
+
+<script>
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  document.querySelectorAll<HTMLElement>("[data-toc]").forEach((toc) => {
+    const heads = [...(toc.closest(".doc")?.querySelectorAll<HTMLElement>(".prose h2") ?? [])];
+    if (heads.length < 2) return toc.remove();
+    const links = heads.map((h) => {
+      if (!h.id) h.id = slug(h.textContent || "");
+      const a = document.createElement("a");
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      toc.append(a);
+      return a;
+    });
+    toc.classList.add("ready");
+    let ticking = false;
+    const mark = () => {
+      ticking = false;
+      let i = 0;
+      heads.forEach((h, n) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) i = n; });
+      links.forEach((a, n) => a.classList.toggle("on", n === i));
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  });
+</script>

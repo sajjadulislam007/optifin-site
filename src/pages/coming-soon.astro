@@ -1,51 +1,58 @@
 ---
+// Roadmap (redesign 2, 2026-12-22): what is built but not yet switched on,
+// as a bento, the rule we ship by, and a way to hear when it opens.
+// The list comes from COMING_SOON in data/site.ts (follows LAUNCH).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import Statement from "../components/Statement.astro";
 import Icon from "../components/Icon.astro";
 import { COMING_SOON, SITE } from "../data/site";
+const SPANS: Record<number, number[]> = { 1: [6], 2: [3, 3], 3: [4, 2, 6], 4: [4, 2, 3, 3], 5: [4, 2, 2, 2, 2], 6: [4, 2, 2, 4, 3, 3], 7: [4, 2, 2, 2, 2, 3, 3] };
+const spans = SPANS[COMING_SOON.length] ?? COMING_SOON.map(() => 2);
+const notify = `mailto:${SITE.supportEmail}?subject=Notify%20me%20about%20new%20Optifin%20features`;
 ---
 <BaseLayout
   title="Coming Soon: Optifin Roadmap"
-  description="What Optifin is building next: Meta Ads and TikTok Ads, payment, shipping and supplier connections, and Google Sheets sync."
+  description="What Optifin is building next: Meta Ads and TikTok Ads, and payment, shipping and supplier connections."
   breadcrumbs={[{ name: "Coming soon", href: "/coming-soon/" }]}
 >
-  <PageHero eyebrow="Roadmap" title="What we are building next." lead="We ship features once we can prove their numbers are right. None of these are available yet; dates are announced when they are ready." />
+  <PageHero eyebrow="Roadmap" title="Built." accent="Not yet switched on." lead="These are made and being tested. None of them are available yet, and we give no dates until each one is ready." />
 
-  <section class="section">
-    <div class="container">
-      <ul class="grid" data-reveal-group>
+  <section>
+    <div class="w">
+      <ul class="xb" data-reveal-group>
         {COMING_SOON.map((c, i) => (
-          <li class:list={["item card", { big: i < 2 }]}>
-            <div class="top">
-              <span class="ico"><Icon name={c.icon} size={24} /></span>
-              <span class="badge badge--soon">Coming soon</span>
-            </div>
-            <h2 class="h3">{c.title}</h2>
+          <li class:list={["xt", `w${spans[i]}`, { dk: i === 0, bl: i === 3 }]} data-n={String(i + 1).padStart(2, "0")}>
+            {i === 0 && <span class="glow" aria-hidden="true"></span>}
+            <span class="xic"><Icon name={c.icon} size={26} /></span>
+            <span class="xst">Coming soon</span>
+            <h3>{c.title}</h3>
             <p>{c.body}</p>
           </li>
         ))}
       </ul>
-      <div class="notify card" data-reveal>
+    </div>
+  </section>
+
+  <Statement text="We switch a feature on when its numbers are *right,* not when it is *ready.*" />
+
+  <section>
+    <div class="w">
+      <div class="cta-t" data-reveal>
         <div>
-          <h2 class="h3">Want to hear when they ship?</h2>
-          <p>Email us and we will let you know. We only use your address for this.</p>
+          <h2>Hear when they open.</h2>
+          <p>Email us and we will tell you when a connection opens. We only use your address for this.</p>
         </div>
-        <a class="btn" href={`mailto:${SITE.supportEmail}?subject=Notify%20me%20about%20new%20Optifin%20features`}>Notify me</a>
+        <a class="btn" href={notify}>Notify me</a>
       </div>
+      <p class="also"><a class="go" href="/changelog/">See what already shipped</a></p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .item { padding: 28px; display: grid; gap: 12px; align-content: start; }
-  .item.big { background: #0b0b0b; color: #fff; }
-  .item.big p { color: #a6a6a6; }
-  .item.big .ico { background: #fff; color: #0b0b0b; }
-  .item p { color: var(--ink-soft); }
-  .top { display: flex; justify-content: space-between; align-items: center; }
-  .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #0b0b0b; color: #fff; }
-  .notify { margin-top: 48px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: var(--tile); }
-  .notify p { color: var(--ink-soft); margin-top: 6px; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .xt .xst { align-self: flex-start; margin-top: 6px; }
+  .xt h3 { margin-top: auto; }
+  .xt.w6 .xst { display: none; }
+  .also { text-align: center; margin-top: 30px; }
 </style>

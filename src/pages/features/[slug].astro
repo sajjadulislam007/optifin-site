@@ -1,10 +1,13 @@
 ---
-// Feature page (redesign 2026-12). The picture is the same live app screen
-// as on the home page (components/screens, sample data), not a screenshot,
-// so it always matches the current app design.
+// Feature page (redesign 2, 2026-12-22): a centred hero with the live app
+// screen (components/screens, sample data) tilting flat under it, the points
+// as a bento of tiles, one large sentence on black, then where to go next.
 import "../../styles/screens.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import Statement from "../../components/Statement.astro";
+import Icon from "../../components/Icon.astro";
+import MailMock from "../../components/MailMock.astro";
 import { FEATURES, installUrl, type Feature } from "../../data/site";
 import Dashboard from "../../components/screens/Dashboard.astro";
 import Gaps from "../../components/screens/Gaps.astro";
@@ -16,12 +19,15 @@ import Reports from "../../components/screens/Reports.astro";
 import Checklist from "../../components/screens/Checklist.astro";
 import Planning from "../../components/screens/Planning.astro";
 import Discounts from "../../components/screens/Discounts.astro";
+import AllStores from "../../components/screens/AllStores.astro";
+import Sidekick from "../../components/screens/Sidekick.astro";
 
 export function getStaticPaths() {
   return FEATURES.map((feature) => ({ params: { slug: feature.slug }, props: { feature } }));
 }
 const { feature } = Astro.props as { feature: Feature };
-const others = FEATURES.filter((f) => f.slug !== feature.slug).slice(0, 3);
+const at = FEATURES.findIndex((f) => f.slug === feature.slug);
+const others = [1, 2].map((k) => FEATURES[(at + k) % FEATURES.length]);
 const screens: Record<string, any[]> = {
   "profit-dashboard": [Dashboard],
   costs: [Gaps],
@@ -32,8 +38,19 @@ const screens: Record<string, any[]> = {
   "action-center": [Checklist],
   simulator: [Planning],
   "alerts-and-delivery": [],
+  "all-stores": [AllStores],
+  sidekick: [Sidekick],
 };
-const shots = screens[feature.slug] ?? [];
+const [First, ...rest] = screens[feature.slug] ?? [];
+
+// Tile widths on a six-column grid, so every row is full.
+const SPANS: Record<number, number[]> = {
+  2: [3, 3], 3: [3, 3, 6], 4: [4, 2, 3, 3], 5: [4, 2, 2, 2, 2],
+  6: [4, 2, 2, 4, 3, 3], 7: [4, 2, 2, 2, 2, 3, 3], 8: [4, 2, 2, 2, 2, 2, 4, 6],
+};
+const spans = SPANS[feature.points.length] ?? feature.points.map(() => 2);
+const ICONS = ["eye", "chart", "sparkle", "cursor", "layers", "calendar", "sliders", "doc"];
+const tone = (i: number) => (i === 0 ? "dk" : i === 3 ? "bl" : "");
 ---
 <BaseLayout
   title={feature.seoTitle}
@@ -44,35 +61,63 @@ const shots = screens[feature.slug] ?? [];
   <PageHero eyebrow={feature.eyebrow} title={feature.title} lead={feature.summary}>
     <a class="btn" href={installUrl(`feature-${feature.slug}`)}>Install on Shopify</a>
     <a class="go" href={feature.docs}>Read the guide</a>
+    <Fragment slot="visual">
+      {First ? (
+        <div class="frame keep" aria-label={`The ${feature.name} screen, shown with sample data`}><First /></div>
+      ) : <MailMock />}
+      <p class="note">{First ? "Shown with sample data." : "Example email, with sample data."}</p>
+    </Fragment>
   </PageHero>
 
-  {shots.length > 0 && (
-    <section class="shots" aria-label={`The ${feature.name} screen, shown with sample data`}>
+  <section>
+    <div class="w">
+      <div class="sh">
+        <h2>What it does</h2>
+        <p class="lead">{feature.points.length} things you get on every plan.</p>
+      </div>
+      <ul class="xb" data-reveal-group>
+        {feature.points.map((p, i) => (
+          <li class:list={["xt", `w${spans[i] ?? 2}`, tone(i)]} data-n={String(i + 1).padStart(2, "0")}>
+            <span class="xic"><Icon name={i === 0 ? feature.icon : ICONS[i % ICONS.length]} size={26} /></span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+            {i === 0 && <i class="glow" aria-hidden="true"></i>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Statement text={feature.statement} />
+
+  {rest.length > 0 && (
+    <section class="more-s" aria-label="More of the screen, shown with sample data">
       <div class="w">
-        {shots.map((S) => <div class="shot keep" data-reveal><S /></div>)}
-        <p class="cap">Shown with sample data.</p>
+        {rest.map((S) => <div class="frame keep" data-reveal><S /></div>)}
+        <p class="note">Shown with sample data.</p>
       </div>
     </section>
   )}
 
   <section>
     <div class="w">
-      <ul class="points ticks" data-reveal-group>
-        {feature.points.map((p) => (
-          <li><h2>{p.title}</h2><p>{p.body}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="w">
-      <h2 class="more-t">Explore more</h2>
-      <ul class="others">
+      <div class="sh"><h2>Keep going</h2></div>
+      <div class="lts" data-reveal-group>
+        <a class="lt dk" href={feature.docs}>
+          <span class="k">Documentation</span>
+          <b>How to use {feature.name.toLowerCase()}</b>
+          <span class="d">Step by step, with every setting explained.</span>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
         {others.map((f) => (
-          <li><a href={`/features/${f.slug}/`}><span>{f.eyebrow}</span><b>{f.name}</b><em>{f.summary}</em></a></li>
+          <a class="lt" href={`/features/${f.slug}/`}>
+            <span class="k">{f.eyebrow}</span>
+            <b>{f.title}</b>
+            <span class="d">{f.summary}</span>
+            <span class="ar"><Icon name="arrow" size={20} /></span>
+          </a>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -83,20 +128,6 @@ const shots = screens[feature.slug] ?? [];
 </script>
 
 <style>
-  .shots { padding-top: 0; }
-  .shot { border-radius: 28px; overflow: hidden; background: var(--tile); box-shadow: 0 0 0 1px #0000000f, 0 50px 100px -50px #0006; }
-  .shot + .shot { margin-top: 28px; }
-  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; }
-  .points li { border-top: 1px solid var(--rule); padding: 22px 0 28px 26px; }
-  .points li::before { top: 1.75em; }
-  .points h2 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -.035em; line-height: 1.15; max-width: none; }
-  .points p { color: var(--soft); margin-top: 10px; font-size: 18px; }
-  .more-t { margin-bottom: var(--g); }
-  .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .others a { display: grid; gap: 10px; align-content: start; height: 100%; padding: 30px 28px; border-radius: 28px; background: var(--tile); transition: transform .35s; }
-  .others a:hover { transform: translateY(-6px); }
-  .others span { color: var(--b); font-weight: 600; font-size: 16px; }
-  .others b { font-size: 28px; font-weight: 550; letter-spacing: -.035em; line-height: 1.1; }
-  .others em { color: var(--soft); font-size: 17px; }
-  @media (max-width: 900px) { .points, .others { grid-template-columns: 1fr; } }
+  .more-s .frame + .frame { margin-top: 28px; }
+  .xb { margin: 0; }
 </style>

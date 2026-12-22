@@ -5,16 +5,20 @@ sidebar:
   order: 1
 ---
 
-import { Image } from "astro:assets";
-import simulator from "../../../../assets/screens/simulator.png";
-
-
-<Image src={simulator} alt="Profit simulator" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
-
-<p class="sample-note">Shown with sample data.</p>
-
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
 Choose a scenario, change the inputs (price, product cost, shipping or ad spend) and see the effect on profit, margin and break-even, based on your store's actual recent results. Save scenarios to compare them later.
+
+<Walkthrough title="Try a price change" steps={[
+  { img: "plan", x: 356, y: 275, label: "Open Simulate" },
+  { img: "simulator", x: 1060, y: 332, label: "Choose a product" },
+  { img: "simulator", x: 1040, y: 635, label: "Change the price" },
+  { img: "sim-calc", x: 1270, y: 414, label: "Calculate" },
+  { img: "sim-result", x: 556, y: 528, label: "See what it does to profit" },
+  { img: "sim-result", x: 1280, y: 565, label: "Export the result" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
 
 ## Related
 

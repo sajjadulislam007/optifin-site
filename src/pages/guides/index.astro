@@ -1,55 +1,72 @@
 ---
+// Guides (redesign 2, 2026-12-22): the newest guide as a large black tile,
+// the rest beside it, then the calculators that go with them.
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Icon from "../../components/Icon.astro";
+import { TOOLS, toolUrl } from "../../data/tools";
 const guides = (await getCollection("guides")).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const [first, ...rest] = guides;
+const picks = ["profit-margin-calculator", "break-even-roas-calculator", "contribution-margin-calculator"].map((s) => TOOLS.find((t) => t.slug === s)!);
 ---
 <BaseLayout
   title="Shopify Profit Guides | Optifin"
   description="Practical guides on Shopify profit: true profit, COGS, contribution margin, break-even ROAS, POAS and reading your numbers with confidence."
   breadcrumbs={[{ name: "Guides", href: "/guides/" }]}
 >
-  <PageHero eyebrow="Guides" title="Understand your Shopify profit." lead="Clear, practical guides on the numbers that decide whether your store makes money." />
-  <section class="section">
-    <div class="container">
-      <div class="grid" data-reveal-group>
-        {guides.map((g, i) => (
-          <a class:list={["guide card", { first: i === 0 }]} href={`/guides/${g.id}/`}>
-            <span class="badge">{g.data.tag}</span>
-            <h2 class="h3">{g.data.title}</h2>
-            <p>{g.data.description}</p>
-            <span class="meta">{g.data.readingMinutes} min read <Icon name="arrow" size={16} /></span>
+  <PageHero eyebrow="Guides" title="Know your numbers," accent="not just your sales." lead="Short, practical guides on the numbers that decide whether your store makes money." />
+
+  <section>
+    <div class="w">
+      <div class="gl" data-reveal-group>
+        <a class="g1" href={`/guides/${first.id}/`}>
+          <span class="k">{first.data.tag} · {first.data.readingMinutes} min read</span>
+          <b>{first.data.title}</b>
+          <span class="d">{first.data.description}</span>
+          <span class="go2">Read the guide <span class="ar"><Icon name="arrow" size={20} /></span></span>
+        </a>
+        {rest.map((g) => (
+          <a class="lt" href={`/guides/${g.id}/`}>
+            <span class="k">{g.data.tag} · {g.data.readingMinutes} min read</span>
+            <b>{g.data.title}</b>
+            <span class="d">{g.data.description}</span>
+            <span class="ar"><Icon name="arrow" size={20} /></span>
           </a>
         ))}
-        <a class="guide card tool" href="/tools/profit-margin-calculator/">
-          <span class="badge badge--soon">Free tool</span>
-          <h2 class="h3">Profit margin calculator</h2>
-          <p>Work out profit and margin for one order in seconds.</p>
-          <span class="meta">Open the calculator <Icon name="arrow" size={16} /></span>
-        </a>
-        <a class="guide card tool" href="/tools/break-even-roas-calculator/">
-          <span class="badge badge--soon">Free tool</span>
-          <h2 class="h3">Break-even ROAS calculator</h2>
-          <p>Find the ROAS at which your ads stop losing money.</p>
-          <span class="meta">Open the calculator <Icon name="arrow" size={16} /></span>
-        </a>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="sh"><h2>Work it out</h2><p class="lead">Free calculators that go with the guides. No sign-up, and every formula is on the page.</p></div>
+      <div class="lts" data-reveal-group>
+        {picks.map((t) => (
+          <a class="lt" href={toolUrl(t.slug)}>
+            <span class="k">Free tool</span>
+            <b>{t.name}</b>
+            <span class="d">{t.summary}</span>
+            <span class="ar"><Icon name="arrow" size={20} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="all"><a class="go" href="/tools/">All eight calculators</a></p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .guide { padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform .5s var(--ease); }
-  .guide:hover { transform: translateY(-4px); }
-  .guide .badge { justify-self: start; }
-  .guide p { color: var(--ink-soft); }
-  .guide.first { grid-column: span 2; background: #0b0b0b; color: #fff; }
-  .guide.first p { color: #a6a6a6; }
-  .guide.first .badge { background: #ffffff1f; color: #fff; }
-  .guide.first .h3 { font-size: clamp(26px, 3vw, 36px); }
-  .meta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--b); font-size: 15px; }
-  .guide.first .meta { color: #6aaef5; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .guide.first { grid-column: auto; } }
+  .gl { display: grid; grid-template-columns: 1.25fr 1fr; grid-auto-rows: minmax(290px, auto); gap: 18px; }
+  .g1 { grid-row: span 2; display: flex; flex-direction: column; gap: 18px; padding: clamp(32px, 3.6vw, 60px); border-radius: 34px; background: #0b0b0b; color: #fff; position: relative; overflow: hidden; transition: transform .5s var(--ease); }
+  .g1::after { content: ""; position: absolute; right: -20%; top: -30%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #257de055, transparent); pointer-events: none; }
+  .g1:hover { transform: translateY(-6px); }
+  .g1 .k { color: #6aaef5; font-weight: 600; }
+  .g1 b { margin-top: auto; font-size: clamp(40px, 4.6vw, 80px); font-weight: 500; letter-spacing: -.055em; line-height: .98; max-width: 13ch; }
+  .g1 .d { color: #a6a6a6; max-width: 44ch; font-size: 19px; }
+  .go2 { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-top: 18px; position: relative; z-index: 1; }
+  .go2 .ar { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0b0b0b; display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .g1:hover .go2 .ar { background: var(--b); color: #fff; transform: rotate(-45deg); }
+  .all { margin-top: 30px; text-align: center; }
+  @media (max-width: 900px) { .gl { grid-template-columns: 1fr; } .g1 { grid-row: auto; min-height: 460px; } }
 </style>

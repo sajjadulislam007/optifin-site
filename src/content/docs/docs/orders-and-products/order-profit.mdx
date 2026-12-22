@@ -5,14 +5,19 @@ sidebar:
   order: 1
 ---
 
-import { Image } from "astro:assets";
-import orders from "../../../../assets/screens/orders.png";
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
-
-<Image src={orders} alt="Order report with profitability for each order" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
+<Walkthrough title="Find an order's profit" steps={[
+  { img: "orders", x: 66, y: 580, label: "Open Analyze" },
+  { img: "orders", x: 297, y: 223, label: "Choose Orders" },
+  { img: "orders", x: 1045, y: 510, label: "Filter by profit" },
+  { img: "orders", x: 357, y: 617, label: "Open an order" },
+  { img: "order-detail", x: 692, y: 330, label: "Profit before ads for this order" },
+  { img: "order-detail", x: 334, y: 707, label: "How profit adds up, line by line" },
+  { img: "order-detail", x: 344, y: 436, label: "What affected this order" },
+]} />
 
 <p class="sample-note">Shown with sample data.</p>
-
 
 - Filter by **status** and **profitability** (profitable, losing order and more), or search by order number, product or SKU.
 - Each row shows revenue, refunds and whether the order made money.

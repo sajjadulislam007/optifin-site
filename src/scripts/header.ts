@@ -52,3 +52,6 @@ export function initHeader() {
     else sy = scrollY;
   }, { passive: true });
 }
+
+// iOS Safari only shows :active press styles when a touch listener exists.
+document.addEventListener("touchstart", () => {}, { passive: true });

@@ -1,28 +1,33 @@
 ---
 title: "Tour of the dashboard"
-description: "A five-minute tour of the Optifin dashboard: date range, comparison, key performance, your metrics, briefing and trend."
+description: "A five-minute tour of the Optifin dashboard: dates, profit so far, setup guide, key metrics, trend and what changed."
 sidebar:
   order: 5
 ---
 
-import { Image } from "astro:assets";
-import dashboardOverview from "../../../../assets/screens/dashboard-overview.png";
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
+The dashboard reads top to bottom. Click the blue dot to walk through it.
 
-The dashboard answers four questions, top to bottom.
-
-<Image src={dashboardOverview} alt="The Optifin dashboard with key performance cards" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
+<Walkthrough title="The Dashboard" steps={[
+  { img: "dash-top", x: 316, y: 250, label: "Profit so far, and what is still missing" },
+  { img: "dash-top", x: 341, y: 189, label: "Pick the dates" },
+  { img: "dash-top", x: 317, y: 442, label: "The setup guide shows what is left" },
+  { img: "dash-metrics", x: 316, y: 289, label: "Key metrics for the period" },
+  { img: "dash-trend", x: 299, y: 180, label: "Sales and profit over time" },
+  { img: "dash-bottom", x: 361, y: 160, label: "What changed, in plain words" },
+  { img: "dash-bottom", x: 864, y: 162, label: "Store activity" },
+]} />
 
 <p class="sample-note">Shown with sample data.</p>
 
-
-1. **Period and view.** Choose the date range, the comparison (previous period, previous month, previous year or custom) and which saved view to show.
-2. **Store setup & profit readiness.** Appears while inputs are missing and links to the fix.
-3. **Key performance.** The first six metrics of your view: by default net profit, revenue, net margin, orders, average order value and contribution profit.
-4. **Your metrics.** Every other metric in your view, in the same card style.
-5. **Executive briefing.** What changed and what needs attention.
-6. **Performance trend.** Up to four metrics over time.
-7. **Costs and store activity.** Where the money went, plus order and customer summaries.
+1. **Dates and comparison.** Choose the dates, the comparison (previous period, month, year or custom) and which saved dashboard to show.
+2. **Profit so far.** Profit for the dates, what it rests on, and today so far against yesterday at the same time.
+3. **Setup guide.** Shown while something is missing, with the next step and a box to type a missing unit cost.
+4. **Key metrics.** The cards you chose: by default net profit, sales, margin, orders and more. Add a metric or write your own.
+5. **Trend.** Up to four metrics over time, daily or weekly.
+6. **What changed.** The biggest changes against the comparison, in plain words, with **Full briefing** for the rest.
+7. **Store activity and Go deeper.** Orders and customers at a glance, and links into the reports behind them.
 
 Each card shows the value, the change against the comparison period (or a short note when it is paused), a sparkline, and a coverage note at the bottom when an input is incomplete.
 

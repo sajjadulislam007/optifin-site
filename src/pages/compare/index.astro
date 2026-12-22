@@ -1,0 +1,42 @@
+---
+// Comparisons (2026-12-22): one tile per app we compare with.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import { RIVALS, CHECKED, compareUrl } from "../../data/compare";
+import { installUrl } from "../../data/site";
+---
+<BaseLayout
+  title="Compare Shopify Profit Apps | Optifin"
+  description="How Optifin compares with TrueProfit and BeProfit: prices, extra-order charges, what each plan includes and integrations, with sources."
+  breadcrumbs={[{ name: "Compare", href: "/compare/" }]}
+>
+  <PageHero eyebrow={`Checked on ${CHECKED}`} title="Compare," accent="with sources." lead="Facts from each app's own pricing page and App Store listing, including where the other app is ahead." />
+  <section>
+    <div class="w lts" data-reveal-group>
+      {RIVALS.map((r) => (
+        <a class="lt big" href={compareUrl(r.slug)}>
+          <span class="vs-l">Optifin <i>vs</i> {r.name}</span>
+          <span class="d">{r.lead}</span>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+      ))}
+    </div>
+    <div class="w">
+      <p class="also"><a class="btn" href={installUrl("compare-index")}>Install free on Shopify</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .big { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 300px; padding: 34px; border-radius: 30px; background: var(--tile); transition: transform .5s var(--ease); }
+  .big:hover { transform: translateY(-6px); }
+  .vs-l { font-size: clamp(32px, 3.4vw, 52px); font-weight: 550; letter-spacing: -.05em; line-height: 1; margin-bottom: auto; padding-top: 40px; }
+  .vs-l i { font-style: normal; color: var(--b); }
+  .big .d { color: var(--soft); font-size: 17px; max-width: 46ch; }
+  .big .ar { position: absolute; top: 30px; right: 30px; width: 46px; height: 46px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .big:hover .ar { background: var(--b); color: #fff; transform: rotate(-45deg); }
+  .also { text-align: center; margin-top: 40px; }
+  @media (max-width: 800px) { .lts { grid-template-columns: 1fr; } }
+</style>

@@ -28,6 +28,7 @@ export default defineConfig({
       ],
       components: {
         SocialIcons: "./src/components/docs/DocsLinks.astro",
+        ThemeSelect: "./src/components/docs/ThemeSelect.astro",
       },
       sidebar: [
         {

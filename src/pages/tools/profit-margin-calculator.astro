@@ -3,18 +3,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CalcLayout from "../../components/CalcLayout.astro";
 import { installUrl } from "../../data/site";
-const schema = [{
-  "@context": "https://schema.org", "@type": "WebApplication", name: "Shopify Profit Margin Calculator",
-  applicationCategory: "BusinessApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-}];
+import { toolSchema } from "../../data/tools";
+const faq: [string, string][] = [
+  ["How do I calculate profit on a Shopify order?", "Take the price the customer paid for the product, then subtract the product cost, the shipping you paid, the payment fee and the ad cost for that order. What is left is your profit. Divide it by the price to get your margin."],
+  ["What is the difference between profit and margin?", "Profit is an amount, such as $17.96 on an order. Margin is that profit as a share of the price, such as 29.9%. Margin lets you compare products and orders of different sizes."],
+  ["Is margin the same as markup?", "No. Margin divides profit by the selling price; markup divides it by the cost. A product that costs $20 and sells for $30 has a 33.3% margin but a 50% markup. The price, markup and margin calculator converts between them."],
+  ["Why is my real profit lower than this calculator shows?", "One order leaves out refunds, discounts, supplier costs that change over time, and running costs such as apps, rent and salaries. A profit tracker that applies every cost to every order, such as Optifin, shows the full picture."],
+];
+const schema = toolSchema("Shopify Profit Calculator", faq);
 ---
 <BaseLayout
-  title="Shopify Profit Margin Calculator (Free) | Optifin"
-  description="Free Shopify profit margin calculator: enter price, product cost, shipping, payment fees and ad cost per order to see profit per order and margin."
+  title="Free Shopify Profit Calculator: Margin per Order | Optifin"
+  description="Free Shopify profit calculator: enter price, product cost, shipping, payment fees and ad cost to see profit per order, margin and break-even ROAS."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Profit margin calculator", href: "/tools/profit-margin-calculator/" }]}
   schema={schema}
 >
-  <PageHero eyebrow="Free tool" title="Shopify profit margin calculator" lead="See what one order really earns after product cost, shipping, payment fees and advertising." />
+  <PageHero eyebrow="Free tool" title="Shopify profit" accent="calculator." lead="See what one order really earns after product cost, shipping, payment fees and advertising." />
   <CalcLayout title="Profit margin calculator">
     <Fragment slot="inputs">
       <label>Selling price <span class="hint">What the customer pays for the product (excluding tax).</span><div class="field"><span>$</span><input type="number" inputmode="decimal" min="0" step="0.01" id="price" value="60" /></div></label>
@@ -45,7 +49,9 @@ const schema = [{
     <p>Contribution margin leaves out advertising: it shows what each order contributes before you pay for the customer. Break-even ROAS is 1 ÷ contribution margin: the return on ad spend at which ads stop losing money.</p>
     <h2>Why one order is not the whole story</h2>
     <p>Real stores have refunds, discounts, changing supplier costs and operating costs such as apps and salaries. <a href="/features/profit-dashboard/">Optifin</a> applies all of them to every order automatically, and shows when a cost is missing instead of counting it as $0.</p>
-    <p>Read more: <a href="/guides/how-to-calculate-true-profit-on-shopify/">How to calculate true profit on Shopify</a>.</p>
+    <p>Read more: <a href="/guides/how-to-calculate-true-profit-on-shopify/">How to calculate true profit on Shopify</a> and <a href="/guides/shopify-profit-tracking/">Shopify profit tracking</a>.</p>
+    <h2>Questions</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
   </CalcLayout>
 </BaseLayout>
 

@@ -1,0 +1,25 @@
+---
+// Mock-up (sample data): a question to Shopify Sidekick answered with
+// Optifin's figures. Plain chat panel, no Sidekick branding.
+---
+<div class="uiw"><div class="ui sk">
+  <div class="rw hd"><p><b>Sidekick</b> <span class="mu">Using Optifin</span></p></div>
+  <div class="sk-q">How much profit did I make last week?</div>
+  <div class="sk-a">
+    <p>Last week (Dec 14 to Dec 20) you made <b>$1,369.40 profit so far</b> on $13,042.00 in sales from 214 orders, a 10.5% margin.</p>
+    <p class="sk-n">Payment fees are missing on 12 orders, so this is profit so far, not a final figure. It is not compared with the week before.</p>
+    <p class="sk-l">Fix it in Optifin: Costs → Payment fees</p>
+  </div>
+  <div class="sk-q">Which products lost money?</div>
+  <div class="sk-a">
+    <p>Two products lost money: <b>Ceramic Mug Set</b> (−$84.10) and <b>Travel Bottle</b> (−$22.35). Five products have no cost yet.</p>
+  </div>
+</div></div>
+
+<style>
+  .sk { display: flex; flex-direction: column; gap: .8em; }
+  .sk-q { align-self: flex-end; max-width: 80%; padding: .7em 1em; border-radius: 1.1em 1.1em .3em 1.1em; background: #303030; color: #fff; font-weight: 550; }
+  .sk-a { align-self: flex-start; max-width: 92%; padding: .9em 1.1em; border-radius: 1.1em 1.1em 1.1em .3em; background: #fff; box-shadow: 0 1px 0 #0000000d; display: grid; gap: .55em; }
+  .sk-n { color: #8a5a00; background: #fff5db; border-radius: .6em; padding: .55em .8em !important; font-size: .92em !important; }
+  .sk-l { color: #005bd3; font-weight: 550; font-size: .92em !important; }
+</style>

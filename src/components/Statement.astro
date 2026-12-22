@@ -1,0 +1,21 @@
+---
+// A black section with one very large sentence whose words light up as it
+// scrolls through the screen (pages.css .lite, --p from data-scroll). Words
+// wrapped in *stars* are blue. Reduced motion: all words lit.
+interface Props { text: string; sub?: string; dark?: boolean }
+const { text, sub, dark = true } = Astro.props;
+const words = text.split(" ");
+---
+<section class="stmt" data-dk={dark ? "" : undefined}>
+  <div class="w">
+    <p class="xbig lite" data-scroll>
+      {words.map((w, i) => {
+        const blue = /^\*.*\*[.,]?$/.test(w);
+        const t = w.replace(/\*/g, "");
+        return <>{i > 0 && " "}<i style={`--k:${(i / words.length).toFixed(3)}`}>{blue ? <em>{t}</em> : t}</i></>;
+      })}
+    </p>
+    {sub && <p class="sub" data-reveal>{sub}</p>}
+    <slot />
+  </div>
+</section>

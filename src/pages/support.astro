@@ -1,35 +1,52 @@
 ---
+// Support (redesign 2, 2026-12-22): three ways to get help as large tiles,
+// then the most asked questions.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import { SITE } from "../data/site";
-const items = [
-  { icon: "doc", title: "Documentation", body: "Step-by-step guides for every part of Optifin.", href: "/docs/", cta: "Read the docs" },
-  { icon: "mail", title: "Email support", body: "Write to us with your store name and what you see. We reply on business days.", href: `mailto:${SITE.supportEmail}`, cta: SITE.supportEmail },
-  { icon: "refresh", title: "Troubleshooting", body: "Numbers look wrong, sync is slow or a comparison is held back.", href: "/docs/account/troubleshooting/", cta: "Fix common issues" },
-];
+import Faq from "../components/Faq.astro";
+import { SITE, FAQ } from "../data/site";
 ---
 <BaseLayout title="Support | Optifin" description="Get help with Optifin: documentation, troubleshooting and email support." breadcrumbs={[{ name: "Support", href: "/support/" }]}>
-  <PageHero eyebrow="Support" title="We are here to help." lead="Most answers are in the docs. For anything else, email us." />
-  <section class="section">
-    <div class="container grid" data-reveal-group>
-      {items.map((i) => (
-        <a class="card item" href={i.href}>
-          <Icon name={i.icon} size={28} />
-          <h2 class="h3">{i.title}</h2>
-          <p>{i.body}</p>
-          <span class="link-arrow">{i.cta} <Icon name="arrow" size={16} /></span>
+  <PageHero eyebrow="Support" title="Stuck?" accent="We are here." lead="Most answers are in the docs. For anything else, write to us and a person replies." />
+
+  <section>
+    <div class="w">
+      <div class="sp" data-reveal-group>
+        <a class="mail" href={`mailto:${SITE.supportEmail}`}>
+          <span class="xic"><Icon name="mail" size={28} /></span>
+          <span class="k">Email support</span>
+          <b>{SITE.supportEmail}</b>
+          <span class="d">Tell us your store name and what you see. We reply on business days.</span>
+          <span class="ar"><Icon name="arrow" size={22} /></span>
         </a>
-      ))}
+        <a class="lt" href="/docs/">
+          <span class="k">Documentation</span>
+          <b>Step-by-step help for every part of Optifin</b>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+        <a class="lt" href="/docs/account/troubleshooting/">
+          <span class="k">Troubleshooting</span>
+          <b>Numbers look wrong or sync is slow</b>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+      </div>
     </div>
   </section>
+
+  <Faq items={FAQ} />
 </BaseLayout>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .item { padding: 30px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform .5s var(--ease); }
-  .item:hover { transform: translateY(-4px); }
-  .item :global(svg:first-child) { color: var(--b); }
-  .item p { color: var(--ink-soft); }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .sp { display: grid; grid-template-columns: 1.4fr 1fr; grid-auto-rows: minmax(270px, auto); gap: 18px; }
+  .mail { grid-row: span 2; display: flex; flex-direction: column; gap: 14px; padding: clamp(32px, 3.6vw, 60px); border-radius: 34px; background: var(--b); color: #fff; position: relative; overflow: hidden; transition: transform .5s var(--ease); }
+  .mail:hover { transform: translateY(-6px); }
+  .mail .xic { width: 64px; height: 64px; border-radius: 20px; background: #ffffff26; display: grid; place-items: center; margin-bottom: auto; }
+  .mail .k { font-weight: 600; color: #ffffffd0; }
+  .mail b { font-size: clamp(30px, 3.6vw, 62px); font-weight: 500; letter-spacing: -.055em; line-height: 1; word-break: break-word; }
+  .mail .d { color: #ffffffd0; max-width: 40ch; }
+  .mail .ar { position: absolute; top: clamp(32px, 3.6vw, 60px); right: clamp(32px, 3.6vw, 60px); width: 60px; height: 60px; border-radius: 50%; background: #fff; color: var(--b); display: grid; place-items: center; transition: transform .4s var(--ease); }
+  .mail:hover .ar { transform: rotate(-45deg); }
+  .sp .lt b { margin-top: auto; }
+  @media (max-width: 900px) { .sp { grid-template-columns: 1fr; } .mail { grid-row: auto; min-height: 420px; } }
 </style>

@@ -1,0 +1,34 @@
+---
+// Docs light/dark switch (owner request 2026-12-22). Replaces Starlight's
+// select with one round button. Uses Starlight's own storage key, so its
+// ThemeProvider applies the choice before the page paints; the first visit
+// follows the system setting.
+---
+<button class="theme-t" type="button" data-theme-t aria-label="Switch to dark mode" title="Light or dark">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg>
+</button>
+
+<style>
+  .theme-t { position: relative; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--d-tile); color: var(--d-ink); display: grid; place-items: center; cursor: pointer; overflow: hidden; transition: background .3s; }
+  .theme-t:hover { background: var(--d-blue); color: #fff; }
+  .theme-t svg { position: absolute; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  .theme-t .moon { fill: currentColor; stroke: none; }
+  :global([data-theme="light"]) .theme-t .moon { transform: translateY(140%) rotate(-40deg); opacity: 0; }
+  :global([data-theme="dark"]) .theme-t .sun { transform: translateY(-140%) rotate(60deg); opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .theme-t svg { transition: none; } }
+</style>
+
+<script>
+  const KEY = "starlight-theme";
+  const label = (b: HTMLElement, t: string) => b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  document.querySelectorAll<HTMLElement>("[data-theme-t]").forEach((b) => {
+    label(b, document.documentElement.dataset.theme ?? "dark");
+    b.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem(KEY, next); } catch {}
+      document.querySelectorAll<HTMLElement>("[data-theme-t]").forEach((x) => label(x, next));
+    });
+  });
+</script>

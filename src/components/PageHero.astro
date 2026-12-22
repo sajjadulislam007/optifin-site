@@ -1,15 +1,33 @@
 ---
-// Inner-page hero (redesign 2026-12): white, a blue eyebrow, a very large
-// headline and a soft lead, like the home and pricing pages. Anything in the
-// slot (buttons, badges) sits under the lead. CSS entrance only, no script.
-interface Props { eyebrow?: string; title: string; lead?: string; center?: boolean; visual?: string | false }
-const { eyebrow, title, lead, center = false } = Astro.props;
+// Inner-page hero (redesign 2, 2026-12-22). Centred like the home hero: a
+// small pill with a blue dot, a very large headline (an optional blue second
+// line), a soft lead and the buttons in the default slot. Anything in the
+// "visual" slot sits in a wide stage under it that tilts flat as you scroll
+// (data-scroll sets --p; reduced motion shows it flat). CSS entrance, no script.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** A second line of the headline, in blue. */
+  accent?: string;
+  lead?: string;
+  /** Left-aligned (articles). Centred by default. */
+  left?: boolean;
+  /** Kept for older pages; heroes are centred by default now. */
+  center?: boolean;
+}
+const { eyebrow, title, accent, lead, left = false } = Astro.props;
+const long = (title + (accent ?? "")).length > 34;
 ---
-<section class:list={["phero", { center }]}>
+<section class:list={["phero", { left, long }]}>
   <div class="w">
-    {eyebrow && <p class="eyebrow enter">{eyebrow}</p>}
-    <h1 class="enter" style="--d:1">{title}</h1>
+    {eyebrow && <p class="pill enter">{eyebrow}</p>}
+    <h1 class="enter" style="--d:1">{title}{accent && <span class="ac"> {accent}</span>}</h1>
     {lead && <p class="lead enter" style="--d:2">{lead}</p>}
     {Astro.slots.has("default") && <div class="a enter" style="--d:3"><slot /></div>}
   </div>
+  {Astro.slots.has("visual") && (
+    <div class="stage" data-scroll>
+      <div class="stage-in"><div class="enter" style="--d:4"><slot name="visual" /></div></div>
+    </div>
+  )}
 </section>

@@ -5,20 +5,21 @@ sidebar:
   order: 5
 ---
 
-import { Image } from "astro:assets";
-import dashboardTrend from "../../../../assets/screens/dashboard-trend.png";
-
-
-<Image src={dashboardTrend} alt="Performance trend chart with revenue and net profit" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
-
-<p class="sample-note">Shown with sample data.</p>
-
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
 - Select **Metrics** to choose up to four metrics, or use **Add to trend** from a card's menu.
 - Switch between **Daily**, **Weekly** and **Monthly**.
 - Hover or tap the chart to see exact values for a date.
 - Metrics in different units (money, percentages, counts) are drawn in their own bands so they are never visually compared on one scale.
 - Partial or estimated values are labelled, and comparison lines are only drawn when the comparison period is complete.
+
+<Walkthrough title="Performance trend" steps={[
+  { img: "dash-trend", x: 1072, y: 177, label: "Choose up to four metrics" },
+  { img: "dash-trend", x: 1211, y: 180, label: "Daily, weekly or monthly" },
+  { img: "dash-trend", x: 517, y: 223, label: "Each metric has its own chip" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
 
 ## Related
 

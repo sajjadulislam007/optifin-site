@@ -1,0 +1,26 @@
+---
+title: "Currency and accounting settings"
+description: "Set your reporting currency, exchange-rate handling and accounting policy in Optifin."
+sidebar:
+  order: 2
+---
+
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
+
+- **Currency (Settings → Currency):** Optifin reports in your store currency and converts costs entered in other currencies. A cost in a currency without a rate is flagged rather than guessed.
+- **Accounting (Settings → Accounting):** choose policies such as how refunds and shipping charged are treated. Changing a policy recalculates affected figures.
+
+<Walkthrough title="Settings → Accounting" steps={[
+  { img: "settings-accounting", x: 66, y: 693, label: "Open Settings" },
+  { img: "settings-accounting", x: 311, y: 223, label: "Choose Accounting" },
+  { img: "settings-accounting", x: 286, y: 426, label: "Decide how shipping is counted" },
+  { img: "settings-accounting", x: 796, y: 700, label: "When refunds count" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
+
+## Related
+
+- [How net profit is calculated](/docs/numbers/how-profit-is-calculated/)
+
+Still stuck? Email [support@optifin.app](mailto:support@optifin.app).

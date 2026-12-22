@@ -3,9 +3,12 @@
 // button, and a full-screen menu on phones. Menus open on click, on hover
 // with a mouse, and close with Escape, a click outside or a scroll.
 import Logo from "./Logo.astro";
-import { MENUS } from "../data/nav";
+import Icon from "./Icon.astro";
+import { MENUS, TRUST } from "../data/nav";
 import { installUrl } from "../data/site";
 const path = Astro.url.pathname;
+const tick = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 const chevron = `<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 <header>
@@ -17,23 +20,55 @@ const chevron = `<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="tr
           <div class="mm">
             <button type="button" aria-expanded="false" aria-controls={`m-${m.id}`}>{m.label} <Fragment set:html={chevron} /></button>
             <div class="mp" id={`m-${m.id}`} hidden>
-              <div class="mi">
+              <div class:list={["mi", { "has-card": !!m.card, "four-card": m.four && !!m.card, "no-cols": !m.cols.length }]}>
                 {m.big && (
-                  <ul class="mb">
-                    {m.big.map((l) => <li><a href={l.href}><b>{l.label}</b><span>{l.blurb}</span></a></li>)}
-                  </ul>
+                  <div class="mbw">
+                    <ul class="mb">
+                      {m.big.map((l, j) => (
+                        <li style={`--j:${j}`}><a href={l.href}>
+                          {l.icon && <span class="mic"><Icon name={l.icon} size={18} /></span>}
+                          <span class="mtx"><b>{l.label}</b><span>{l.blurb}</span></span>
+                        </a></li>
+                      ))}
+                    </ul>
+                    {m.more && (
+                      <ul class="mmore">
+                        {m.more.map((l) => <li><a href={l.href}>{l.icon && <Icon name={l.icon} size={17} />}{l.label}</a></li>)}
+                      </ul>
+                    )}
+                  </div>
                 )}
-                <div class:list={["mc", { four: m.four }]}>
+                {m.cols.length > 0 && <div class:list={["mc", { four: m.four }]}>
                   {m.cols.map((c) => (
                     <div>
                       <p class="mt">{c.title}</p>
                       <ul class="ms">
-                        {c.links.map((l) => <li><a href={l.href}>{l.label}{l.tag && <i>{l.tag}</i>}</a></li>)}
+                        {c.links.map((l) => <li><a href={l.href}>{l.icon && !l.logo && <span class="mli"><Icon name={l.icon} size={17} /></span>}{l.logo && <span class="mlg" style={`background:${l.logo.bg ?? "#fff"};--s:${l.logo.size ?? "17px"}`} aria-hidden="true"><img src={l.logo.src} alt="" width="20" height="20" /></span>}{l.label}{l.tag && <i class:list={{ live: l.tag === "Live" }}>{l.tag}</i>}</a></li>)}
                       </ul>
                     </div>
                   ))}
-                </div>
+                </div>}
+                {m.card && m.card.tone === "bl" && (
+                  <a class="mcard bl" href={m.card.ctaHref ?? m.card.href}>
+                    <span class="mc-ey">{m.card.eyebrow}</span>
+                    <span class="mc-big">{m.card.sign}</span>
+                    {m.card.body && <span class="mc-bd">{m.card.body}</span>}
+                    <span class="mc-ft"><span>{m.card.cta}</span><span class="mc-ar" aria-hidden="true">→</span></span>
+                  </a>
+                )}
+                {m.card && m.card.tone !== "bl" && (
+                  <div class:list={["mcard", m.card.tone]}>
+                    <p class="mc-ey">{m.card.eyebrow}</p>
+                    {m.card.sign && <p class="mc-sg" aria-hidden="true">{m.card.sign}{m.card.per && <small>{m.card.per}</small>}</p>}
+                    <a class="mc-ti" href={m.card.href}>{m.card.title}</a>
+                    {m.card.body && <p class="mc-bd">{m.card.body}</p>}
+                    {m.card.points && <ul class="mc-pt">{m.card.points.map((x) => <li><Fragment set:html={tick} />{x}</li>)}</ul>}
+                    {m.card.list && <ul class="mc-ls">{m.card.list.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
+                    <a class="mc-cta" href={m.card.ctaHref ?? m.card.href}>{m.card.cta} <span aria-hidden="true">→</span></a>
+                  </div>
+                )}
               </div>
+              <ul class="mtr" aria-label="Every plan">{TRUST.map((x) => <li><Fragment set:html={tick} />{x}</li>)}</ul>
             </div>
           </div>
           {i === 1 && <a href="/pricing/" aria-current={path.startsWith("/pricing/") ? "page" : undefined}>Pricing</a>}
@@ -41,33 +76,44 @@ const chevron = `<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="tr
       ))}
     </nav>
     <a class="btn" href={installUrl("header")}>Install<span class="hs"> on Shopify</span></a>
-    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span class="bg-l" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <nav class="mob" aria-label="Mobile" hidden>
-    {MENUS.map((m, i) => (
-      <>
-        <details name="mob">
-          <summary>{m.label}</summary>
-          {m.big && (
-            <ul class="mb">
-              {m.big.map((l) => <li><a href={l.href}><b>{l.label}</b><span>{l.blurb}</span></a></li>)}
-            </ul>
-          )}
-          <div class="mc">
-            {m.cols.map((c) => (
-              <div>
-                <p class="mt">{c.title}</p>
-                <ul class="ms">
-                  {c.links.map((l) => <li><a href={l.href}>{l.label}{l.tag && <i>{l.tag}</i>}</a></li>)}
+    <div class="mob-in">
+      {MENUS.map((m, i) => (
+        <>
+          <details name="mob" class="mx" style={`--i:${i + (i > 1 ? 1 : 0)}`}>
+            <summary><span>{m.label}</span><i class="pl" aria-hidden="true"></i></summary>
+            <div class="mx-c">
+              {m.big && (
+                <ul class="mxb">
+                  {m.big.map((l) => <li><a href={l.href}>{l.icon && <span class="mic"><Icon name={l.icon} size={18} /></span>}<span><b>{l.label}</b>{l.blurb && <span>{l.blurb}</span>}</span></a></li>)}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </details>
-        {i === 1 && <a href="/pricing/">Pricing</a>}
-      </>
-    ))}
-    <a class="btn" href={installUrl("mobile-menu")}>Install on Shopify</a>
+              )}
+              {m.more && (
+                <div class="mxg"><p>More</p><ul>{m.more.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+              )}
+              {m.cols.map((c) => (
+                <div class="mxg">
+                  <p>{c.title}</p>
+                  <ul>
+                    {c.links.map((l) => <li><a href={l.href}>{l.icon && !l.logo && <span class="mli"><Icon name={l.icon} size={17} /></span>}{l.logo && <span class="mlg" style={`background:${l.logo.bg ?? "#fff"};--s:${l.logo.size ?? "17px"}`} aria-hidden="true"><img src={l.logo.src} alt="" width="20" height="20" /></span>}{l.label}{l.tag && <i class:list={{ live: l.tag === "Live" }}>{l.tag}</i>}</a></li>)}
+                  </ul>
+                </div>
+              ))}
+              {m.card && <a class:list={["mcard-m", m.card.tone]} href={m.card.ctaHref ?? m.card.href}><span>{m.card.eyebrow}</span><b>{m.card.title}</b>{m.card.body && <em>{m.card.body}</em>}</a>}
+            </div>
+          </details>
+          {i === 1 && <a class="mx mx-a" href="/pricing/" style="--i:2"><span>Pricing</span><i class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>}
+        </>
+      ))}
+    </div>
+    <div class="mob-ft">
+      <a class="btn" href={installUrl("mobile-menu")}>Install free on Shopify</a>
+      <div class="mob-q">
+        <a href="/docs/">Docs</a><a href="/tools/">Calculators</a><a href="/support/">Support</a>
+      </div>
+    </div>
   </nav>
 </header>
 

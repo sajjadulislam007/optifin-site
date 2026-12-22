@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CalcLayout from "../../components/CalcLayout.astro";
+import CalcField from "../../components/CalcField.astro";
+import { installUrl } from "../../data/site";
+import { toolSchema, toolUrl } from "../../data/tools";
+const url = toolUrl("returns-cost-calculator");
+const faq: [string, string][] = [
+  ["Is the refund the cost of a return?", "Not on its own. When an item comes back and can be sold again, the refund only cancels the sale. The real cost is what you paid and cannot get back: shipping both ways, handling, the payment fee and items you cannot resell."],
+  ["Does Shopify return the payment fee when I refund?", "Often not. With Shopify Payments and many other providers, the processing fee on the original payment is kept when you refund. Check your provider's terms."],
+  ["What is a normal return rate?", "It depends heavily on what you sell. Clothing and shoes often see 20% or more, while consumables and gifts are usually much lower. Track your own rate by product and reason rather than relying on averages."],
+];
+---
+<BaseLayout
+  title="Returns Cost Calculator for Shopify (Free) | Optifin"
+  description="Free returns cost calculator: what a return really costs once shipping both ways, handling, kept payment fees and items you cannot resell are counted."
+  breadcrumbs={[{ name: "Free tools", href: "/tools/" }, { name: "Returns cost calculator", href: url }]}
+  schema={toolSchema("Returns Cost Calculator", faq)}
+>
+  <PageHero eyebrow="Free tool" title="Returns cost" accent="calculator." lead="What a return really costs you, beyond the refund, and what your returns cost each month." />
+  <CalcLayout title="Returns cost calculator">
+    <Fragment slot="inputs">
+      <CalcField id="orders" label="Orders a month" value="1000" step="1" />
+      <CalcField id="aov" label="Average order value" prefix="$" value="60" />
+      <CalcField id="rate" label="Return rate" suffix="%" value="8" />
+      <CalcField id="out" label="Shipping you paid to send the order" prefix="$" value="6" />
+      <CalcField id="back" label="Return label" hint="Leave at 0 if the customer pays it." prefix="$" value="7" />
+      <CalcField id="hand" label="Handling and repacking" prefix="$" value="3" />
+      <CalcField id="fee" label="Payment fee you do not get back" prefix="$" value="2.04" />
+      <CalcField id="cogs" label="Product cost of the order" prefix="$" value="22" />
+      <CalcField id="lost" label="Share of returns you cannot resell" suffix="%" value="25" />
+    </Fragment>
+    <Fragment slot="result">
+      <p class="label">Real cost of one return</p>
+      <p class="big" id="per">—</p>
+      <dl>
+        <dt>Returns a month</dt><dd id="n">—</dd>
+        <dt>Returns cost a month</dt><dd id="month">—</dd>
+        <dt>Share of your sales</dt><dd id="share">—</dd>
+        <dt>Of which items you cannot resell</dt><dd id="wr">—</dd>
+      </dl>
+      <a class="btn cta" href={installUrl("tool-returns")}>See what each return reason costs</a>
+    </Fragment>
+
+    <h2>How the cost of a return is calculated</h2>
+    <p><strong>Cost of one return = shipping out + return label + handling + payment fee kept + (share you cannot resell × product cost).</strong></p>
+    <p>The refund itself is left out: it gives back money the sale brought in, so the sale simply did not happen. What stays lost is everything you spent on it.</p>
+    <h2>Example</h2>
+    <p>$6 to send, $7 for the return label, $3 to handle, $2.04 fee kept, and one in four items unsellable at $22 each ($5.50): <strong>$23.54 a return</strong>. At 1,000 orders and an 8% return rate, that is 80 returns and $1,883.20 a month, 3.1% of your sales.</p>
+    <h2>What this calculator leaves out</h2>
+    <p>It uses one average for every return. In <a href="/features/">Optifin</a> refunds come off each order's profit, and the returns view shows what each return reason cost you, so you can see which products and reasons to fix first.</p>
+    <h2>Questions</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+  </CalcLayout>
+</BaseLayout>
+
+<script>
+  import { bind, num, set, money, pct } from "../../scripts/calc";
+  bind(() => {
+    const wr = num("cogs") * Math.min(num("lost"), 100) / 100;
+    const per = num("out") + num("back") + num("hand") + num("fee") + wr;
+    const n = num("orders") * Math.min(num("rate"), 100) / 100;
+    const sales = num("orders") * num("aov");
+    set("per", money(per));
+    set("n", (Math.round(n * 10) / 10).toLocaleString("en-US"));
+    set("month", money(n * per));
+    set("share", sales ? pct(n * per / sales) : "—");
+    set("wr", money(wr));
+  });
+</script>

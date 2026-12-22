@@ -24,7 +24,7 @@ Create a link to a generated report that expires and has a download limit. You c
 
 ## Google Sheets
 
-Keeping a report in sync with a Google Sheet is [coming soon](/docs/account/coming-soon/).
+Send a saved report to a Google Sheet on a schedule. Connect your Google account, choose the spreadsheet, and pick whether each run **replaces** the sheet or **adds new rows** below the last run. Optifin only writes to spreadsheets it created or that you chose; it does not read the rest of your Google Drive. You can disconnect at any time.
 
 ## Related
 

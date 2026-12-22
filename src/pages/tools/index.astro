@@ -1,9 +1,27 @@
 ---
+// Free tools (redesign 2, 2026-12-22): twelve calculators as tiles, each with
+// the sign of what it works out, grouped by the question it answers.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import Statement from "../../components/Statement.astro";
 import Icon from "../../components/Icon.astro";
 import { TOOLS, toolUrl } from "../../data/tools";
-const groups = ["Profit", "Pricing", "Advertising", "Customers"] as const;
+import { installUrl } from "../../data/site";
+const groups = ["Profit", "Costs", "Pricing", "Advertising", "Customers"] as const;
+const SIGN: Record<string, string> = {
+  "profit-margin-calculator": "%",
+  "contribution-margin-calculator": "CM",
+  "shopify-fees-calculator": "$",
+  "pricing-markup-calculator": "+%",
+  "discount-break-even-calculator": "−%",
+  "break-even-roas-calculator": "×",
+  "poas-mer-calculator": "÷",
+  "ltv-cac-calculator": "LTV",
+  "fixed-cost-break-even-calculator": "BE",
+  "landed-cost-calculator": "$/u",
+  "returns-cost-calculator": "↩",
+  "free-shipping-threshold-calculator": "$0",
+};
 const schema = [{
   "@context": "https://schema.org", "@type": "ItemList", name: "Free Shopify profit calculators",
   itemListElement: TOOLS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://www.optifin.app${toolUrl(t.slug)}` })),
@@ -11,22 +29,24 @@ const schema = [{
 ---
 <BaseLayout
   title="Free Shopify Profit Calculators | Optifin"
-  description="Free Shopify calculators for profit margin, contribution margin, fees, pricing, discounts, break-even ROAS, POAS, MER and LTV:CAC. No sign-up, formulas shown."
+  description="12 free Shopify calculators: profit margin, landed cost, returns, fees, pricing, free shipping, discounts, break-even ROAS, POAS and LTV:CAC. No sign-up."
   breadcrumbs={[{ name: "Free tools", href: "/tools/" }]}
   schema={schema}
 >
-  <PageHero eyebrow="Free tools" title="Shopify profit calculators." lead="Eight free calculators for the numbers that decide whether your store makes money. No sign-up, and every formula is on the page." />
-  <section class="section">
-    <div class="container groups">
+  <PageHero eyebrow="Free tools" title="Twelve calculators," accent="zero sign-ups." lead="Work out margin, product costs, returns, fees, prices, free shipping, ad returns and customer value. Every formula is on the page." />
+
+  <section>
+    <div class="w">
       {groups.map((g) => (
-        <div class="group" data-reveal-group>
-          <h2 class="eyebrow">{g}</h2>
-          <div class="grid">
+        <div class="grp">
+          <h2>{g}</h2>
+          <div class="tg" data-reveal-group style={`--n:${Math.max(2, TOOLS.filter((t) => t.group === g).length)}`}>
             {TOOLS.filter((t) => t.group === g).map((t) => (
-              <a class="card tool" href={toolUrl(t.slug)}>
-                <h3 class="h3">{t.name}</h3>
-                <p>{t.summary}</p>
-                <span class="link-arrow">Open <Icon name="arrow" size={16} /></span>
+              <a class:list={["tl", { dk: t.slug === "profit-margin-calculator", bl: t.slug === "break-even-roas-calculator" }]} href={toolUrl(t.slug)}>
+                <span class="sg" aria-hidden="true">{SIGN[t.slug]}</span>
+                <b>{t.name}</b>
+                <span class="d">{t.summary}</span>
+                <span class="ar"><Icon name="arrow" size={20} /></span>
               </a>
             ))}
           </div>
@@ -34,14 +54,31 @@ const schema = [{
       ))}
     </div>
   </section>
+
+  <Statement text="One order is a guess. *Every* order is the truth." sub="The calculators work out one order. Optifin applies every cost to every order in your store, all day.">
+    <a class="btn st-btn" href={installUrl("tools")}>Install on Shopify</a>
+  </Statement>
 </BaseLayout>
 
 <style>
-  .groups { display: grid; gap: 56px; }
-  .group { display: grid; gap: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .tool { padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform .5s var(--ease); }
-  .tool:hover { transform: translateY(-4px); }
-  .tool p { color: var(--ink-soft); }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .grp { display: grid; grid-template-columns: 260px 1fr; gap: 30px; padding: clamp(30px, 3vw, 46px) 0; border-top: 1px solid var(--rule); }
+  .grp:first-child { border-top: 0; padding-top: 0; }
+  .grp h2 { font-size: clamp(34px, 3.4vw, 54px); letter-spacing: -.05em; }
+  .tg { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; }
+  .tl { display: flex; flex-direction: column; gap: 10px; min-height: 300px; padding: 30px; border-radius: 30px; background: var(--tile); transition: transform .5s var(--ease); position: relative; overflow: hidden; }
+  .tl:hover { transform: translateY(-6px); }
+  .sg { font-size: clamp(56px, 5vw, 84px); font-weight: 500; letter-spacing: -.06em; line-height: 1; color: var(--b); margin-bottom: auto; padding-bottom: 30px; }
+  .tl b { font-size: clamp(22px, 1.8vw, 28px); font-weight: 550; letter-spacing: -.035em; line-height: 1.1; max-width: 16ch; }
+  .tl .d { color: var(--soft); font-size: 16px; max-width: 34ch; }
+  .tl .ar { position: absolute; top: 26px; right: 26px; width: 46px; height: 46px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .tl:hover .ar { background: var(--b); color: #fff; transform: rotate(-45deg); }
+  .tl.dk { background: #0b0b0b; color: #fff; --soft: #a6a6a6; --bg: #222; }
+  .tl.dk .sg { color: #fff; }
+  .tl.bl { background: var(--b); color: #fff; --soft: #ffffffc8; --bg: #ffffff2b; }
+  .tl.bl .sg { color: #fff; }
+  .tl.bl:hover .ar { background: #fff; color: var(--b); }
+  :global(.st-btn) { margin-top: 34px; background: #fff; color: #0b0b0b; }
+  @media (max-width: 1100px) { .grp { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .tg { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .tg { grid-template-columns: 1fr; } .tl { min-height: 240px; } }
 </style>

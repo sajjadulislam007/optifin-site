@@ -1,0 +1,59 @@
+---
+title: "Shipping costs and payment fees"
+description: "Set shipping rules, see shipping profit and expected against actual cost, and add payment fees by provider so every order's profit includes them."
+sidebar:
+  order: 2
+---
+
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
+
+## Shipping costs
+
+Real label costs come first. Where an order has no real cost, your **rules** estimate it: a flat cost, by weight, by country or method, for some products only. Rules with a higher priority are used first.
+
+<Walkthrough title="Costs → Shipping" steps={[
+  { img: "costs-overview", x: 539, y: 173, label: "Open the Shipping tab" },
+  { img: "costs-shipping", x: 1295, y: 251, label: "Add a rule" },
+  { img: "costs-shipping", x: 1111, y: 251, label: "Or import label costs" },
+  { img: "costs-shipping", x: 434, y: 311, label: "See your shipping profit" },
+  { img: "costs-shipping", x: 575, y: 311, label: "Expected against actual cost" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
+
+- **Shipping profit:** what customers paid for shipping against what it cost you, so you can see if you lose money on it.
+- **Expected vs actual cost:** your rules' estimate against the real label cost, to keep rules honest.
+- **Delivery and free shipping:** how free-shipping offers and each shipping method perform, and whether customers come back.
+
+## Import shipping label costs
+
+If you buy labels in Shopify, you can bring in what each label really cost:
+
+1. In Shopify, run the shipping labels report that the import dialog shows you, grouped by order, and export it as a CSV file.
+2. Remove any voided or refunded labels from the file.
+3. In Optifin, open **Costs → Shipping**, choose **Import label costs** and upload the file.
+
+Several labels on one order are added together. Orders without a label keep using your shipping rules, so they are never counted as $0. Only labels bought through Shopify Shipping are in that report; for other carriers, import a shipping cost file instead.
+
+## Payment fees
+
+The fee Shopify records comes first. Where it is missing, add a **rate** for the payment provider (a percentage plus a fixed amount) and Optifin applies it to every order paid that way.
+
+<Walkthrough title="Costs → Payment fees" steps={[
+  { img: "costs-overview", x: 632, y: 173, label: "Open Payment fees" },
+  { img: "costs-payment", x: 1240, y: 566, label: "Add a rate for a provider" },
+  { img: "costs-payment", x: 463, y: 311, label: "Fees and profit by provider" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
+
+## Check the results
+
+Each order's profit breakdown shows the shipping cost and fee that were applied, so you can confirm the rules work as expected.
+
+## Related
+
+- [Order profit](/docs/orders-and-products/order-profit/)
+- [Custom costs](/docs/costs/custom-costs/)
+
+Still stuck? Email [support@optifin.app](mailto:support@optifin.app).

@@ -1,0 +1,23 @@
+---
+// An example profit email (sample data), for the email and alerts feature,
+// which has no app screen of its own.
+---
+<div class="mail keep" aria-hidden="true">
+  <p class="mh"><span>Optifin</span><span>Monday 8:00</span></p>
+  <p class="ms">Your profit last week</p>
+  <p class="mv">$4,812.40 <small>+12.4%</small></p>
+  <div class="mr"><span>Sales <b>$31,906.00</b></span><span>Margin <b>15.1%</b></span><span>Orders <b>512</b></span></div>
+  <p class="mn">Good to know: refunds rose to 4.2% of sales.</p>
+</div>
+<style>
+  .mail { max-width: 640px; margin: auto; background: #fff; color: #0b0b0b; border-radius: 30px; padding: 34px 38px; box-shadow: 0 0 0 1px #0000000f, 0 60px 120px -50px #0007; font-family: var(--font-ui); text-align: left; }
+  .mh { display: flex; justify-content: space-between; font-size: 14px; color: #6b6b6b; padding-bottom: 18px; border-bottom: 1px solid #0000001a; }
+  .mh span:first-child { font-weight: 650; color: #0b0b0b; }
+  .ms { margin-top: 22px; font-size: 15px; color: #6b6b6b; }
+  .mv { font-size: 52px; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+  .mv small { font-size: 16px; color: #0a7a54; background: #e3f4ec; border-radius: 99px; padding: 4px 10px; vertical-align: middle; letter-spacing: 0; }
+  .mr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+  .mr span { background: #f3f3f2; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #6b6b6b; display: grid; gap: 2px; }
+  .mr b { font-size: 18px; color: #0b0b0b; }
+  .mn { margin-top: 18px; font-size: 15px; background: #fff3c4; color: #7a5300; border-radius: 14px; padding: 12px 14px; }
+</style>

@@ -47,9 +47,9 @@ export const INTEGRATIONS: Integration[] = [
     description: "How Optifin connects to Shopify: read-only access to orders, products, customers, inventory, fulfilments and returns to calculate true profit.",
     headline: "Built on your Shopify data, read-only.",
     lead: "Optifin installs from the Shopify App Store and reads your orders, products and costs to calculate profit. It never changes anything in your store.",
-    reads: ["Orders, line items, discounts, refunds and taxes", "Products, variants and their unit costs", "Customers (subject to Shopify's protected customer data approval)", "Inventory levels and locations", "Fulfilments and returns"],
+    reads: ["Orders, line items, discounts, refunds and taxes", "Products, variants and their unit costs", "Customers (subject to Shopify's protected customer data approval)", "Inventory levels and locations", "Fulfilments and returns", "Shopify's shipping label report, for what each label cost"],
     notRead: ["Write access of any kind: Optifin cannot edit products, orders or prices", "Payment card details", "Your storefront theme"],
-    permission: "read_products, read_orders, read_all_orders, read_customers, read_inventory, read_locations, read_fulfillments, read_returns",
+    permission: "read_products, read_orders, read_all_orders, read_customers, read_inventory, read_locations, read_fulfillments, read_returns, read_reports",
     setup: [
       { step: "Install from the Shopify App Store", detail: "Approve the read-only permissions. No API keys to copy." },
       { step: "First sync", detail: "Orders and products import in the background; the dashboard shows what is synced so far." },
@@ -86,7 +86,7 @@ export const INTEGRATIONS: Integration[] = [
     sync: AD_SHARED_SYNC,
     limits: ["Meta reports conversions with its own attribution setting; Optifin labels them platform-reported and does not treat them as verified sales.", "Disconnecting in Meta removes Optifin's access immediately, and Meta data-deletion requests remove the imported data."],
     faq: [
-      ["Which plans include Meta Ads?", "Every plan. Starter connects one ad platform (Meta Ads or Google Ads); Growth and Scale connect both."],
+      ["Which plans include Meta Ads?", "When Meta Ads opens, it will be on every plan. Starter connects one ad platform; every paid plan connects all supported ad platforms."],
       ["Can Optifin change my Meta campaigns?", "No. It requests only the ads_read permission."],
       ["Why does Optifin show fewer conversions than Ads Manager?", "Meta counts conversions with its own attribution window. Optifin shows Meta's number next to the orders Shopify actually recorded, so you can see both."],
     ],
@@ -113,7 +113,7 @@ export const INTEGRATIONS: Integration[] = [
     sync: AD_SHARED_SYNC,
     limits: ["Campaign-level daily cost is the financial source; product rows explain it and are never counted twice.", "Removed campaigns and ads are excluded."],
     faq: [
-      ["Which plans include Google Ads?", "Every plan. Starter connects one ad platform (Meta Ads or Google Ads); Growth and Scale connect both."],
+      ["Which plans include Google Ads?", "Every plan, including the free Starter plan. Starter connects one ad platform; every paid plan connects all supported ad platforms."],
       ["Does it support Performance Max?", "Yes, cost is imported at campaign level and the product breakdown shows which items it was spent on."],
       ["Can I connect a manager account?", "You sign in with any account that has access, then choose the client account to import. A manager account itself is not imported."],
     ],

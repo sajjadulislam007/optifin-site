@@ -1,0 +1,152 @@
+---
+// One comparison page (2026-12-22): what a month costs at three order
+// volumes, the side-by-side facts, where the other app is stronger (said
+// plainly) and where Optifin is different, with sources and the date checked.
+// Facts live in data/compare.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Faq from "../../components/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import { RIVALS, CHECKED, compareUrl, type Rival } from "../../data/compare";
+import { installUrl } from "../../data/site";
+
+export function getStaticPaths() {
+  return RIVALS.map((rival) => ({ params: { slug: rival.slug }, props: { rival } }));
+}
+const { rival: r } = Astro.props as { rival: Rival };
+const others = RIVALS.filter((o) => o.slug !== r.slug);
+const faq = r.faq.map(([q, a]) => ({ q, a }));
+const schema = [{
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: r.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+}];
+---
+<BaseLayout
+  title={r.title}
+  description={r.description}
+  breadcrumbs={[{ name: "Compare", href: "/compare/" }, { name: `Optifin vs ${r.name}`, href: compareUrl(r.slug) }]}
+  schema={schema}
+>
+  <PageHero eyebrow={`Checked on ${CHECKED}`} title={`Optifin vs ${r.name},`} accent="side by side." lead={r.lead}>
+    <div class="hb">
+      <a class="btn" href={installUrl(`compare-${r.slug}`)}>Install free on Shopify</a>
+      <a class="go" href="#table">See every difference</a>
+    </div>
+  </PageHero>
+
+  <section>
+    <div class="w">
+      <div class="sh"><h2>What a month costs.</h2><p class="lead">The cheapest plan that covers each order volume, from each app's own pricing page.</p></div>
+      <div class="cost" data-reveal-group>
+        {r.costs.map((c) => (
+          <div class="ct">
+            <p class="o">{c.orders}</p>
+            <div class="pair">
+              <div class="us"><span>Optifin</span><b>{c.us}</b></div>
+              <div class="th"><span>{r.name}</span><b>{c.them}</b></div>
+            </div>
+            <p class="n">{c.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="table">
+    <div class="w">
+      <div class="sh"><h2>Side by side.</h2><p class="lead">A blue tick marks where Optifin gives you more for the price.</p></div>
+      <table class="vs">
+        <thead><tr><th scope="col"><span class="vis">Topic</span></th><th scope="col">Optifin</th><th scope="col">{r.name}</th></tr></thead>
+        {r.rows.map((g) => (
+          <tbody>
+            <tr class="g"><th scope="rowgroup" colspan="3">{g.group}</th></tr>
+            {g.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td class:list={["u", { win: row.win }]} data-l="Optifin">{row.win && <span class="tk" aria-label="Optifin gives you more"><Icon name="check" size={16} /></span>}{row.us}</td>
+                <td data-l={r.name}>{row.them}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+      <p class="src">Checked on {CHECKED} from {r.sources.map((s, i) => (<>{i > 0 && " and "}<a href={s.href} rel="nofollow noopener" target="_blank">{s.label}</a></>))}. Prices and plans change, so check their pages before you decide. See something out of date? <a href="mailto:support@optifin.app">Tell us</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two" data-reveal-group>
+      <div class="tl">
+        <p class="ey">Where {r.name} is stronger today</p>
+        <ul>{r.stronger.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="tl dk">
+        <p class="ey">Where Optifin is different</p>
+        <ul>{r.different.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+
+  <section>
+    <div class="w">
+      <div class="cta-t" data-reveal>
+        <div>
+          <h2>Try Optifin free.</h2>
+          <p>Every feature on the free Starter plan, up to 100 orders a month. Read-only, so it can run next to any other app.</p>
+        </div>
+        <a class="btn" href={installUrl(`compare-${r.slug}-end`)}>Install on Shopify</a>
+      </div>
+      {others.length > 0 && <p class="also">Also compare: {others.map((o) => <a class="go" href={compareUrl(o.slug)}>Optifin vs {o.name}</a>)}</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hb { display: flex; gap: 24px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .cost { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .ct { padding: 30px; border-radius: 30px; background: var(--tile); display: grid; gap: 22px; }
+  .ct .o { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair div { display: grid; gap: 4px; padding: 20px; border-radius: 20px; background: var(--bg); }
+  .pair span { font-size: 15px; color: var(--soft); font-weight: 500; }
+  .pair b { font-size: clamp(36px, 3.6vw, 54px); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pair .us { background: var(--b); color: #fff; }
+  .pair .us span { color: #ffffffc8; }
+  .ct .n { color: var(--soft); font-size: 15px; }
+  .vs { width: 100%; border-collapse: collapse; font-size: 18px; }
+  .vs thead th { position: sticky; top: 66px; z-index: 2; background: var(--bg); text-align: left; font-size: 24px; letter-spacing: -.03em; padding: 16px 14px; border-bottom: 1px solid var(--fg); }
+  .vs thead th:nth-child(2) { color: var(--b); }
+  .vs th, .vs td { text-align: left; vertical-align: top; padding: 16px 14px; border-bottom: 1px solid var(--rule); font-weight: 500; }
+  .vs tbody th { width: 30%; padding-left: 0; }
+  .vs td { width: 35%; color: var(--soft); }
+  .vs td.u { color: var(--fg); }
+  .vs td.win { background: var(--tile); }
+  .vs .g th { padding-top: 48px; font-size: 28px; letter-spacing: -.035em; border-bottom-color: var(--fg); }
+  .tk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--b); color: #fff; margin-right: 8px; vertical-align: -4px; }
+  .src { margin-top: 24px; color: var(--soft); font-size: 15px; max-width: 80ch; }
+  .src a { text-decoration: underline; text-underline-offset: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tl { padding: clamp(28px, 3vw, 44px); border-radius: 30px; background: var(--tile); }
+  .tl.dk { background: #0b0b0b; color: #fff; --soft: #a6a6a6; }
+  .tl .ey { color: var(--soft); font-size: 16px; font-weight: 600; margin-bottom: 18px; }
+  .tl ul { display: grid; gap: 14px; }
+  .tl li { font-size: 20px; line-height: 1.35; letter-spacing: -.015em; padding-left: 26px; position: relative; }
+  .tl li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--soft); }
+  .tl.dk li::before { background: var(--b); }
+  .also { text-align: center; margin-top: 30px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .two { grid-template-columns: 1fr; }
+    .vs, .vs tbody { display: block; }
+    .vs thead { display: none; }
+    .vs tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .vs th, .vs td { border: 0; padding: 0; width: auto; font-size: 16px; }
+    .vs tbody th { grid-column: 1 / -1; width: auto; }
+    .vs .g th { grid-column: 1 / -1; }
+    .vs td::before { content: attr(data-l); display: block; font-size: 13px; color: var(--soft); margin-bottom: 2px; }
+    .vs td.win { background: none; }
+    .vs .g { border-bottom-color: var(--fg); }
+    .vs .g th { padding-top: 26px; font-size: 24px; }
+  }
+</style>

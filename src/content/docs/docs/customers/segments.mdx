@@ -5,16 +5,17 @@ sidebar:
   order: 2
 ---
 
-import { Image } from "astro:assets";
-import customerSegments from "../../../../assets/screens/customer-segments.png";
-
-
-<Image src={customerSegments} alt="Customer segments overview" widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 46rem" />
-
-<p class="sample-note">Shown with sample data.</p>
-
+import Walkthrough from "../../../../components/docs/Walkthrough.astro";
 
 Optifin groups customers by recency, frequency and the profit they bring. Choose a **scoring window** (90, 180 or 365 days), filter by lifecycle stage or profitability, and export a segment. You can also create custom segment rules.
+
+<Walkthrough title="Customer groups" steps={[
+  { img: "segments", x: 367, y: 275, label: "Open Segments" },
+  { img: "segments", x: 313, y: 568, label: "Ready-made groups" },
+  { img: "segments", x: 333, y: 783, label: "View the customers in a group" },
+]} />
+
+<p class="sample-note">Shown with sample data.</p>
 
 ## Related
 
