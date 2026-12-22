@@ -19,7 +19,7 @@ library). The design comes from the redesign prototype (see
 
 ```
 plan/                     Planning docs (brand, sitemap, SEO, screenshots...)
-brand/                    Logo SVGs, social covers and App Store icon (node brand/build.mjs)
+brand/                    Logo SVGs, social covers, share image (og-image) and App Store icon (node brand/build.mjs)
 .claude/skills/           Project-only skills: astro, motion, starlight, SEO/claims
 public/                   favicon (svg, ico), icons, og-image.png, robots.txt, _headers, brand/, logos/, llms.txt
 src/data/site.ts          Single source of facts: launch switches, features, coming soon, plans, FAQ

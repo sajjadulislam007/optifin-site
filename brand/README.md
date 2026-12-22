@@ -22,6 +22,7 @@ a transparent background (mark 1024 px, logo 2400 px wide).
 | `x-header` | 1500 x 500 | X (Twitter) header |
 | `linkedin-company-cover` | 4200 x 700 | LinkedIn company page cover |
 | `linkedin-personal-banner` | 1584 x 396 | LinkedIn personal profile banner |
+| `og-image` | 1200 x 630 | Share image for links to the site; also written to `public/og-image.png` |
 
 Upload the PNG. The SVG of each is the editable original.
 

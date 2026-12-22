@@ -27,7 +27,7 @@ const { title, description, schema = [], breadcrumbs = [], ogImage = "/og-image.
 const endCampaign = campaign || (Astro.url.pathname.replace(/\//g, "-").replace(/^-|-$/g, "") || "home") + "-end";
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogUrl = new URL(ogImage, Astro.site).toString();
-const OG_ALT = "Optifin: your true Shopify profit, with nothing hidden.";
+const OG_ALT = "Optifin: your true profit on every order. Profit analytics for Shopify.";
 
 const sitewide = [
   {

@@ -265,6 +265,11 @@ async function social() {
   const one = [[["Your true profit", WHITE], ["on every order", BLUE]]];
   const title = "Optifin: your true profit on every order. Profit analytics for Shopify.";
 
+  // Share image (Open Graph), 1200 x 630: the cover layout. Also copied to
+  // public/og-image.png, the image shown when a page is shared.
+  await save("social/og-image.svg", cover({ W: 1200, H: 630, left: 80, right: 1120, lines: two, size: 96, logo: 44, small: 26, barWidth: 104, title }), 1200);
+  fs.copyFileSync(path.join(HERE, "social/og-image.png"), path.join(HERE, "../public/og-image.png"));
+
   // Facebook Page cover. Phones cut about 180 px off each side of this
   // canvas and computers about 48 px off the top and bottom.
   await save("social/facebook-cover.svg", cover({ W: 1640, H: 720, left: 236, right: 1404, lines: two, size: 104, logo: 46, small: 27, barWidth: 104, title }), 1640);

@@ -23,7 +23,7 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:type", content: "image/png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-        { tag: "meta", attrs: { property: "og:image:alt", content: "Optifin: your true Shopify profit, with nothing hidden." } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Optifin: your true profit on every order. Profit analytics for Shopify." } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
         { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },

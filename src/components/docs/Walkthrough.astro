@@ -38,7 +38,7 @@ const list = steps.map((s) => {
     </div>
     <div class="wt-stage">
       {list.map((s, i) => (
-        <div class:list={["wt-step", { on: i === 0 }]} data-wt-step style={`--x:${s.x}%;--y:${s.y}%`}>
+        <div class:list={["wt-step", { on: i === 0 }]} data-wt-step style={`--x:${s.x}%;--y:${s.y}%;--xn:${s.x.toFixed(2)}`}>
           <Image src={s.src} alt={s.alt ?? `${title}, step ${i + 1}: ${s.label}`} widths={[700, 1000, 1340]} sizes="(max-width: 900px) 100vw, 48rem" loading={i === 0 ? "eager" : "lazy"} />
           <button class:list={["wt-hot", s.side]} type="button" data-wt-next aria-label={`${s.label}. Next step`}>
             <span class="wt-ring" aria-hidden="true"></span>
@@ -53,6 +53,7 @@ const list = steps.map((s) => {
       </div>
     </div>
   </div>
+  <p class="wt-say" data-wt-say aria-hidden="true"><b>1.</b> {list[0]?.label}</p>
   <div class="wt-ctrl">
     <button type="button" class="wt-btn" data-wt-prev aria-label="Previous step">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -75,6 +76,7 @@ const list = steps.map((s) => {
       radial-gradient(60% 80% at 100% 0%, #142c52 0%, transparent 60%),
       radial-gradient(70% 90% at 100% 100%, #0f3a40 0%, transparent 60%),
       radial-gradient(70% 90% at 0% 100%, #261d4a 0%, transparent 60%), #111318; }
+  .wt { container: wt / inline-size; }
   .wt-win { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px -30px #1b2a4a66, 0 0 0 1px #0000000d; }
   .wt-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 9px 14px; background: #f4f4f5; border-bottom: 1px solid #e7e7e7; }
   .wt-dots { display: flex; gap: 6px; }
@@ -82,7 +84,7 @@ const list = steps.map((s) => {
   .wt-url { justify-self: center; max-width: 100%; padding: 5px 18px; border-radius: 8px; background: #e9e9ec; color: #3f3f46; font-size: .82rem; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wt-count { font-size: .78rem; color: #71717a; font-variant-numeric: tabular-nums; }
   .wt-count b { color: #18181b; }
-  .wt-stage { position: relative; aspect-ratio: 1340 / 863; background: #f1f1f1; overflow: hidden; }
+  .wt-stage { container: stage / inline-size; position: relative; aspect-ratio: 1340 / 863; background: #f1f1f1; overflow: hidden; }
   .wt-step { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform-origin: var(--x) var(--y); transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s .6s; }
   .wt-step.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
   .wt-step.out { transform: scale(1.12); }
@@ -93,10 +95,11 @@ const list = steps.map((s) => {
   .wt-hot { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
   .wt-ring { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: #257de033; box-shadow: 0 0 0 2px #257de0, 0 0 0 6px #257de02e; }
   .wt-ring::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #257de0; }
-  .wt-tip { position: absolute; top: 0; transform: translateY(-50%); white-space: nowrap; padding: 9px 15px; border-radius: 10px; background: #257de0; color: #fff; font-size: clamp(.72rem, 1.4vw, .95rem); font-weight: 600; line-height: 1.2; box-shadow: 0 12px 28px -10px #0b3d8099; }
-  .wt-hot.right .wt-tip { left: 26px; }
-  .wt-hot.left .wt-tip { right: 26px; }
-  .wt-hot.up .wt-tip { left: 50%; top: -26px; transform: translate(-50%, -100%); }
+  .wt-tip { position: absolute; top: 0; transform: translateY(-50%); width: max-content; white-space: normal; text-align: left; padding: 9px 15px; border-radius: 10px; background: #257de0; color: #fff; font-size: clamp(.72rem, 1.4vw, .95rem); font-weight: 600; line-height: 1.2; box-shadow: 0 12px 28px -10px #0b3d8099; }
+  .wt-hot.right .wt-tip { left: 26px; max-width: min(340px, calc(100cqw - var(--xn) * 1cqw - 38px)); }
+  .wt-hot.left .wt-tip { right: 26px; max-width: min(340px, calc(var(--xn) * 1cqw - 38px)); }
+  /* Above the hotspot, slid along so it never leaves the picture. */
+  .wt-hot.up .wt-tip { left: 0; top: -26px; max-width: min(340px, 90cqw); transform: translate(calc(var(--xn) * -1%), -100%); }
   .wt-hot:focus-visible { outline: none; }
   .wt-hot:focus-visible .wt-ring { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #257de0; }
   @media (prefers-reduced-motion: no-preference) {
@@ -113,6 +116,13 @@ const list = steps.map((s) => {
   .wt-end button { padding: 10px 22px; border: 0; border-radius: 99px; background: #fff; color: #0b0b0b; font: inherit; font-weight: 650; cursor: pointer; }
   .wt-end button:hover { background: #257de0; color: #fff; }
 
+  .wt-say { display: none; }
+  @container wt (max-width: 520px) {
+    .wt-tip { display: none; }
+    .wt.ready .wt-say { display: block; margin: 12px 2px 0; color: var(--sl-color-white, #18181b); font-size: .92rem; font-weight: 600; line-height: 1.35; text-align: center; }
+    .wt-say b { color: #257de0; }
+  }
+  .wt-say b { color: #257de0; }
   .wt-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
   .wt-btn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #ffffffcc; color: #18181b; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 1px #0000000f; }
   .wt-btn:hover { background: #257de0; color: #fff; }
@@ -142,6 +152,8 @@ const list = steps.map((s) => {
     const end = root.querySelector<HTMLElement>("[data-wt-end]")!;
     const prev = root.querySelector<HTMLButtonElement>("[data-wt-prev]")!;
     const fwd = root.querySelector<HTMLButtonElement>("[data-wt-fwd]")!;
+    const say = root.querySelector<HTMLElement>("[data-wt-say]")!;
+    const labels = steps.map((st) => st.querySelector(".wt-tip")?.textContent ?? "");
     let at = 0;
     root.classList.add("ready");
     root.tabIndex = -1;
@@ -161,6 +173,10 @@ const list = steps.map((s) => {
       }
       at = to;
       n.textContent = String(at + 1);
+      say.innerHTML = "";
+      const num = document.createElement("b");
+      num.textContent = `${at + 1}.`;
+      say.append(num, ` ${labels[at]}`);
       pips.forEach((p, i) => p.classList.toggle("on", i === at));
       prev.disabled = at === 0;
       fwd.disabled = false;
