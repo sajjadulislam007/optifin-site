@@ -1,4 +1,4 @@
-/* Pricing page (redesign 2026-12), from experiments/looks/site.css. */
+/* Pricing page (redesign 2026-12), from the redesign prototype. */
 .hero{text-align:center;padding:21vh 24px 0}
 h1{font-size:clamp(58px,12.4vw,212px);letter-spacing:-.06em;line-height:.92}
 .hero p.s{font-size:clamp(20px,1.7vw,25px);max-width:36ch;margin:36px auto 30px;line-height:1.4}

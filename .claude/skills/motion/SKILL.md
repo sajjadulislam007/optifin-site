@@ -11,7 +11,7 @@ hijacking (Lenis) and GSAP were removed because they slowed the site. They are
 in git history (branch `site-redesign-ux-ui`) if ever needed.
 
 Redesign (2026-12-21, `plan/12-redesign-2026-12.md`): the theme from
-`experiments/looks/` now runs the whole site. Same rules: no libraries, CSS
+the redesign prototype (removed 2026-12-23, in git history) now runs the whole site. Same rules: no libraries, CSS
 first, JavaScript only to set a class or a variable.
 
 ## Budget

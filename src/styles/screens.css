@@ -1,5 +1,5 @@
 /* App screens and scenes (redesign 2026-12), ported from
-   experiments/looks/site.css. Used by the home page (through home.css) and
+   the redesign prototype. Used by the home page (through home.css) and
    the feature pages. App screens (.ui) use Inter to look like the Shopify
    admin. */
 @import "@fontsource-variable/inter";

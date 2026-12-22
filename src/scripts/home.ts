@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Home page scenes, ported from experiments/looks/site.js (the menus, the
+// Home page scenes, ported from the redesign prototype (the menus, the
 // white-to-black fade and the monthly/yearly switch now live in
 // scripts/header.ts, scripts/ink.ts and components/PlanCards.astro).
 // Everything respects prefers-reduced-motion. Kept close to the original on

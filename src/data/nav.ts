@@ -1,4 +1,4 @@
-// Header and footer menus (redesign 2026-12, from experiments/looks). Links
+// Header and footer menus (redesign 2026-12, from the redesign prototype). Links
 // point at pages that exist; launch-gated features drop out through FEATURES.
 import { FEATURES, LAUNCH, installUrl } from "./site";
 import { TOOLS, toolUrl } from "./tools";

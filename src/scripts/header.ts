@@ -1,4 +1,4 @@
-// Header menus (from experiments/looks/site.js): click, hover with a mouse,
+// Header menus (from the redesign prototype): click, hover with a mouse,
 // Escape, click outside, and a scroll of more than 60px closes them. The
 // burger opens the full-screen phone menu and locks the page behind it.
 const $ = <T extends Element = HTMLElement>(q: string, r: ParentNode = document) => r.querySelector<T>(q)!;

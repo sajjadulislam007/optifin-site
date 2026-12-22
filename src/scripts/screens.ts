@@ -2,7 +2,7 @@
 // App screen mock-ups (components/screens): the switches inside a screen,
 // cohort colours, chart tooltips, the profit goal slider and the data
 // checklist. Used by the home page and the feature pages. Ported from
-// experiments/looks/site.js.
+// the redesign prototype.
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const fm = (n) => (n < 0 ? "\u2212" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const press = (list, b) => list.forEach((x) => x.setAttribute("aria-pressed", x === b));

@@ -1,4 +1,4 @@
-// White to black and back (from experiments/looks/site.js). While a section
+// White to black and back (from the redesign prototype). While a section
 // marked data-dk covers the middle of the screen, the page turns black. Only
 // the parts near the screen fade; the rest change at once, unseen, just
 // before they come into view, so the fade stays cheap on long pages.

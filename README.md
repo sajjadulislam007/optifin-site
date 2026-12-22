@@ -3,7 +3,7 @@
 Marketing site, feature pages, guides, free tools and documentation for
 Optifin (`https://www.optifin.app`). Built with **Astro 7** and **Starlight**
 (docs under `/docs`). Motion is plain CSS plus small scripts (no animation
-library). The design comes from `experiments/looks/` (see
+library). The design comes from the redesign prototype (see
 `plan/12-redesign-2026-12.md`). Deployed to the Contabo server by Jenkins (`ops/`).
 
 ## Commands
@@ -19,8 +19,9 @@ library). The design comes from `experiments/looks/` (see
 
 ```
 plan/                     Planning docs (brand, sitemap, SEO, screenshots...)
+brand/                    Logo SVGs, social covers and App Store icon (node brand/build.mjs)
 .claude/skills/           Project-only skills: astro, motion, starlight, SEO/claims
-public/                   favicon, apple-touch-icon.png, og-image.png, robots.txt, _headers, logos/
+public/                   favicon (svg, ico), icons, og-image.png, robots.txt, _headers, brand/, logos/, llms.txt
 src/data/site.ts          Single source of facts: launch switches, features, coming soon, plans, FAQ
 src/data/nav.ts           Header mega menus and footer columns
 src/pages/                Marketing pages (home, features, pricing, tools, legal...)
