@@ -14,6 +14,14 @@ export const SITE = {
     "Shopify profit tracking after product costs, shipping, payment fees, ads and running costs, on every order. Optifin shows what is missing. Free plan.",
 };
 
+// Social accounts, shown in the footer and given to search engines (sameAs).
+// Leave href empty until an account exists; empty ones are not shown.
+export const SOCIAL = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/optifin-app/" },
+  { name: "X", href: "https://x.com/optifinapp" },
+  { name: "Facebook", href: "https://www.facebook.com/optifinapp/" },
+].filter((s) => s.href);
+
 /** App Store link with campaign tracking for the page it is used on. */
 export function installUrl(campaign: string) {
   const params = new URLSearchParams({

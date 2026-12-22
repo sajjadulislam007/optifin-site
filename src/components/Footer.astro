@@ -2,7 +2,14 @@
 // Footer (redesign 2026-12). It turns black with the closing section above it.
 import Logo from "./Logo.astro";
 import { FOOTER } from "../data/nav";
-import { SITE } from "../data/site";
+import { SITE, SOCIAL } from "../data/site";
+
+// Brand marks, filled, on a 24 grid.
+const MARKS: Record<string, string> = {
+  LinkedIn: "M3.2 9h3.9v12H3.2zM5.15 3a2.25 2.25 0 110 4.5 2.25 2.25 0 010-4.5zM9.6 9h3.7v1.65c.55-.95 1.85-1.95 3.8-1.95 4 0 4.7 2.6 4.7 6V21h-3.9v-5.6c0-1.35-.05-3.1-1.9-3.1-1.9 0-2.2 1.45-2.2 3V21H9.6z",
+  X: "M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z",
+  Facebook: "M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.25-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z",
+};
 ---
 <footer data-dk>
   <div class="w">
@@ -11,6 +18,13 @@ import { SITE } from "../data/site";
         <a class="logo" href="/"><Logo />Optifin</a>
         <p class="tag">Shopify profit analytics that tells you what is missing.</p>
         <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+        {SOCIAL.length > 0 && (
+          <ul class="soc" aria-label="Optifin on social media">
+            {SOCIAL.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener me" aria-label={`Optifin on ${s.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={MARKS[s.name]} /></svg></a></li>
+            ))}
+          </ul>
+        )}
       </div>
       {FOOTER.map((c) => (
         <nav aria-label={c.title}>
@@ -27,4 +41,8 @@ import { SITE } from "../data/site";
 </footer>
 <style>
   .tag { max-width: 26ch; margin: 14px 0; }
+  .soc { display: flex; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .soc a { width: 42px; height: 42px; padding: 0 !important; border-radius: 50%; display: grid !important; place-items: center; background: var(--tile); color: var(--fg) !important; transition: background .25s, color .25s, transform .3s var(--ease); }
+  .soc a:hover { background: var(--b); color: #fff !important; transform: translateY(-2px); }
+  .soc svg { width: 18px; height: 18px; fill: currentColor; }
 </style>
