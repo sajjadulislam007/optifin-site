@@ -25,6 +25,8 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
         { tag: "meta", attrs: { property: "og:image:alt", content: "Optifin: your true Shopify profit, with nothing hidden." } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+        { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
+        { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
       ],
       components: {
         SocialIcons: "./src/components/docs/DocsLinks.astro",

@@ -24,6 +24,13 @@ first, JavaScript only to set a class or a variable.
   the site; Inter only inside `.ui` app-screen mock-ups.
 - Animate only `transform`, `opacity` and the colour variables below.
 
+## Opening animation
+- `src/components/Intro.astro` (owner choice 2026-12-23, option C): the logo
+  pops in and "Optifin" rises letter by letter. First page of a visit only
+  (sessionStorage), skipped with reduce motion and without JavaScript; leaves
+  on load after 1.15 s at the least and 1.6 s at the most. Hero `.enter`
+  animations wait for it (`html.intro`).
+
 ## The toolkit
 - `data-reveal` / `data-reveal-group` / `.enter`: `src/scripts/motion/scroll.ts`
   and `src/styles/motion.css` (fade and rise once; CSS-only hero entrance).

@@ -1,0 +1,58 @@
+---
+// Opening animation: the logo pops in and "Optifin" rises letter by letter
+// (option C, chosen by the owner 2026-12-23).
+// - Only on the first page of a visit (sessionStorage), never on later clicks.
+// - Only with JavaScript and without "reduce motion": the head script in
+//   BaseLayout adds html.intro; without it this element never shows.
+// - Leaves once the page has loaded, after at least 1.15 s (so the name is
+//   complete) and at most 1.6 s, even if the page is still loading.
+// The page is in the HTML underneath the whole time.
+const letters = [..."Optifin"];
+---
+<div class="oi" aria-hidden="true">
+  <div class="oi-lock">
+    <svg class="oi-mk" viewBox="0 0 100 100"><path d="M84.4 31.7A39 39 0 1 1 64.6 13.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><g fill="currentColor"><rect x="27" y="50" width="12" height="20" rx="3"/><rect x="44" y="37" width="12" height="33" rx="3"/><rect x="61" y="22" width="12" height="48" rx="3"/></g></svg>
+    <span class="oi-wd">{letters.map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</span>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    var el = document.querySelector(".oi");
+    var MIN = 1150, MAX = 1600, LEAVE = 500;
+    var gone = false;
+    function leave() {
+      if (gone) return;
+      gone = true;
+      var wait = Math.max(0, MIN - performance.now());
+      setTimeout(function () {
+        el.classList.add("oi-out");
+        root.classList.remove("intro");
+        setTimeout(function () { el.remove(); }, LEAVE);
+      }, wait);
+    }
+    if (document.readyState === "complete") leave();
+    else window.addEventListener("load", leave, { once: true });
+    setTimeout(leave, Math.max(0, MAX - performance.now()));
+  })();
+</script>
+
+<style is:global>
+  .oi { display: none; }
+  html.intro .oi, .oi.oi-out {
+    display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 10000;
+    background: #fff; color: #0b0b0b;
+  }
+  .oi-lock { display: flex; align-items: center; gap: 0.26em; font-family: var(--font); font-size: clamp(44px, 9vw, 72px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .oi-mk { width: 1em; height: 1em; transform: scale(0); animation: oi-pop 0.55s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+  .oi-wd { display: inline-flex; overflow: hidden; padding: 0.06em 0 0.1em; }
+  .oi-wd span { display: inline-block; transform: translateY(110%); animation: oi-rise 0.5s calc(0.25s + var(--i) * 0.05s) var(--ease) forwards; }
+  .oi.oi-out { animation: oi-lift 0.5s var(--ease) forwards; pointer-events: none; }
+  @keyframes oi-pop { to { transform: none; } }
+  @keyframes oi-rise { to { transform: none; } }
+  @keyframes oi-lift { to { opacity: 0; transform: translateY(-3%); } }
+  /* Hold the page's own entrance until the intro leaves. */
+  html.intro .enter { animation-play-state: paused; }
+</style>
