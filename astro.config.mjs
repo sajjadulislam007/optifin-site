@@ -6,6 +6,12 @@ import starlight from "@astrojs/starlight";
 // (content in src/content/docs/docs). Starlight adds @astrojs/sitemap.
 export default defineConfig({
   site: "https://www.optifin.app",
+  // The guides became the blog on 2026-12-23. The server sends these as 301s
+  // (ops/Caddyfile); these pages cover the dev server and any other host.
+  redirects: {
+    "/guides": "/blog",
+    "/guides/[...id]": "/blog/[...id]",
+  },
   trailingSlash: "always",
   integrations: [
     starlight({
@@ -26,6 +32,7 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:alt", content: "Optifin: your true profit on every order. Profit analytics for Shopify." } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
+        { tag: "link", attrs: { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" } },
         { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
       ],
       components: {

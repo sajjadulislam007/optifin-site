@@ -31,6 +31,10 @@
 	@old_readiness path /features/financial-readiness /features/financial-readiness/
 	redir @old_readiness /docs/getting-started/trusted-profit/ permanent
 
+	# The guides became the blog (2026-12-23); same article names.
+	@old_guides path_regexp guides ^/guides(/.*)?$
+	redir @old_guides /blog{re.guides.1} permanent
+
 	@assets path /_astro/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 

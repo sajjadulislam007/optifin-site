@@ -4,7 +4,8 @@ seoTitle: "Break-even ROAS: Formula and Examples"
 description: "Break-even ROAS is the return on ad spend at which ads stop losing money. Learn the formula, see examples and find your own number."
 published: 2026-11-13
 readingMinutes: 5
-tag: "Advertising"
+category: "advertising"
+cover: "roas"
 ---
 
 Return on ad spend (ROAS) tells you how much revenue each dollar of advertising brought in. But revenue is not profit. **Break-even ROAS** tells you the ROAS you need before ads start making money.

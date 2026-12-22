@@ -1,0 +1,170 @@
+---
+// One blog post (2026-12-23): breadcrumb, a large title with author, date and
+// reading time, the cover, then the text with a contents list beside it,
+// sharing, a black call to action and related posts.
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Toc from "../../components/Toc.astro";
+import Icon from "../../components/Icon.astro";
+import BlogCover from "../../components/BlogCover.astro";
+import { SITE, installUrl, PLANS } from "../../data/site";
+import { BLOG, category, categoryUrl, date, postUrl, posts, type Post } from "../../data/blog";
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post) => ({ params: { id: post.id }, props: { post, all } }));
+}
+const { post, all } = Astro.props as { post: Post; all: Post[] };
+const { Content } = await render(post);
+const cat = category(post.data.category);
+const url = new URL(postUrl(post), Astro.site).toString();
+// Same topic first, then the newest of the rest.
+const related = [
+  ...all.filter((p) => p.id !== post.id && p.data.category === post.data.category),
+  ...all.filter((p) => p.id !== post.id && p.data.category !== post.data.category),
+].slice(0, 3);
+const share = [
+  { name: "X", href: `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.data.title)}` },
+  { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+  { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+];
+const updated = post.data.updated ?? post.data.published;
+const schema = [{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.published.toISOString(),
+  dateModified: updated.toISOString(),
+  articleSection: cat.name,
+  author: { "@type": "Organization", name: `${SITE.name} team`, url: SITE.url },
+  publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png` } },
+  isPartOf: { "@type": "Blog", name: BLOG.name, url: new URL("/blog/", Astro.site).toString() },
+  mainEntityOfPage: url,
+}];
+---
+<BaseLayout
+  title={`${post.data.seoTitle ?? post.data.title} | Optifin`}
+  description={post.data.description}
+  breadcrumbs={[{ name: "Blog", href: "/blog/" }, { name: post.data.title, href: postUrl(post) }]}
+  schema={schema}
+  campaign={`blog-${post.id}-end`}
+>
+  <section class="bl-ph">
+    <div class="w">
+      <nav class="bl-crumbs enter" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">{BLOG.name}</a><span aria-hidden="true">/</span><a href={categoryUrl(cat.slug)}>{cat.name}</a>
+      </nav>
+      <h1 class="enter" style="--d:1">{post.data.title}</h1>
+      <p class="lead enter" style="--d:2">{post.data.description}</p>
+      <div class="bl-by enter" style="--d:3">
+        <span class="bl-by-mk" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M84.4 31.7A39 39 0 1 1 64.6 13.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><g fill="currentColor"><rect x="27" y="50" width="12" height="20" rx="3"/><rect x="44" y="37" width="12" height="33" rx="3"/><rect x="61" y="22" width="12" height="48" rx="3"/></g></svg></span>
+        <span><b>The {SITE.name} team</b><em>{post.data.updated ? "Updated" : "Published"} {date(updated)} · {post.data.readingMinutes} min read</em></span>
+      </div>
+      <div class="bl-pc enter" style="--d:4"><BlogCover post={post} size="lg" /></div>
+    </div>
+  </section>
+
+  <section class="bl-pb">
+    <div class="w doc">
+      <Toc />
+      <article class="prose">
+        <Content />
+        <div class="bl-sharebar">
+          <b>Share this article</b>
+          <div>
+            {share.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+            <button type="button" data-copy={url}><Icon name="link" size={16} /><span>Copy link</span></button>
+          </div>
+        </div>
+        <div class="bl-author">
+          <span class="bl-by-mk" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M84.4 31.7A39 39 0 1 1 64.6 13.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><g fill="currentColor"><rect x="27" y="50" width="12" height="20" rx="3"/><rect x="44" y="37" width="12" height="33" rx="3"/><rect x="61" y="22" width="12" height="48" rx="3"/></g></svg></span>
+          <div>
+            <b>Written by the {SITE.name} team</b>
+            <p>We build {SITE.name}, a profit analytics app for Shopify. These articles explain the numbers behind it, so you can check them yourself. Questions or corrections are welcome on the <a href="/support/">support page</a>.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="cta-t" data-reveal>
+        <div>
+          <h2>See it for your own store.</h2>
+          <p>{SITE.name} applies every cost to every order and shows how complete each number is. The {PLANS[0].name} plan is free.</p>
+        </div>
+        <a class="btn" href={installUrl(`blog-${post.id}`)}>Install on Shopify</a>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section>
+      <div class="w">
+        <div class="sh"><h2>Keep reading</h2><p class="lead"><a class="go" href="/blog/">All articles in {BLOG.name}</a></p></div>
+        <div class="bl-rg" data-reveal-group>
+          {related.map((p) => (
+            <a class="bl-rc" href={postUrl(p)}>
+              <BlogCover post={p} />
+              <span class="bk">{category(p.data.category).name} · {p.data.readingMinutes} min read</span>
+              <b>{p.data.title}</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
+    b.addEventListener("click", async () => {
+      const label = b.querySelector("span")!;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        label.textContent = "Link copied";
+      } catch {
+        label.textContent = "Copy failed";
+      }
+      setTimeout(() => (label.textContent = "Copy link"), 2000);
+    });
+  });
+</script>
+
+<style>
+  .bl-ph { padding-top: clamp(120px, 13vw, 180px); }
+  .bl-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 34px; color: var(--soft); font-size: 15px; font-weight: 550; }
+  .bl-crumbs a:hover { color: var(--fg); }
+  .bl-crumbs a:last-child { color: var(--b); }
+  .bl-ph h1 { font-size: clamp(42px, 6.2vw, 104px); letter-spacing: -.06em; line-height: .97; max-width: 16ch; }
+  .bl-ph .lead { margin-top: 28px; max-width: 50ch; }
+  .bl-by { display: flex; align-items: center; gap: 14px; margin-top: 32px; }
+  .bl-by b { display: block; font-size: 16px; }
+  .bl-by em { display: block; font-style: normal; color: var(--soft); font-size: 15px; font-weight: 550; margin-top: 2px; }
+  .bl-by-mk { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #0b0b0b; color: #fff; }
+  .bl-by-mk svg { width: 26px; height: 26px; }
+  .bl-pc { margin-top: clamp(40px, 5vw, 70px); }
+  .bl-pc :global(.bcv) { aspect-ratio: 21 / 8; }
+  .bl-pb { padding-top: clamp(40px, 5vw, 80px); }
+
+  .bl-sharebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--rule); }
+  .bl-sharebar b { font-size: 16px; }
+  .bl-sharebar div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bl-sharebar a, .bl-sharebar button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 0; border-radius: 99px; background: var(--tile); color: var(--fg); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+  .bl-sharebar a:hover, .bl-sharebar button:hover { background: var(--b); color: #fff; }
+  .bl-author { display: flex; gap: 18px; margin-top: 30px; padding: 26px; border-radius: 24px; background: var(--tile); }
+  .bl-author b { font-size: 18px; }
+  .bl-author p { margin: 6px 0 0; color: var(--soft); font-size: 16px; line-height: 1.55; }
+
+  .bl-rg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .bl-rc { display: flex; flex-direction: column; gap: 12px; }
+  .bl-rc :global(.bcv) { margin-bottom: 6px; transition: transform .5s var(--ease); }
+  .bl-rc:hover :global(.bcv) { transform: translateY(-6px); }
+  .bl-rc .bk { color: var(--b); font-weight: 600; font-size: 15px; }
+  .bl-rc b { font-size: clamp(21px, 1.7vw, 26px); font-weight: 550; letter-spacing: -.03em; line-height: 1.15; }
+  .bl-rc:hover b { color: var(--b); }
+  @media (max-width: 1000px) { .bl-rg { grid-template-columns: 1fr 1fr; } .bl-pc :global(.bcv) { aspect-ratio: 16 / 9; } }
+  @media (max-width: 640px) { .bl-rg { grid-template-columns: 1fr; } .bl-author { flex-direction: column; } }
+</style>

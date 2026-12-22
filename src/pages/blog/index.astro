@@ -1,0 +1,151 @@
+---
+// The blog, "The Margin" (2026-12-23): the featured post as a large tile,
+// topic chips that filter the list, every post as a card, then the free
+// calculators. The chips work in the browser; without JavaScript every post
+// shows.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import BlogCover from "../../components/BlogCover.astro";
+import { TOOLS, toolUrl } from "../../data/tools";
+import { BLOG, CATEGORIES, category, date, postUrl, posts } from "../../data/blog";
+
+const all = await posts();
+const featured = all.find((p) => p.data.featured) ?? all[0];
+const list = all.filter((p) => p !== featured);
+const topics = CATEGORIES.map((c) => ({ ...c, count: all.filter((p) => p.data.category === c.slug).length })).filter((c) => c.count > 0);
+const picks = ["profit-margin-calculator", "break-even-roas-calculator", "contribution-margin-calculator"].map((s) => TOOLS.find((t) => t.slug === s)!);
+const fc = category(featured.data.category);
+---
+<BaseLayout
+  title={`${BLOG.name}: Shopify Profit Blog | Optifin`}
+  description="The Margin, the Optifin blog: plain answers on Shopify profit, product costs, contribution margin, break-even ROAS and reading your numbers."
+  breadcrumbs={[{ name: "Blog", href: "/blog/" }]}
+>
+  <PageHero eyebrow={BLOG.tagline} title={`${BLOG.name}.`} accent="Know what you keep." lead={BLOG.lead} />
+
+  <section>
+    <div class="w">
+      <a class="bl-bf" href={postUrl(featured)} data-reveal>
+        <BlogCover post={featured} size="lg" />
+        <div class="bl-bf-tx">
+          <span class="bl-bk">Featured · {fc.name}</span>
+          <b>{featured.data.title}</b>
+          <span class="bl-bd">{featured.data.description}</span>
+          <span class="bl-bm">{date(featured.data.updated ?? featured.data.published)} · {featured.data.readingMinutes} min read</span>
+          <span class="bl-bgo">Read the article <span class="ar"><Icon name="arrow" size={20} /></span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="w">
+      <div class="sh"><h2>All articles</h2></div>
+      <div class="bl-chips" role="group" aria-label="Topics" data-chips hidden>
+        <button type="button" aria-pressed="true" data-c="">All <span>{all.length}</span></button>
+        {topics.map((t) => <button type="button" aria-pressed="false" data-c={t.slug}><Icon name={t.icon} size={16} />{t.name} <span>{t.count}</span></button>)}
+      </div>
+      <div class="bl-bg" data-reveal-group>
+        {all.map((p) => {
+          const c = category(p.data.category);
+          return (
+            <a class="bl-bc" href={postUrl(p)} data-cat={p.data.category} hidden={p === featured ? true : undefined} data-featured={p === featured ? "" : undefined}>
+              <BlogCover post={p} />
+              <span class="bl-bk">{c.name} · {p.data.readingMinutes} min read</span>
+              <b>{p.data.title}</b>
+              <span class="bl-bd">{p.data.description}</span>
+              <span class="bl-bm">{date(p.data.updated ?? p.data.published)}</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="bl-none" data-none hidden>No articles on this topic yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="sh"><h2>Work it out</h2><p class="lead">Free calculators that go with the articles. No sign-up, and every formula is on the page.</p></div>
+      <div class="lts" data-reveal-group>
+        {picks.map((t) => (
+          <a class="lt" href={toolUrl(t.slug)}>
+            <span class="k">Free tool</span>
+            <b>{t.name}</b>
+            <span class="d">{t.summary}</span>
+            <span class="ar"><Icon name="arrow" size={20} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="all"><a class="go" href="/tools/">All the calculators</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Topic chips. "All" hides the featured post (it is shown above); a topic
+  // shows every post in it, the featured one included. ?c=<topic> opens one.
+  const chips = document.querySelector<HTMLElement>("[data-chips]");
+  if (chips) {
+    chips.hidden = false;
+    const cards = [...document.querySelectorAll<HTMLElement>(".bl-bc")];
+    const none = document.querySelector<HTMLElement>("[data-none]")!;
+    const pick = (c: string) => {
+      chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === c)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const on = c ? card.dataset.cat === c : !card.hasAttribute("data-featured");
+        card.hidden = !on;
+        if (on) { shown++; card.classList.add("is-in"); }
+      });
+      none.hidden = shown > 0;
+      const url = new URL(location.href);
+      if (c) url.searchParams.set("c", c); else url.searchParams.delete("c");
+      history.replaceState(null, "", url);
+    };
+    chips.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (b) pick(b.dataset.c ?? "");
+    });
+    const start = new URLSearchParams(location.search).get("c");
+    if (start && chips.querySelector(`[data-c="${CSS.escape(start)}"]`)) pick(start);
+  }
+</script>
+
+<style>
+  .bl-bf { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: stretch; padding: 14px; border-radius: 40px; background: var(--tile); transition: transform .5s var(--ease); }
+  .bl-bf:hover { transform: translateY(-6px); }
+  .bl-bf-tx { display: flex; flex-direction: column; gap: 16px; padding: 18px clamp(10px, 2vw, 30px) 18px 0; }
+  /* The cover fills the tile from top to bottom, beside the text. */
+  .bl-bf :global(.bcv) { aspect-ratio: auto; height: 100%; min-height: 380px; }
+  .bl-bf-tx { justify-content: center; }
+  .bl-bf-tx b { font-size: clamp(32px, 3.6vw, 60px); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+  .bl-bf-tx .bl-bd { font-size: 19px; color: var(--soft); max-width: 46ch; }
+  .bl-bk { color: var(--b); font-weight: 600; font-size: 15px; }
+  .bl-bm { color: var(--soft); font-size: 15px; font-weight: 550; }
+  .bl-bgo { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-weight: 600; }
+  .bl-bgo .ar { width: 56px; height: 56px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; transition: background .3s, transform .4s var(--ease); }
+  .bl-bf:hover .bl-bgo .ar { background: var(--b); transform: rotate(-45deg); }
+
+  .bl-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: calc(var(--g) * -0.4) 0 var(--g); }
+  .bl-chips[hidden] { display: none; }
+  .bl-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 99px; background: var(--tile); color: var(--fg); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .25s, color .25s; }
+  .bl-chips button span { color: var(--soft); font-weight: 550; }
+  .bl-chips button:hover { background: #e7e7e5; }
+  .bl-chips button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .bl-chips button[aria-pressed="true"] span { color: #a6a6a6; }
+
+  .bl-bg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 22px; }
+  .bl-bc { display: flex; flex-direction: column; gap: 12px; }
+  .bl-bc[hidden] { display: none; }
+  .bl-bc :global(.bcv) { margin-bottom: 8px; transition: transform .5s var(--ease); }
+  .bl-bc:hover :global(.bcv) { transform: translateY(-6px); }
+  .bl-bc b { font-size: clamp(22px, 1.8vw, 28px); font-weight: 550; letter-spacing: -.03em; line-height: 1.15; }
+  .bl-bc:hover b { color: var(--b); }
+  .bl-bc .bl-bd { color: var(--soft); font-size: 16px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bl-none { color: var(--soft); }
+  .all { margin-top: 30px; text-align: center; }
+
+  @media (max-width: 1000px) { .bl-bg { grid-template-columns: repeat(2, 1fr); } .bl-bf { grid-template-columns: 1fr; } .bl-bf :global(.bcv) { aspect-ratio: 16 / 10; height: auto; min-height: 0; } .bl-bf-tx { padding: 10px 14px 20px; } }
+  @media (max-width: 640px) { .bl-bg { grid-template-columns: 1fr; } }
+</style>

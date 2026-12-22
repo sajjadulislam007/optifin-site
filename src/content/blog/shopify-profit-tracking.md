@@ -4,7 +4,9 @@ seoTitle: "Shopify Profit Tracking: A Practical Guide"
 description: "How to track profit on Shopify: which costs to record, how often to check, where spreadsheets break, and what a Shopify profit tracker should do for you."
 published: 2026-12-22
 readingMinutes: 8
-tag: "Profit basics"
+category: "profit-basics"
+cover: "tracker"
+featured: true
 ---
 
 Shopify reports sales very well. It does not report profit, because most of your costs never pass through Shopify: what you paid your supplier, the label you bought, the fee your payment provider kept, the ads you ran and the apps you pay for each month. **Profit tracking** means bringing those costs next to every order, every day, so the number you look at is what you actually kept.
@@ -24,14 +26,14 @@ Use one definition and keep it. A useful one for most stores:
 - **Advertising:** spend on Google, Meta, TikTok and other channels.
 - **Running costs:** apps, software, rent, staff and anything else you pay to keep the store open.
 
-The full formula with a worked example is in [How to calculate true profit on Shopify](/guides/how-to-calculate-true-profit-on-shopify/).
+The full formula with a worked example is in [How to calculate true profit on Shopify](/blog/how-to-calculate-true-profit-on-shopify/).
 
 ## The five costs to track first
 
 You do not need perfect data on day one. Track these in this order, because each one is usually bigger than the next:
 
-1. **Product costs.** The largest cost for most stores. Record a cost for every product and variant, and record a new cost with a start date when a supplier changes the price, so old orders keep the old cost. See [How to track COGS in Shopify](/guides/how-to-track-cogs-in-shopify/).
-2. **Advertising.** Spend per day and per campaign, so you can judge ads on profit, not revenue. Your [break-even ROAS](/guides/break-even-roas-explained/) tells you the point where ads stop losing money.
+1. **Product costs.** The largest cost for most stores. Record a cost for every product and variant, and record a new cost with a start date when a supplier changes the price, so old orders keep the old cost. See [How to track COGS in Shopify](/blog/how-to-track-cogs-in-shopify/).
+2. **Advertising.** Spend per day and per campaign, so you can judge ads on profit, not revenue. Your [break-even ROAS](/blog/break-even-roas-explained/) tells you the point where ads stop losing money.
 3. **Shipping.** Real label costs where you have them; otherwise a rule by weight, country or method.
 4. **Payment fees.** The fee Shopify recorded, or your provider's rate (for example 2.9% + $0.30).
 5. **Running costs.** A monthly amount for each app, tool and salary, spread over the days of the month.

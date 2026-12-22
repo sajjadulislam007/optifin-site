@@ -12,12 +12,12 @@
 - [Shopify profit calculator](https://www.optifin.app/tools/profit-margin-calculator/)
 - [All 12 calculators](https://www.optifin.app/tools/): contribution margin, Shopify fees, break-even ROAS, POAS and MER, landed cost, returns cost and more.
 
-## Guides
-- [Shopify profit tracking](https://www.optifin.app/guides/shopify-profit-tracking/)
-- [How to calculate true profit on Shopify](https://www.optifin.app/guides/how-to-calculate-true-profit-on-shopify/)
-- [How to track COGS in Shopify](https://www.optifin.app/guides/how-to-track-cogs-in-shopify/)
-- [Contribution margin for e-commerce](https://www.optifin.app/guides/contribution-margin-ecommerce/)
-- [Break-even ROAS explained](https://www.optifin.app/guides/break-even-roas-explained/)
+## Blog (The Margin)
+- [Shopify profit tracking](https://www.optifin.app/blog/shopify-profit-tracking/)
+- [How to calculate true profit on Shopify](https://www.optifin.app/blog/how-to-calculate-true-profit-on-shopify/)
+- [How to track COGS in Shopify](https://www.optifin.app/blog/how-to-track-cogs-in-shopify/)
+- [Contribution margin for e-commerce](https://www.optifin.app/blog/contribution-margin-ecommerce/)
+- [Break-even ROAS explained](https://www.optifin.app/blog/break-even-roas-explained/)
 
 ## Documentation
 - [Docs](https://www.optifin.app/docs/)

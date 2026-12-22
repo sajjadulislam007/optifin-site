@@ -82,12 +82,13 @@ const ROLES: MenuLink[] = [
   { href: f("reports"), label: "Bookkeepers and accountants", icon: "calc" },
 ];
 
+// Articles from the blog (src/content/blog) shown in the Resources menu.
 export const GUIDES: MenuLink[] = [
-  { href: "/guides/shopify-profit-tracking/", label: "Shopify profit tracking", icon: "chart" },
-  { href: "/guides/how-to-calculate-true-profit-on-shopify/", label: "How to calculate true profit on Shopify", icon: "coins" },
-  { href: "/guides/how-to-track-cogs-in-shopify/", label: "How to track COGS in Shopify", icon: "box" },
-  { href: "/guides/break-even-roas-explained/", label: "Break-even ROAS explained", icon: "target" },
-  { href: "/guides/contribution-margin-ecommerce/", label: "Contribution margin explained", icon: "pie" },
+  { href: "/blog/shopify-profit-tracking/", label: "Shopify profit tracking", icon: "chart" },
+  { href: "/blog/how-to-calculate-true-profit-on-shopify/", label: "How to calculate true profit on Shopify", icon: "coins" },
+  { href: "/blog/how-to-track-cogs-in-shopify/", label: "How to track COGS in Shopify", icon: "box" },
+  { href: "/blog/break-even-roas-explained/", label: "Break-even ROAS explained", icon: "target" },
+  { href: "/blog/contribution-margin-ecommerce/", label: "Contribution margin explained", icon: "pie" },
 ];
 
 const TOOL_ICON: Record<string, string> = {
@@ -133,12 +134,12 @@ export const MENUS: Menu[] = [
       { title: "Learn", links: [
         { href: "/docs/", label: "Documentation", icon: "book" },
         { href: "/docs/getting-started/install/", label: "Getting started", icon: "play" },
-        { href: "/guides/", label: "Profit guides", icon: "compass" },
+        { href: "/blog/", label: "Blog: The Margin", icon: "compass" },
         { href: "/changelog/", label: "Changelog", icon: "history" },
         { href: "/support/", label: "Support", icon: "lifebuoy" },
         { href: "/security/", label: "Security and data", icon: "shield" },
       ] },
-      { title: "Guides", links: GUIDES },
+      { title: "From the blog", links: GUIDES },
       { title: "Free calculators", links: TOOLS.map((t) => ({ href: toolUrl(t.slug), label: shortTool(t.name), icon: TOOL_ICON[t.slug] })) },
       { title: "Integrations", links: [
         ...INTEGRATIONS.map((i) => ({ href: integrationUrl(i.slug), label: i.name, logo: LOGOS[i.slug], tag: i.status === "live" ? "Live" : STATUS_LABEL[i.status] })),
@@ -160,7 +161,7 @@ export const FOOTER: MenuCol[] = [
   ] },
   { title: "Resources", links: [
     { href: "/docs/", label: "Documentation" },
-    { href: "/guides/", label: "Guides" },
+    { href: "/blog/", label: "Blog" },
     { href: "/tools/", label: "Free calculators" },
     { href: "/integrations/", label: "Integrations" },
     { href: "/changelog/", label: "Changelog" },

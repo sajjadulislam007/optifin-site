@@ -3,7 +3,8 @@ title: "How to calculate true profit on Shopify"
 description: "Shopify shows sales, not profit. Here is the full formula for true Shopify profit: every cost, in order, with a worked example."
 published: 2026-11-14
 readingMinutes: 7
-tag: "Profit basics"
+category: "profit-basics"
+cover: "waterfall"
 ---
 
 Shopify's analytics tell you what you sold. They do not tell you what you kept. To find true profit you have to subtract every cost an order carries, including the ones Shopify never sees.

@@ -4,7 +4,8 @@ seoTitle: "Contribution Margin for Ecommerce Explained"
 description: "Contribution margin shows what each sale leaves to pay for ads and running costs. The formula for Shopify stores, worked examples and how to raise it."
 published: 2026-12-22
 readingMinutes: 6
-tag: "Profit basics"
+category: "profit-basics"
+cover: "split"
 ---
 
 Gross margin tells you what a product earns after its cost. **Contribution margin** goes further: it subtracts every cost that comes with a sale, such as shipping and payment fees, and shows what is left to pay for advertising and for running the business. For an online store it is often the most useful single number on a product.
@@ -36,14 +37,14 @@ Contribution margin = $28.96 ÷ $60 = **48.3%**. Each sale leaves $28.96 to pay 
 
 Your contribution margin sets how much you can spend to get a sale:
 
-- **Break-even ROAS = 1 ÷ contribution margin.** At 48.3%, that is 1 ÷ 0.483 = **2.07×**. Below that, every sale from ads loses money. See [Break-even ROAS explained](/guides/break-even-roas-explained/).
+- **Break-even ROAS = 1 ÷ contribution margin.** At 48.3%, that is 1 ÷ 0.483 = **2.07×**. Below that, every sale from ads loses money. See [Break-even ROAS explained](/blog/break-even-roas-explained/).
 - **Maximum ad cost per order = contribution per order.** Here, $28.96. Spend more than that to win an order and the order makes a loss.
 
 ## Contribution margin vs gross margin vs net margin
 
 - **Gross margin:** sales minus product cost only. ($60 − $22) ÷ $60 = 63.3%. Looks good, but ignores shipping and fees.
 - **Contribution margin:** sales minus every cost that comes with the sale. 48.3% in the example.
-- **Net margin:** after advertising and running costs too. This is what you keep. See [How to calculate true profit on Shopify](/guides/how-to-calculate-true-profit-on-shopify/).
+- **Net margin:** after advertising and running costs too. This is what you keep. See [How to calculate true profit on Shopify](/blog/how-to-calculate-true-profit-on-shopify/).
 
 ## How to raise contribution margin
 

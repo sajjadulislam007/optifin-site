@@ -4,7 +4,8 @@ seoTitle: "How to Track COGS in Shopify Accurately"
 description: "Cost of goods sold is the biggest input to Shopify profit. How to record COGS, handle price changes and find products with missing costs."
 published: 2026-11-12
 readingMinutes: 6
-tag: "Costs"
+category: "costs"
+cover: "coverage"
 ---
 
 Cost of goods sold (COGS) is usually a store's largest cost, and the one most often wrong. A product without a cost looks fully profitable, which quietly inflates every profit number.
@@ -29,4 +30,4 @@ COGS should include what it took to get the product to your warehouse: duties, i
 
 ## Keep it accurate automatically
 
-[Optifin's Costs workspace](/features/costs/) reads Shopify's cost per item, imports CSVs with a preview, keeps effective-dated history, and flags every product still missing a cost, so profit is never quietly inflated. See also: [How to calculate true profit on Shopify](/guides/how-to-calculate-true-profit-on-shopify/).
+[Optifin's Costs workspace](/features/costs/) reads Shopify's cost per item, imports CSVs with a preview, keeps effective-dated history, and flags every product still missing a cost, so profit is never quietly inflated. See also: [How to calculate true profit on Shopify](/blog/how-to-calculate-true-profit-on-shopify/).

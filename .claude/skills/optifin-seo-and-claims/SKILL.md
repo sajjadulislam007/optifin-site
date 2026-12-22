@@ -14,7 +14,7 @@ Planning source: `plan/06-seo-strategy.md` and `plan/01-brand-and-messaging.md`.
 - JSON-LD: `Organization` + `WebSite` sitewide; `SoftwareApplication` on the
   landing and pricing pages (offers must equal the App Store prices);
   `FAQPage` where an FAQ is shown; `BreadcrumbList` on nested pages;
-  `Article` on guides.
+  `Article` on blog posts (/blog).
 - Images: descriptive file names and alt text.
 - Internal links: every feature page links to its docs page and one guide.
 - "Install on Shopify" links go to the App Store listing with

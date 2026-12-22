@@ -42,7 +42,7 @@ from the installed package and docs.astro.build.
 ## Content
 - Collections are defined in `src/content.config.ts` with loaders. Docs use
   Starlight's `docsLoader()`/`docsSchema()`. Guides use
-  `glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' })`.
+  `glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' })`.
 - Use `getCollection`, `getEntry`, `render(entry)` from `astro:content`;
   entries use `id` (no `slug`). Zod comes from `astro/zod`.
 
