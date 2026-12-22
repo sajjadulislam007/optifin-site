@@ -117,3 +117,6 @@ starlight-toc a[aria-current="true"] { color: var(--d-ink); font-weight: 600; }
 
 /* Caption under a walkthrough */
 .sl-markdown-content .wt + .sample-note { margin-top: -1.4rem; text-align: center; }
+
+/* Phone menu footer: the install button and the light/dark switch on one line. */
+.mobile-preferences { align-items: center; }
