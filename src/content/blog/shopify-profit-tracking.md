@@ -62,7 +62,7 @@ Whatever tool you choose, check that it:
 - **shows missing costs** instead of counting them as $0;
 - puts **ad spend next to profit**, by campaign;
 - handles **refunds, discounts and gift cards** correctly;
-- has **read-only access** to your store.
+- **cannot change** your products, orders or prices.
 
 ## How Optifin tracks profit
 
