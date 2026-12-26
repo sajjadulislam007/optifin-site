@@ -364,23 +364,23 @@ export type Plan = {
 };
 export const PLANS: Plan[] = [
   {
-    key: "starter", name: "Starter", price: 0, yearly: 0, orders: 100,
+    key: "starter", name: "Starter", price: 0, yearly: 0, orders: 200,
     lines: ["Every report included", "One ad platform", "One scheduled report", "One saved custom report", "90 days of history"],
   },
   {
-    key: "growth", name: "Growth", price: 24.99, yearly: 249.9, orders: 1_000, featured: true,
+    key: "growth", name: "Growth", price: 19.99, yearly: 199.9, orders: 1_000, featured: true,
     lines: ["Everything in Starter", ...(LAUNCH.multiStore ? ["All your stores together, 20% off extra stores"] : []), "All supported ad platforms", "10 scheduled reports", "10 saved custom reports", "A full year of history"],
   },
   {
-    key: "scale", name: "Scale", price: 59.99, yearly: 599.9, orders: 5_000,
+    key: "scale", name: "Scale", price: 49.99, yearly: 499.9, orders: 5_000,
     lines: ["Everything in Growth", "25 scheduled reports", "50 saved custom reports", "Full order history"],
   },
   {
-    key: "plus", name: "Plus", price: 129.99, yearly: 1299.9, orders: 25_000,
+    key: "plus", name: "Plus", price: 99.99, yearly: 999.9, orders: 25_000,
     lines: ["Everything in Scale", "Room for hundreds of orders a day"],
   },
 ];
-/** "$24.99" or "$1,299.90". */
+/** "$19.99" or "$999.90". */
 export const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const MULTI_STORE_DISCOUNT = 0.2;
 
@@ -390,7 +390,7 @@ type Row = { name: string; note: string; v: string[] };
 const Y = ["Yes", "Yes", "Yes", "Yes"];
 export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
   { group: "Orders and history", rows: [
-    { name: "Orders each billing cycle", note: "Each new order counts once. Test orders, refunds, updates and imported past orders do not count.", v: ["100", "1,000", "5,000", "25,000"] },
+    { name: "Orders each billing cycle", note: "Each new order counts once. Test orders, refunds, updates and imported past orders do not count.", v: ["200", "1,000", "5,000", "25,000"] },
     { name: "Charge for extra orders", note: "The price never goes up because you sold more.", v: ["None", "None", "None", "None"] },
     { name: "Order history", note: "How far back your reports can go.", v: ["90 days", "1 year", "Full", "Full"] },
   ] },
@@ -435,7 +435,7 @@ export const TRIAL_NOTE =
   "All charges are in USD and billed through Shopify, every 30 days or once a year. There is no charge for extra orders. The free trial is for your first paid plan.";
 
 export const OVER_LIMIT =
-  "The price stays the same. On a paid plan, the first time you pass the limit, every order is still counted. If it happens again in a later cycle, newer orders wait until the next cycle or until you move up. On Starter, new orders wait after the first 100.";
+  "The price stays the same. On a paid plan, the first time you pass the limit, every order is still counted. If it happens again in a later cycle, newer orders wait until the next cycle or until you move up. On Starter, new orders wait after the first 200.";
 
 export const FAQ: { q: string; a: string }[] = [
   { q: "What does Optifin do?", a: "Optifin is a Shopify app that shows your true profit. It takes product costs, shipping, payment fees, ads and running costs off your sales, and tells you when a cost is missing." },
@@ -443,7 +443,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Where do my costs come from?", a: "Product costs can come from Shopify's cost per item, a CSV file or your own entry. Shipping, payment fees and running costs such as rent are added with simple rules or files." },
   { q: "What happens if a cost is missing?", a: "Optifin shows the gap and never counts it as $0. The To do page and Data health list what to fix." },
   { q: "Why can Optifin differ from Shopify's reports?", a: "Shopify reports sales. Optifin also takes off costs that Shopify does not track. Time zone, refunds and tax settings can differ too. You can compare the two totals inside the app." },
-  { q: "How much does Optifin cost?", a: "Starter is free for up to 100 orders each billing cycle. Growth is $24.99, Scale is $59.99 and Plus is $129.99 a month. If you pay yearly, you pay for 10 months and get 12. There is no charge for extra orders." },
+  { q: "How much does Optifin cost?", a: "Starter is free for up to 200 orders each billing cycle. Growth is $19.99, Scale is $49.99 and Plus is $99.99 a month. If you pay yearly, you pay for 10 months and get 12. There is no charge for extra orders." },
   { q: "What if I get more orders than my plan includes?", a: OVER_LIMIT },
   { q: "How does the free trial work?", a: "Your first paid plan starts with 14 free days. Shopify shows the first charge date before you approve." },
   ...(LAUNCH.multiStore ? [{ q: "Can I see all my stores together?", a: "Yes, with stores on a paid plan. The total converts currencies, and you can split shared costs such as rent between stores." }] : []),

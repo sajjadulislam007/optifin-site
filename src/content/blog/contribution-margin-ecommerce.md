@@ -55,4 +55,4 @@ Your contribution margin sets how much you can spend to get a sale:
 
 ## Work out yours
 
-Use the free [contribution margin calculator](/tools/contribution-margin-calculator/) for one product. To see contribution margin on every order and product, with real costs and refunds, try [Optifin](/features/orders-and-products/): the Starter plan is free for 100 orders a month.
+Use the free [contribution margin calculator](/tools/contribution-margin-calculator/) for one product. To see contribution margin on every order and product, with real costs and refunds, try [Optifin](/features/orders-and-products/): the Starter plan is free for 200 orders a month.

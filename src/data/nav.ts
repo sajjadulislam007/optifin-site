@@ -14,7 +14,7 @@ export type MenuCard = { tone: "dk" | "bl" | "tile"; href: string; eyebrow: stri
 export type Menu = { id: string; label: string; big?: MenuLink[]; cols: MenuCol[]; more?: MenuLink[]; four?: boolean; card?: MenuCard };
 
 // Shown under every menu: the one thing no competitor offers (2026-12-22).
-export const TRUST = ["Every feature on every plan", "Free up to 100 orders a month", "No charge for extra orders", "Read-only access to your store"];
+export const TRUST = ["Every feature on every plan", "Free up to 200 orders a month", "No charge for extra orders", "Read-only access to your store"];
 
 const has = (slug: string) => FEATURES.some((f) => f.slug === slug);
 const f = (slug: string) => `/features/${slug}/`;
@@ -121,7 +121,7 @@ export const MENUS: Menu[] = [
   },
   {
     id: "solutions", label: "Solutions", big: PROBLEMS,
-    card: { tone: "bl", href: "/pricing/", eyebrow: "Starter plan", sign: "Free.", title: "Start free.", body: "100 orders a month and every feature. No trial that runs out.", cta: "Install free", ctaHref: installUrl("menu-card") },
+    card: { tone: "bl", href: "/pricing/", eyebrow: "Starter plan", sign: "Free.", title: "Start free.", body: "200 orders a month and every feature. No trial that runs out.", cta: "Install free", ctaHref: installUrl("menu-card") },
     cols: [
       { title: "Built for", links: ROLES },
       { title: "Compare", links: COMPARE },
