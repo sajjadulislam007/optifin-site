@@ -20,8 +20,8 @@ const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
 const pln = JSON.stringify(PLANS.map((p) => [p.name, p.orders, p.price, p.yearly]));
 ---
 <BaseLayout
-  title="Pricing: Free for 100 Orders, Then Fixed | Optifin"
-  description="Optifin pricing: Starter is free for 100 orders. Growth $24.99, Scale $59.99, Plus $129.99 a month, no charge for extra orders. Billed through Shopify."
+  title="Pricing: Free for 200 Orders, Then Fixed | Optifin"
+  description="Optifin pricing: Starter is free for 200 orders. Growth $19.99, Scale $49.99, Plus $99.99 a month, no charge for extra orders. Billed through Shopify."
   breadcrumbs={[{ name: "Pricing", href: "/pricing/" }]}
   schema={schema}
   endTitle="Start with Starter"
@@ -85,7 +85,7 @@ const pln = JSON.stringify(PLANS.map((p) => [p.name, p.orders, p.price, p.yearly
       <ol class="hows big3">
         <li><b>First time over</b><p>On a paid plan, every order is still counted. You pay nothing extra.</p></li>
         <li><b>If it happens again</b><p>Newer orders wait until the next cycle, or until you move up. Nothing is lost.</p></li>
-        <li><b>On Starter</b><p>New orders wait after the first 100. Move up when you are ready, with {TRIAL_DAYS} free days.</p></li>
+        <li><b>On Starter</b><p>New orders wait after the first 200. Move up when you are ready, with {TRIAL_DAYS} free days.</p></li>
       </ol>
     </div>
   </section>

@@ -36,8 +36,8 @@ Planning source: `plan/06-seo-strategy.md` and `plan/01-brand-and-messaging.md`.
 - No "best", "#1", "first", "only", "most accurate", invented statistics, or
   testimonials without written permission. No AI claims about Optifin itself;
   Sidekick is Shopify's assistant, which can answer from Optifin's numbers.
-- Prices (`FIXED_2026`): Starter free (100 orders every 30 days), Growth
-  $24.99 (1,000 orders), Scale $59.99 (5,000), Plus $129.99 (25,000). Yearly
+- Prices (`FIXED_2027`, from 2026-12-26): Starter free (200 orders every 30 days), Growth
+  $19.99 (1,000 orders), Scale $49.99 (5,000), Plus $99.99 (25,000). Yearly
   costs 10 months. No charge for extra orders. 14-day trial on the first paid
   plan. Extra stores 20% off ($19.99, $47.99, $103.99). Every plan has every
   feature; plans differ only by amounts. Re-check against
