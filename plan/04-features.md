@@ -80,9 +80,10 @@ Show these with a "Coming soon" label only. No dates unless confirmed.
 
 | Plan | Price | Notes |
 |---|---|---|
-| Starter | Free | 100 eligible orders per billing cycle, 90 days of history |
-| Growth | $19.99 / month base | 500 orders included, $0.02 per extra order (to 2,000), max $49.99 |
-| Scale | $49.99 / month base | 2,000 orders included, $0.01 per extra order (to 10,000), max $129.99 |
+| Starter | Free | 200 orders per billing cycle, 90 days of history |
+| Growth | $19.99 a month or $199.90 a year | 1,000 orders, no charge for extra orders |
+| Scale | $49.99 a month or $499.90 a year | 5,000 orders, no charge for extra orders |
+| Plus | $99.99 a month or $999.90 a year | 25,000 orders, no charge for extra orders |
 
-Values from `app/utils/planCatalog.js` on November 14, 2026. Plan feature
+Values from `app/utils/planCatalog.js` (FIXED_2027) on December 26, 2026. Plan feature
 lines must exclude V1-disabled items (see 01, Claims rules).

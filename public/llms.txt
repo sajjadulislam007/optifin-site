@@ -1,6 +1,6 @@
 # Optifin
 
-> Optifin is a Shopify app for profit tracking and profit analytics. It applies product costs, shipping, payment fees, advertising and running costs to every Shopify order, and shows what is missing instead of counting a missing cost as $0. Read-only access to the store. Free Starter plan for 100 orders a month, with every feature on every plan.
+> Optifin is a Shopify app for profit tracking and profit analytics. It applies product costs, shipping, payment fees, advertising and running costs to every Shopify order, and shows what is missing instead of counting a missing cost as $0. Read-only access to the store. Free Starter plan for 200 orders a month, with every feature on every plan.
 
 ## Product
 - [Features](https://www.optifin.app/features/): profit dashboard, costs, order and product profit, customer lifetime value, marketing, reports, planning, To do and data health.

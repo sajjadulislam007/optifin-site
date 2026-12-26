@@ -1,10 +1,10 @@
-// Comparison pages (competitor research 2026-12-22). Facts only, each with its
+// Comparison pages (competitor research 2026-12-22, prices re-checked 2026-12-26). Facts only, each with its
 // source and the date it was checked. Re-check before changing any figure:
 // competitors change prices often. Optifin's side comes from site.ts (plans
 // from optifin/app/utils/planCatalog.js) and LAUNCH.
 import { LAUNCH } from "./site";
 
-export const CHECKED = "22 December 2026";
+export const CHECKED = "26 December 2026";
 
 export type Row = { name: string; us: string; them: string; win?: boolean };
 export interface Rival {
@@ -70,7 +70,7 @@ export const RIVALS: Rival[] = [
         { name: "Cost connections", us: "Coming soon: Printful, Printify, Gelato, CJ Dropshipping, ShipStation", them: "Printful, Printify, Gelato, Shipwire and CJ Dropshipping" },
       ] },
       { group: "Track record", rows: [
-        { name: "App Store rating", us: "No reviews yet", them: "4.9 from 935 reviews" },
+        { name: "App Store rating", us: "No reviews yet", them: "4.9 from 936 reviews" },
       ] },
     ],
     stronger: [
@@ -86,7 +86,7 @@ export const RIVALS: Rival[] = [
       "Product costs with start dates, so old orders keep the cost they were sold at.",
     ],
     faq: [
-      ["Is Optifin cheaper than TrueProfit?", "At the order volumes we checked, yes: $19.99 against $35 at 300 orders a month, and $19.99 against $100 at 1,000. Optifin also has a free plan for up to 200 orders a month and never charges for extra orders. Prices were checked on 22 December 2026 and can change."],
+      ["Is Optifin cheaper than TrueProfit?", `At the order volumes we checked, yes: $19.99 against $35 at 300 orders a month, $19.99 against $100 at 1,000, and $49.99 against $305 at 5,000. Optifin also has a free plan for up to 200 orders a month and never charges for extra orders. Prices were checked on ${CHECKED} and can change.`],
       ["Does Optifin connect as many ad platforms as TrueProfit?", "Not yet. Google Ads is in early access, and Meta Ads and TikTok Ads are coming soon. TrueProfit lists eight ad platforms today. If you depend on Meta or TikTok spend today, keep that in mind."],
       ["Can I try both?", "Yes. Optifin's Starter plan is free with every feature, and TrueProfit has a 14-day free trial. Both are read-only, so running them side by side changes nothing in your store."],
     ],
@@ -107,7 +107,7 @@ export const RIVALS: Rival[] = [
     ],
     rows: [
       { group: "Price", rows: [
-        { name: "Free plan", us: US.free, them: "Yes: 150 orders a month, 6 months of history" },
+        { name: "Free plan", us: US.free, them: "Yes: 150 orders a month, 6 months of history", win: true },
         { name: "Paid plans", us: "$19.99, $49.99 and $99.99 a month", them: "$29, $99 and $149 a month; Enterprise from $249" },
         { name: "Orders included", us: "1,000, 5,000 and 25,000", them: "450, 900 and 1,700" },
         { name: "Extra orders", us: US.extra, them: "$0.30 per extra order on monthly plans, up to $500 a month", win: true },
@@ -136,12 +136,13 @@ export const RIVALS: Rival[] = [
     different: [
       "Every feature on every plan: the P&L, cohorts and simulator are not kept for a $149 plan.",
       "No charge for extra orders on any plan.",
+      "A larger free plan: 200 orders a month against 150.",
       "More orders for less: 1,000 orders a month for $19.99.",
       "A missing cost is never counted as $0: every number says what it rests on, and gaps become a short To do list.",
       "Product costs with start dates, so old orders keep the cost they were sold at.",
     ],
     faq: [
-      ["Is Optifin cheaper than BeProfit?", "At the order volumes we checked, yes: $19.99 against $29 at 300 orders a month, and $19.99 against $129 at 1,000. Both have a free plan. Prices were checked on 22 December 2026 and can change."],
+      ["Is Optifin cheaper than BeProfit?", `At the order volumes we checked, yes: $19.99 against $29 at 300 orders a month, and $19.99 against $129 at 1,000. Both have a free plan: Optifin's counts 200 orders a month, BeProfit's 150. Prices were checked on ${CHECKED} and can change.`],
       ["Which plan do I need for a profit and loss report?", "On Optifin, any plan, including the free Starter plan. On BeProfit, the real-time P&L report is listed on the Scale plan at $149 a month."],
       ["Does Optifin connect Facebook ads like BeProfit?", "Not yet. Google Ads is in early access and Meta Ads is coming soon. If Meta spend is most of your advertising, keep that in mind."],
     ],
