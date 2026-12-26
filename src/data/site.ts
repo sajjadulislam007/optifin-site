@@ -350,8 +350,8 @@ const ROADMAP: { title: string; body: string; icon: string; launch?: LaunchKey[]
 ];
 export const COMING_SOON = ROADMAP.filter((item) => !item.launch || !launched(item.launch));
 
-// Plans: optifin/app/utils/planCatalog.js (FIXED_2026, owner decision
-// 2026-12-15). Every plan has every feature; plans differ by amounts. Yearly
+// Plans: optifin/app/utils/planCatalog.js (FIXED_2027, owner decision
+// 2026-12-26). Every plan has every feature; plans differ by amounts. Yearly
 // is ten months' price. No charge for extra orders.
 export type Plan = {
   key: string;
@@ -457,6 +457,6 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Which orders count?", a: "Each new order counts once. Test orders, refunds, updates and imported past orders do not count." },
   { q: "How does the free trial work?", a: "Your first paid plan starts with 14 free days. Shopify shows the first charge date before you approve. If you change plan during the trial, you keep the days you have left." },
   { q: "What do I save by paying yearly?", a: "You pay for 10 months and get 12. If you go back to Starter during the year, the unused months come back as a Shopify app credit." },
-  ...(LAUNCH.multiStore ? [{ q: "What do I pay for more than one store?", a: "One store pays the full price. Every other store gets 20% off when it chooses a paid plan: Growth is $19.99, Scale is $47.99 and Plus is $103.99 a month." }] : []),
+  ...(LAUNCH.multiStore ? [{ q: "What do I pay for more than one store?", a: "One store pays the full price. Every other store gets 20% off when it chooses a paid plan: Growth is $15.99, Scale is $39.99 and Plus is $79.99 a month." }] : []),
   { q: "How do I cancel?", a: "Switch to Starter or uninstall Optifin. It takes effect straight away and Shopify stops the charges." },
 ];
