@@ -1,8 +1,9 @@
 ---
 // Integrations (redesign 2, 2026-12-22): a wall of logos around Optifin, the
 // connections that work today as two large tiles, then what comes next.
-// Statuses follow LAUNCH in data/site.ts (only Shopify and Google Ads, in
-// early access, are on in the app; the rest are built but switched off).
+// Statuses follow data/integrations.ts and LAUNCH in data/site.ts (Shopify,
+// Google Ads and ShipStation are on in the app; the rest are built but
+// switched off). `npm run check-app` flags a status that no longer matches.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Statement from "../../components/Statement.astro";
@@ -22,7 +23,7 @@ const LOGOS: L[] = [
   { name: "Shopify Payments", src: "/logos/shopify.svg", s: "soon", kind: "Payment fees", body: "Fees checked against your payouts." },
   { name: "Stripe", src: "/logos/stripe.svg", bg: "#533afd", full: true, s: "soon", kind: "Payment fees", body: "The exact fee on every payment." },
   { name: "PayPal", src: "/logos/paypal.webp", size: "54%", s: "soon", kind: "Payment fees", body: "Fees, refunds and disputes." },
-  { name: "ShipStation", src: "/logos/shipstation.svg", bg: "#11003a", full: true, s: "soon", kind: "Shipping", body: "What each label cost, matched to its order." },
+  { name: "ShipStation", src: "/logos/shipstation.svg", bg: "#11003a", full: true, s: st("shipstation"), kind: "Shipping", body: "What each label cost, matched to its order.", href: integrationUrl("shipstation") },
   { name: "Shopify Shipping", src: "/logos/shopify.svg", s: "soon", kind: "Shipping", body: "What you paid for labels bought in Shopify." },
   { name: "Printful", src: "/logos/printful.svg", size: "70%", s: "soon", kind: "Suppliers", body: "Printing and shipping costs for each order." },
   { name: "Printify", src: "/logos/printify.svg", bg: "#aeff6e", size: "48%", s: "soon", kind: "Suppliers", body: "Production and shipping costs." },
@@ -41,7 +42,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   title="Integrations: Shopify Now, Ad Platforms Next | Optifin"
   description={adsLive
     ? "What Optifin connects to: Shopify, Meta Ads and Google Ads today, TikTok Ads next, with the exact data each one reads."
-    : "What Optifin connects to: Shopify today, Google Ads in early access, and Meta Ads and TikTok Ads next, with the exact data each one reads."}
+    : "What Optifin connects to: Shopify, Google Ads and ShipStation today, and Meta Ads and TikTok Ads next, with the exact data each one reads."}
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }]}
 >
   <PageHero eyebrow="Integrations" title="Your tools," accent="one profit." lead="Each page says exactly what Optifin reads, what it does not, and whether the connection works today. We open each tool only after it is tested.">
@@ -62,7 +63,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
 
   <section>
     <div class="w">
-      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Google Ads is in early access.</p></div>
+      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Add Google Ads and ShipStation when you are ready.</p></div>
       <div class="now" data-reveal-group>
         {now.map((l, i) => (
           <a class:list={["big", { dk: i === 0 }]} href={l.href}>
@@ -118,7 +119,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   .me b { font-size: 22px; }
   .wall .lo2 { width: 58px; height: 58px; border-radius: 16px; }
 
-  .now { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .big { display: flex; flex-direction: column; gap: 16px; min-height: 440px; border-radius: 34px; background: var(--tile); padding: clamp(30px, 3.4vw, 54px); transition: transform .5s var(--ease); }
   .big:hover { transform: translateY(-6px); }
   .big.dk { background: #0b0b0b; color: #fff; --soft: #a6a6a6; --bg: #222; }

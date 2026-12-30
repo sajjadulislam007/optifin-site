@@ -56,13 +56,15 @@ export type Feature = {
 // .env, checked 2026-12-20). Set an item to false if the app turns it off:
 // it then leaves the feature pages and returns to Coming soon everywhere.
 //
-// Google Ads is live as early access (Google approved its access 2026-12-12).
-// Meta, TikTok and every cost connector stay off until each is tested
-// (owner decision 2026-12-19). Google Sheets delivery went live with the
+// Google Ads and ShipStation are Available (production ready 2026-12-28 and
+// 2026-12-26). Meta, TikTok and the other connectors stay off until each is
+// tested (owner decision 2026-12-19). Run `npm run check-app` to compare this
+// with the switches recorded in app-sync.json. Google Sheets delivery went live with the
 // December release (owner, 2026-12-22).
 export const LAUNCH = {
   metaAds: false,
-  googleAds: true, // early access
+  googleAds: true, // Available
+  shipStation: true, // Available: label costs from ShipStation
   // Parked 2026-11-15 (no merchant demand); not shown anywhere on the site.
   productFunnel: false,
   surveys: false,
@@ -173,13 +175,13 @@ const ALL_FEATURES: Feature[] = [
     statement: "A campaign that sells but *loses* money stands out.",
     icon: "target",
     name: "Marketing",
-    eyebrow: "Google Ads, early access",
+    eyebrow: "Google Ads",
     title: "Judge ads by profit, not clicks.",
     summary:
       "Connect Google Ads and see ad spend next to the sales Shopify recorded and the profit that was left, campaign by campaign.",
     screen: "marketing-trend",
     points: [
-      { title: "Google Ads, early access", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
+      { title: "Google Ads", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
       { title: "Profit after ads", body: "ROAS next to profit after ads, so a campaign that brings sales but loses money stands out." },
       { title: "Google's numbers and Shopify's", body: "Conversions Google reports sit next to the orders Shopify recorded, always labelled which is which." },
       { title: "Ad spend you can trust", body: "Optifin checks the imported spend against the ad account's own total and flags a gap instead of quietly leaving costs out." },
@@ -344,7 +346,8 @@ const ROADMAP: { title: string; body: string; icon: string; launch?: LaunchKey[]
   { title: "Meta Ads", body: "Facebook and Instagram ad spend next to your real sales.", icon: "plug", launch: ["metaAds"] },
   { title: "TikTok Ads", body: "TikTok ad spend next to your Shopify sales.", icon: "plug" },
   { title: "Payment fee connections", body: "Exact fees from Shopify Payments, Stripe and PayPal, and a walk from card sales to your payout.", icon: "coins" },
-  { title: "Shipping connections", body: "What each label cost, from ShipStation and Shopify Shipping.", icon: "box" },
+  { title: "Shipping connections", body: "What each label cost, from ShipStation and Shopify Shipping.", icon: "box", launch: ["shipStation"] },
+  { title: "Shopify Shipping connection", body: "What you paid for labels bought in Shopify.", icon: "box" },
   { title: "Supplier connections", body: "Printing and shipping costs from Printful, Printify, Gelato and CJ Dropshipping.", icon: "box" },
   { title: "Google Sheets sync", body: "A saved report kept in sync with a spreadsheet you choose.", icon: "calendar", launch: ["googleSheets"] },
 ];
@@ -409,7 +412,7 @@ export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
     { name: "Rows in a cost export", note: "For checking or editing in a spreadsheet.", v: ["500", "5,000", "20,000", "20,000"] },
   ] },
   { group: "Marketing and customers", rows: [
-    { name: "Ad platforms", note: "Google Ads is in early access. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
+    { name: "Ad platforms", note: "Google Ads today. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
     { name: "Customer value and repeat orders", note: "What each group of new customers is worth.", v: Y },
     { name: "Your own customer groups", note: "Besides the groups that are ready to use.", v: ["3", "10", "50", "50"] },
     { name: "Discounts and returns", note: "See which ones made or lost money.", v: Y },
@@ -440,6 +443,7 @@ export const OVER_LIMIT =
 export const FAQ: { q: string; a: string }[] = [
   { q: "What does Optifin do?", a: "Optifin is a Shopify app that shows your true profit. It takes product costs, shipping, payment fees, ads and running costs off your sales, and tells you when a cost is missing." },
   { q: "Does Optifin work inside Shopify?", a: "Yes. You install it from the Shopify App Store and use it inside your Shopify admin. There is no separate account or login." },
+  { q: "Which languages is Optifin in?", a: "English, French, German, Spanish, Brazilian Portuguese, Italian, Dutch and Japanese. Optifin uses the language of your Shopify admin and shows English for any other language." },
   { q: "Where do my costs come from?", a: "Product costs can come from Shopify's cost per item, a CSV file or your own entry. Shipping, payment fees and running costs such as rent are added with simple rules or files." },
   { q: "What happens if a cost is missing?", a: "Optifin shows the gap and never counts it as $0. The To do page and Data health list what to fix." },
   { q: "Why can Optifin differ from Shopify's reports?", a: "Shopify reports sales. Optifin also takes off costs that Shopify does not track. Time zone, refunds and tax settings can differ too. You can compare the two totals inside the app." },

@@ -55,9 +55,10 @@ const PROBLEMS: MenuLink[] = [
 // Recent changelog items (src/pages/changelog.astro).
 // Keep the two in step when a release ships.
 export const RECENT: MenuLink[] = [
+  ...(LAUNCH.shipStation ? [{ href: integrationUrl("shipstation"), label: "ShipStation label costs" }] : []),
   { href: "/pricing/", label: "Every feature on every plan" },
   ...(LAUNCH.multiStore ? [{ href: f("all-stores"), label: "All your stores in one total" }] : []),
-  ...(LAUNCH.googleAds ? [{ href: integrationUrl("google-ads"), label: "Google Ads in early access" }] : []),
+  ...(LAUNCH.googleAds ? [{ href: integrationUrl("google-ads"), label: "Google Ads, on every plan" }] : []),
   { href: "/features/action-center/", label: "To do, with a bell on every page" },
 ].slice(0, 3);
 
