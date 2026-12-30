@@ -1,6 +1,6 @@
 // Integration pages. Facts come from the app's module docs and provider
 // clients (docs/modules/15-advertising-integrations.md, 02-shopify-api-and-
-// webhooks.md, app/services/integrations/*). Meta and Google launch with V1
+// webhooks.md, 05 (ShipStation), app/services/integrations/*). Meta and Google launch with V1
 // (owner decision 2026-11-15) once certified; their status follows LAUNCH in
 // site.ts, so a missed gate turns them back into "Coming soon".
 import { LAUNCH } from "./site";
@@ -94,8 +94,8 @@ export const INTEGRATIONS: Integration[] = [
   {
     slug: "google-ads",
     name: "Google Ads",
-    status: LAUNCH.googleAds ? "early" : "soon",
-    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit (Early Access) | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
+    status: LAUNCH.googleAds ? "live" : "soon",
+    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit Integration | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
     description: LAUNCH.googleAds
       ? "Connect Google Ads to Optifin: read-only campaign, ad group and Shopping spend set against Shopify orders and costs."
       : "Coming soon to Optifin: read-only Google Ads campaign, ad group and Shopping spend set against Shopify orders and costs.",
@@ -116,6 +116,46 @@ export const INTEGRATIONS: Integration[] = [
       ["Which plans include Google Ads?", "Every plan, including the free Starter plan. Starter connects one ad platform; every paid plan connects all supported ad platforms."],
       ["Does it support Performance Max?", "Yes, cost is imported at campaign level and the product breakdown shows which items it was spent on."],
       ["Can I connect a manager account?", "You sign in with any account that has access, then choose the client account to import. A manager account itself is not imported."],
+    ],
+  },
+  {
+    slug: "shipstation",
+    name: "ShipStation",
+    status: LAUNCH.shipStation ? "live" : "soon",
+    title: LAUNCH.shipStation ? "ShipStation + Shopify Profit: Real Label Costs | Optifin" : "ShipStation + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.shipStation
+      ? "Connect ShipStation to Optifin: what you paid for each shipping label and its insurance, matched to the Shopify order, so profit uses real shipping costs."
+      : "Coming soon to Optifin: what you paid for each ShipStation label, matched to the Shopify order, so profit uses real shipping costs.",
+    headline: "Real label costs on every order.",
+    lead: "Optifin reads what you paid ShipStation for each label and puts it on the Shopify order it shipped, so profit uses the real shipping cost instead of an estimate.",
+    reads: ["Each label's cost and insurance cost, in the currency ShipStation charged", "Whether a label was voided, and the status of a Refund Assist refund", "The shipment's order number, to find the Shopify order it belongs to", "Tracking number and label date"],
+    notRead: ["Anything that buys, voids or changes labels: Optifin only reads", "Your ShipStation password: you connect with an API key", "Your carrier accounts, rates and settings"],
+    permission: "ShipStation API key (V2), used only to read labels and shipments",
+    setup: [
+      { step: "Create an API key", detail: "In ShipStation go to Settings → Account → API Settings, choose V2 and generate a key. API keys need the Standard plan or higher." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations, open ShipStation and paste the key. Optifin checks it by reading one label." },
+      { step: "Check and import", detail: "See the labels found and the orders they match before anything is counted, then confirm the import." },
+    ],
+    unlocks: [
+      "The real shipping cost on every order, label and insurance together",
+      "A ShipStation label replaces your shipping rule's estimate for that order",
+      "Orders shipped in several parts add up every label",
+      "Voided and refunded labels leave your costs instead of staying in them",
+    ],
+    sync: [
+      "Nothing is counted until you confirm the first import.",
+      "Refreshed automatically twice an hour, and on demand.",
+      "Labels voided or refunded later are checked again, so a refund that arrives late still leaves profit.",
+    ],
+    limits: [
+      "A label for an order made by hand in ShipStation has no Shopify order, so it is listed but not counted.",
+      "A label that the carrier bills only when it scans the parcel is counted when bought; voiding it removes it.",
+      "A refund that ShipStation has not confirmed yet is shown, not subtracted.",
+    ],
+    faq: [
+      ["Which plans include ShipStation?", "Every plan, including the free Starter plan."],
+      ["Can Optifin buy or void labels?", "No. It only reads labels and shipments, and never changes anything in ShipStation."],
+      ["What if I also have a shipping rule?", "For orders with a ShipStation label, the label's real cost is used instead of the rule. Orders without a label keep the rule's estimate."],
     ],
   },
   {

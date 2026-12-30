@@ -9,9 +9,18 @@ const multiStore = launched(["multiStore"]);
 const sidekick = launched(["sidekick"]);
 const googleAds = launched(["googleAds"]);
 const googleSheets = launched(["googleSheets"]);
+const shipStation = launched(["shipStation"]);
 
 type Release = { when: string; year: string; name: string; intro?: string; items: (string | false)[]; sub?: { name: string; items: string[] } };
 const RELEASES: Release[] = [
+  {
+    when: "Dec", year: "2026", name: "ShipStation, Google Ads and eight languages",
+    items: [
+      shipStation && "ShipStation: what each label and its insurance cost, matched to its Shopify order. Voided and refunded labels leave your costs.",
+      googleAds && "Google Ads is out of early access and on every plan.",
+      "Optifin is in eight languages: English, French, German, Spanish, Brazilian Portuguese, Italian, Dutch and Japanese.",
+    ],
+  },
   {
     when: "Dec", year: "2026", name: "Plans, all your stores and more",
     items: [

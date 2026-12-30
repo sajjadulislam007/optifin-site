@@ -1,0 +1,22 @@
+{
+  "about": "What the website was last matched against. Updated by `npm run check-app -- --mark <commit>` after the site is brought in step with a production release of the app. See AGENTS.md, 'Keep the site in step with the app'.",
+  "app": {
+    "repo": "../optifin",
+    "checkedCommit": "8529f6c",
+    "checkedOn": "2026-12-21"
+  },
+  "production": {
+    "about": "The app in production. commit: the app commit Jenkins deployed (null = not recorded, the check then uses origin/main). switches: PUBLIC_FEATURES in the production server's .env; only ON items are listed, everything else is OFF. Update both after every production deploy.",
+    "commit": null,
+    "switchesCheckedOn": "2026-12-30",
+    "switches": {
+      "ALERTS": "ON",
+      "REPORT_DELIVERY": "ON",
+      "SIDEKICK": "ON",
+      "MULTI_STORE": "ON",
+      "PLUS_PLAN": "ON",
+      "GOOGLE_ADS": "ON",
+      "SHIPSTATION": "ON"
+    }
+  }
+}

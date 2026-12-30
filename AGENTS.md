@@ -11,6 +11,32 @@ code here. The app repository is a read-only source of truth for this site.
 Whenever the site is updated, first check what the released app really does, then
 change the site to match. Do not describe anything the app does not do.
 
+### After every production release of the app
+
+The site describes what live merchants get, so it follows production, not the app's
+main branch. `app-sync.json` records the app commit the site last matched, the app
+commit in production and the production switches (`PUBLIC_FEATURES`).
+
+1. Record the release: `npm run check-app -- --production <app commit>` and one
+   `--switch KEY=ON` (or `=OFF`) for each switch the owner changed on the server.
+2. Run `npm run check-app`. It reads the app at the production commit (plans,
+   prices, plan limits, integration readiness, Shopify permissions, languages),
+   compares it with `src/data/*.ts` and with every page, component and doc that
+   names an integration, and lists the app changes since the last match by topic.
+   It needs the app checked out at `../optifin` with its packages installed.
+3. Fix every difference, then read the listed app changes for anything else a
+   merchant would notice (new features, privacy, permissions, screenshots), and
+   update the pages, docs and changelog below.
+4. `npm run build`, then the owner checks https://dev.optifin.app.
+5. When nothing differs, `npm run check-app -- --mark` records the match. Commit
+   `app-sync.json` with the site change.
+
+The check knows plans, integrations, permissions and languages; anything else is
+still read by hand with the steps below. When a new kind of fact appears on the
+site (for example a new LAUNCH flag), teach `scripts/check-app.mjs` to compare it.
+
+### Reading the app by hand
+
 1. Read the app's source of truth in `../optifin`:
    - `docs/modules/README.md`, `docs/modules/CURRENT_PRODUCT_BOUNDARIES.md` and the
      relevant module document (what each feature does and its limits);
