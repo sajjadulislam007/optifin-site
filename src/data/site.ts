@@ -56,16 +56,23 @@ export type Feature = {
 // .env, checked 2026-12-20). Set an item to false if the app turns it off:
 // it then leaves the feature pages and returns to Coming soon everywhere.
 //
-// ShipStation is Available (production ready 2026-12-26). Google Ads is in
-// early access in production (app 7cb7c58); it becomes Available with the
-// next app release. Meta, TikTok and the other connectors stay off until each is
-// tested (owner decision 2026-12-19). Run `npm run check-app` to compare this
+// Google Ads, ShipStation, Stripe, PayPal, Shippo, Printful, Gelato and
+// Recharge are PRODUCTION_READY in the app (main, 2026-12-31; owner asked
+// 2027-01-01 to show them all). Each goes live for merchants when its switch
+// is ON in production. Meta, TikTok and the other connectors stay off until
+// each is tested (owner decision 2026-12-19). Run `npm run check-app` to compare this
 // with the switches recorded in app-sync.json. Google Sheets delivery went live with the
 // December release (owner, 2026-12-22).
 export const LAUNCH = {
   metaAds: false,
-  googleAds: true, // early access in production
+  googleAds: true, // Available
   shipStation: true, // Available: label costs from ShipStation
+  stripe: true, // Available: the fee on each Stripe payment
+  paypal: true, // Available: the fee on each PayPal payment
+  shippo: true, // Available: label costs from Shippo
+  printful: true, // Available: print-on-demand costs
+  gelato: true, // Available: print-on-demand costs
+  recharge: true, // Available: subscriptions
   // Parked 2026-11-15 (no merchant demand); not shown anywhere on the site.
   productFunnel: false,
   surveys: false,
@@ -118,9 +125,10 @@ const ALL_FEATURES: Feature[] = [
     screen: "costs-overview",
     points: [
       { title: "Product costs with history", body: "From Shopify's cost per item, a CSV file or your own entry. Costs have start dates, so old orders keep the old cost." },
-      { title: "Shipping", body: "Rules by country, method or weight, or import the label costs you paid." },
+      { title: "Shipping", body: "Rules by country, method or weight, real label costs from ShipStation or Shippo, or a file of the labels you paid for." },
+      { title: "Print on demand", body: "What Printful and Gelato charged to make and ship each order, in place of your estimate." },
       { title: "Shipping profit", body: "What customers paid for shipping against what it cost you, and your rules against the real label cost." },
-      { title: "Payment fees", body: "The fee Shopify recorded, or your own rates for each way your customers pay." },
+      { title: "Payment fees", body: "The fee Shopify recorded, the real fee from Stripe or PayPal, or your own rates for each way your customers pay." },
       { title: "Bundles", body: "Give a bundle a recipe and its cost comes from the products inside it." },
       { title: "Running costs", body: "Rent, staff, apps and packaging, once or every month, spread over the right days." },
       { title: "See what is missing", body: "Know which products and orders still lack a cost, and fix them from the same screen." },
@@ -166,6 +174,7 @@ const ALL_FEATURES: Feature[] = [
       { title: "Lifetime value on profit", body: "What customers bring in sales and in profit, side by side, with acquisition cost where ad spend is known." },
       { title: "Customers by first-order month", body: "See how much profit each month's new customers bring, and how many come back." },
       { title: "Customer groups", body: "Ready-made groups such as loyal, new or slipping away, plus your own rules." },
+      { title: "Subscribers from Recharge", body: "Connect Recharge to see who subscribes, their renewals, failed charges and cancellations." },
     ],
     docs: "/docs/customers/lifetime-value/",
     seoTitle: "Shopify Customer Lifetime Value on Profit | Optifin",
@@ -177,13 +186,13 @@ const ALL_FEATURES: Feature[] = [
     statement: "A campaign that sells but *loses* money stands out.",
     icon: "target",
     name: "Marketing",
-    eyebrow: "Google Ads, early access",
+    eyebrow: "Google Ads",
     title: "Judge ads by profit, not clicks.",
     summary:
       "Connect Google Ads and see ad spend next to the sales Shopify recorded and the profit that was left, campaign by campaign.",
     screen: "marketing-trend",
     points: [
-      { title: "Google Ads, early access", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
+      { title: "Google Ads", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
       { title: "Profit after ads", body: "ROAS next to profit after ads, so a campaign that brings sales but loses money stands out." },
       { title: "Google's numbers and Shopify's", body: "Conversions Google reports sit next to the orders Shopify recorded, always labelled which is which." },
       { title: "Ad spend you can trust", body: "Optifin checks the imported spend against the ad account's own total and flags a gap instead of quietly leaving costs out." },
@@ -349,10 +358,10 @@ export const ALSO_INCLUDED = [
 const ROADMAP: { title: string; body: string; icon: string; launch?: LaunchKey[] }[] = [
   { title: "Meta Ads", body: "Facebook and Instagram ad spend next to your real sales.", icon: "plug", launch: ["metaAds"] },
   { title: "TikTok Ads", body: "TikTok ad spend next to your Shopify sales.", icon: "plug" },
-  { title: "Payment fee connections", body: "Exact fees from Shopify Payments, Stripe and PayPal, and a walk from card sales to your payout.", icon: "coins" },
+  { title: "Shopify Payments fees", body: "Fees checked against your Shopify Payments payouts, and a walk from card sales to your payout.", icon: "coins" },
   { title: "Shipping connections", body: "What each label cost, from ShipStation and Shopify Shipping.", icon: "box", launch: ["shipStation"] },
   { title: "Shopify Shipping connection", body: "What you paid for labels bought in Shopify.", icon: "box" },
-  { title: "Supplier connections", body: "Printing and shipping costs from Printful, Printify, Gelato and CJ Dropshipping.", icon: "box" },
+  { title: "More supplier connections", body: "Printing and shipping costs from Printify and CJ Dropshipping.", icon: "box" },
   { title: "Google Sheets sync", body: "A saved report kept in sync with a spreadsheet you choose.", icon: "calendar", launch: ["googleSheets"] },
 ];
 export const COMING_SOON = ROADMAP.filter((item) => !item.launch || !launched(item.launch));
@@ -417,7 +426,7 @@ export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
     { name: "Rows in a cost export", note: "For checking or editing in a spreadsheet.", v: ["500", "5,000", "20,000", "20,000"] },
   ] },
   { group: "Marketing and customers", rows: [
-    { name: "Ad platforms", note: "Google Ads is in early access. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
+    { name: "Ad platforms", note: "Google Ads today. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
     { name: "Customer value and repeat orders", note: "What each group of new customers is worth.", v: Y },
     { name: "Your own customer groups", note: "Besides the groups that are ready to use.", v: ["3", "10", "50", "50"] },
     { name: "Discounts and returns", note: "See which ones made or lost money.", v: Y },

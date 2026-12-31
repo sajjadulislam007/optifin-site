@@ -1,13 +1,13 @@
 ---
 title: "Connect Google Ads"
-description: "Connect Google Ads to Optifin (early access) to see ad spend inside net profit, with ROAS and POAS side by side. Read-only access."
+description: "Connect Google Ads to Optifin to see ad spend inside net profit, with ROAS and POAS side by side. Read-only access."
 sidebar:
   order: 1
 ---
 
 Connecting an ad platform brings your ad spend into Optifin, so net profit, profit after ads and POAS include what you actually paid for advertising.
 
-Google Ads is available in early access, on every plan. If sign-in does not work for your account, email [support@optifin.app](mailto:support@optifin.app) and we will help. Meta Ads and TikTok Ads are [coming soon](/docs/account/coming-soon/); until then, you can add their spend as a [custom cost](/docs/costs/custom-costs/).
+Google Ads is available on every plan. If sign-in does not work for your account, email [support@optifin.app](mailto:support@optifin.app) and we will help. Meta Ads and TikTok Ads are [coming soon](/docs/account/coming-soon/); until then, you can add their spend as a [custom cost](/docs/costs/custom-costs/).
 
 ## Connect
 

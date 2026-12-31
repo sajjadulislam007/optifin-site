@@ -66,7 +66,7 @@ Whatever tool you choose, check that it:
 
 ## How Optifin tracks profit
 
-[Optifin](/features/profit-dashboard/) is a Shopify profit tracker built around those points. It imports your orders, applies product costs with start dates, shipping rules or imported label costs, payment fees and your own running costs to every order, and brings in ShipStation label costs. Google Ads spend comes in too, in early access. When a cost is missing, Optifin says so and shows a likely range instead of a number that only looks exact, and the To do list shows what to fix next.
+[Optifin](/features/profit-dashboard/) is a Shopify profit tracker built around those points. It imports your orders, applies product costs with start dates, shipping rules or imported label costs, payment fees and your own running costs to every order, and brings in Google Ads spend, payment fees from Stripe and PayPal, label costs from ShipStation and Shippo, and print costs from Printful and Gelato. When a cost is missing, Optifin says so and shows a likely range instead of a number that only looks exact, and the To do list shows what to fix next.
 
 The Starter plan is free for 200 orders a month, with every feature. See [pricing](/pricing/) for larger stores.
 

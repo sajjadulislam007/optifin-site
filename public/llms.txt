@@ -5,7 +5,7 @@
 ## Product
 - [Features](https://www.optifin.app/features/): profit dashboard, costs, order and product profit, customer lifetime value, marketing, reports, planning, To do and data health.
 - [Pricing](https://www.optifin.app/pricing/): Starter free, then fixed monthly prices by order volume, no charge for extra orders.
-- [Integrations](https://www.optifin.app/integrations/): Shopify, Google Ads (early access); other ad platforms coming soon.
+- [Integrations](https://www.optifin.app/integrations/): Shopify, Google Ads, Stripe, PayPal, ShipStation, Shippo, Printful, Gelato and Recharge; Meta and TikTok Ads coming soon.
 - [Install on the Shopify App Store](https://apps.shopify.com/optifin)
 
 ## Free calculators

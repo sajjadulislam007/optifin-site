@@ -177,6 +177,12 @@ const LAUNCH_SWITCH = {
   multiStore: "MULTI_STORE",
   sidekick: "SIDEKICK",
   shipStation: "SHIPSTATION",
+  stripe: "STRIPE",
+  paypal: "PAYPAL",
+  shippo: "SHIPPO",
+  printful: "PRINTFUL",
+  gelato: "GELATO",
+  recharge: "RECHARGE",
 };
 for (const [flag, value] of Object.entries(site.LAUNCH)) {
   const key = LAUNCH_SWITCH[flag];

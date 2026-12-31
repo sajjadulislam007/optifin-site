@@ -2,8 +2,8 @@
 // Integrations (redesign 2, 2026-12-22): a wall of logos around Optifin, the
 // connections that work today as two large tiles, then what comes next.
 // Statuses follow data/integrations.ts and LAUNCH in data/site.ts (Shopify,
-// Google Ads and ShipStation are on in the app; the rest are built but
-// switched off). `npm run check-app` flags a status that no longer matches.
+// Google Ads, ShipStation, Stripe, PayPal, Shippo, Printful, Gelato and
+// Recharge are available; the rest are not released yet). `npm run check-app` flags a status that no longer matches.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Statement from "../../components/Statement.astro";
@@ -21,28 +21,30 @@ const LOGOS: L[] = [
   { name: "Meta Ads", src: "/logos/meta.svg", size: "64%", s: st("meta-ads"), kind: "Ads", body: "Facebook and Instagram ad spend next to your real sales.", href: integrationUrl("meta-ads") },
   { name: "TikTok Ads", src: "/logos/tiktok.webp", bg: "#000", full: true, s: st("tiktok-ads"), kind: "Ads", body: "TikTok ad spend next to your Shopify sales.", href: integrationUrl("tiktok-ads") },
   { name: "Shopify Payments", src: "/logos/shopify.svg", s: "soon", kind: "Payment fees", body: "Fees checked against your payouts." },
-  { name: "Stripe", src: "/logos/stripe.svg", bg: "#533afd", full: true, s: "soon", kind: "Payment fees", body: "The exact fee on every payment." },
-  { name: "PayPal", src: "/logos/paypal.webp", size: "54%", s: "soon", kind: "Payment fees", body: "Fees, refunds and disputes." },
+  { name: "Stripe", src: "/logos/stripe.svg", bg: "#533afd", full: true, s: st("stripe"), kind: "Payment fees", body: "The fee Stripe takes from each payment.", href: integrationUrl("stripe") },
+  { name: "PayPal", src: "/logos/paypal.webp", size: "54%", s: st("paypal"), kind: "Payment fees", body: "The fee PayPal takes from each payment.", href: integrationUrl("paypal") },
   { name: "ShipStation", src: "/logos/shipstation.svg", bg: "#11003a", full: true, s: st("shipstation"), kind: "Shipping", body: "What each label cost, matched to its order.", href: integrationUrl("shipstation") },
+  { name: "Shippo", src: "/logos/shippo.png", size: "70%", s: st("shippo"), kind: "Shipping", body: "What you paid for each Shippo label.", href: integrationUrl("shippo") },
   { name: "Shopify Shipping", src: "/logos/shopify.svg", s: "soon", kind: "Shipping", body: "What you paid for labels bought in Shopify." },
-  { name: "Printful", src: "/logos/printful.svg", size: "70%", s: "soon", kind: "Suppliers", body: "Printing and shipping costs for each order." },
+  { name: "Printful", src: "/logos/printful.svg", size: "70%", s: st("printful"), kind: "Suppliers", body: "What Printful charges to make and ship each order.", href: integrationUrl("printful") },
   { name: "Printify", src: "/logos/printify.svg", bg: "#aeff6e", size: "48%", s: "soon", kind: "Suppliers", body: "Production and shipping costs." },
-  { name: "Gelato", src: "/logos/gelato.webp", s: "soon", kind: "Suppliers", body: "Shipping and packaging costs from your receipts." },
+  { name: "Gelato", src: "/logos/gelato.webp", s: st("gelato"), kind: "Suppliers", body: "What Gelato charges to make and ship each order.", href: integrationUrl("gelato") },
   { name: "CJ Dropshipping", src: "/logos/cj-dropshipping.webp", bg: "#ff7a00", full: true, s: "soon", kind: "Suppliers", body: "The postage you paid to send each order." },
+  { name: "Recharge", src: "/logos/recharge.webp", full: true, s: st("recharge"), kind: "Subscriptions", body: "Subscriptions, renewals and cancellations.", href: integrationUrl("recharge") },
 ];
 const now = LOGOS.filter((l) => l.s !== "soon");
 const next = LOGOS.filter((l) => l.s === "soon");
-// Seven across, two rows: Optifin in the middle of the top row, Shopify and
-// Google Ads beside it.
+// Eight across, two rows: Optifin in the top row, Shopify and Google Ads
+// beside it.
 const by = (n: string) => LOGOS.find((l) => l.name === n)!;
 const ring = [by("Meta Ads"), by("TikTok Ads"), by("Shopify"), null, by("Google Ads"), by("Shopify Payments"), by("Stripe"), ...LOGOS.filter((l) => !["Meta Ads", "TikTok Ads", "Shopify", "Google Ads", "Shopify Payments", "Stripe"].includes(l.name))];
 const label = (s: L["s"]) => STATUS_LABEL[s];
 ---
 <BaseLayout
-  title="Integrations: Shopify Now, Ad Platforms Next | Optifin"
+  title="Integrations: Ads, Shipping, Fees and Suppliers | Optifin"
   description={adsLive
     ? "What Optifin connects to: Shopify, Meta Ads and Google Ads today, TikTok Ads next, with the exact data each one reads."
-    : "What Optifin connects to and the exact data each one reads: Shopify and ShipStation today; Google Ads in early access; Meta and TikTok Ads next."}
+    : "What Optifin connects to and what each reads: Shopify, Google Ads, Stripe, PayPal, ShipStation, Shippo, Printful, Gelato and Recharge. Meta next."}
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }]}
 >
   <PageHero eyebrow="Integrations" title="Your tools," accent="one profit." lead="Each page says exactly what Optifin reads, what it does not, and whether the connection works today. We open each tool only after it is tested.">
@@ -63,7 +65,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
 
   <section>
     <div class="w">
-      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Add ShipStation when you are ready. Google Ads is in early access.</p></div>
+      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Add your ads, payment, shipping, print-on-demand and subscription apps when you are ready.</p></div>
       <div class="now" data-reveal-group>
         {now.map((l, i) => (
           <a class:list={["big", { dk: i === 0 }]} href={l.href}>
@@ -108,8 +110,8 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
 </BaseLayout>
 
 <style>
-  /* Logo wall: thirteen tools around Optifin */
-  .wall { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; max-width: 1180px; margin: auto; }
+  /* Logo wall: fifteen tools around Optifin */
+  .wall { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; max-width: 1180px; margin: auto; }
   .cell, .me { aspect-ratio: 1; border-radius: 28px; background: var(--tile); display: grid; place-items: center; align-content: center; gap: 14px; padding: 10px; text-align: center; }
   .cell b, .me b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
   .cell.soon { opacity: .55; }
@@ -119,13 +121,13 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   .me b { font-size: 22px; }
   .wall .lo2 { width: 58px; height: 58px; border-radius: 16px; }
 
-  .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .big { display: flex; flex-direction: column; gap: 16px; min-height: 440px; border-radius: 34px; background: var(--tile); padding: clamp(30px, 3.4vw, 54px); transition: transform .5s var(--ease); }
+  .now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .big { display: flex; flex-direction: column; gap: 16px; min-height: 400px; border-radius: 34px; background: var(--tile); padding: clamp(30px, 3.4vw, 54px); transition: transform .5s var(--ease); }
   .big:hover { transform: translateY(-6px); }
   .big.dk { background: #0b0b0b; color: #fff; --soft: #a6a6a6; --bg: #222; }
   .big .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
   .big .lo2 { width: 84px; height: 84px; border-radius: 24px; }
-  .big b { font-size: clamp(40px, 4.4vw, 76px); font-weight: 500; letter-spacing: -.06em; line-height: .95; margin-top: 50px; }
+  .big b { font-size: clamp(36px, 3.6vw, 60px); font-weight: 500; letter-spacing: -.06em; line-height: .95; margin-top: 50px; }
   .big .d { color: var(--soft); max-width: 44ch; }
   .more { display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-top: 10px; }
   .ar { width: 52px; height: 52px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
@@ -142,6 +144,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   .plan span { color: var(--soft); }
   .plan .go { margin-left: auto; }
   @media (max-width: 1100px) {
+    .now { grid-template-columns: repeat(2, 1fr); }
     .wall { grid-template-columns: repeat(4, 1fr); }
     .me { font-size: 44px; }
     .next { grid-template-columns: repeat(2, 1fr); }
