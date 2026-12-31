@@ -58,7 +58,7 @@ export const RECENT: MenuLink[] = [
   ...(LAUNCH.shipStation ? [{ href: integrationUrl("shipstation"), label: "ShipStation label costs" }] : []),
   { href: "/pricing/", label: "Every feature on every plan" },
   ...(LAUNCH.multiStore ? [{ href: f("all-stores"), label: "All your stores in one total" }] : []),
-  ...(LAUNCH.googleAds ? [{ href: integrationUrl("google-ads"), label: "Google Ads, on every plan" }] : []),
+  ...(LAUNCH.googleAds ? [{ href: integrationUrl("google-ads"), label: "Google Ads in early access" }] : []),
   { href: "/features/action-center/", label: "To do, with a bell on every page" },
 ].slice(0, 3);
 

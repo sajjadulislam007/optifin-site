@@ -56,14 +56,15 @@ export type Feature = {
 // .env, checked 2026-12-20). Set an item to false if the app turns it off:
 // it then leaves the feature pages and returns to Coming soon everywhere.
 //
-// Google Ads and ShipStation are Available (production ready 2026-12-28 and
-// 2026-12-26). Meta, TikTok and the other connectors stay off until each is
+// ShipStation is Available (production ready 2026-12-26). Google Ads is in
+// early access in production (app 7cb7c58); it becomes Available with the
+// next app release. Meta, TikTok and the other connectors stay off until each is
 // tested (owner decision 2026-12-19). Run `npm run check-app` to compare this
 // with the switches recorded in app-sync.json. Google Sheets delivery went live with the
 // December release (owner, 2026-12-22).
 export const LAUNCH = {
   metaAds: false,
-  googleAds: true, // Available
+  googleAds: true, // early access in production
   shipStation: true, // Available: label costs from ShipStation
   // Parked 2026-11-15 (no merchant demand); not shown anywhere on the site.
   productFunnel: false,
@@ -144,6 +145,7 @@ const ALL_FEATURES: Feature[] = [
       { title: "Orders that lost money", body: "One click shows only the orders that cost more than they brought in." },
       { title: "Products ranked by profit", body: "Margins, missing-cost flags, break-even ROAS and side-by-side comparison of products." },
       { title: "Check against Shopify", body: "Compare Optifin's totals with Shopify's own and look into any difference." },
+      { title: "Returns, by outcome", body: "Which returns were paid back, given as store credit or exchanged, and the return rate of each product." },
     ],
     docs: "/docs/orders-and-products/order-profit/",
     seoTitle: "Shopify Order and Product Profitability | Optifin",
@@ -175,13 +177,13 @@ const ALL_FEATURES: Feature[] = [
     statement: "A campaign that sells but *loses* money stands out.",
     icon: "target",
     name: "Marketing",
-    eyebrow: "Google Ads",
+    eyebrow: "Google Ads, early access",
     title: "Judge ads by profit, not clicks.",
     summary:
       "Connect Google Ads and see ad spend next to the sales Shopify recorded and the profit that was left, campaign by campaign.",
     screen: "marketing-trend",
     points: [
-      { title: "Google Ads", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
+      { title: "Google Ads, early access", body: "A read-only connection imports daily spend, clicks and conversions by campaign. Meta Ads and TikTok Ads are coming soon." },
       { title: "Profit after ads", body: "ROAS next to profit after ads, so a campaign that brings sales but loses money stands out." },
       { title: "Google's numbers and Shopify's", body: "Conversions Google reports sit next to the orders Shopify recorded, always labelled which is which." },
       { title: "Ad spend you can trust", body: "Optifin checks the imported spend against the ad account's own total and flags a gap instead of quietly leaving costs out." },
@@ -224,10 +226,12 @@ const ALL_FEATURES: Feature[] = [
     eyebrow: "Reports",
     title: "A real profit and loss, and reports you can build.",
     summary:
-      "A profit and loss report from gross sales to net profit, plus 12 report templates you can change, save and export.",
+      "A profit and loss report from gross sales to net profit, sales tax and sales channel reports, and 12 report templates you can change, save and export.",
     screen: "profit-and-loss",
     points: [
       { title: "Profit and loss", body: "From gross sales to net profit, line by line, for any dates, in amounts or as a share of sales." },
+      { title: "Sales tax", body: "Tax collected, refunded and the tax you file, by region and by rate, kept apart from tax a sales channel files for you." },
+      { title: "Sales channels", body: "Profit before ads for Online Store, Point of Sale, Shop and every other channel." },
       { title: "Your own reports", body: "Start from one of 12 templates or build your own, then save it." },
       { title: "Files", body: "Export to CSV, Excel or PDF, or have it emailed on a schedule." },
     ],
@@ -401,6 +405,7 @@ export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
     { name: "Profit dashboard", note: "Sales, every cost and what you keep, for any dates.", v: Y },
     { name: "Profit by order, product and customer", note: "Open any of them to see each cost.", v: Y },
     { name: "Profit and loss report", note: "From gross sales to net profit, line by line.", v: Y },
+    { name: "Sales tax and sales channel reports", note: "Tax by region and rate, and profit for each sales channel.", v: Y },
     { name: "Saved dashboards", note: "Keep a different set of cards for each person or job.", v: ["1", "5", "20", "20"] },
     { name: "Your own metrics", note: "Write a formula once and use it as a card.", v: ["3", "25", "25", "25"] },
     { name: "Goals on each dashboard", note: "Put a target next to a number.", v: ["3", "12", "40", "40"] },
@@ -412,7 +417,7 @@ export const PLAN_TABLE: { group: string; rows: Row[] }[] = [
     { name: "Rows in a cost export", note: "For checking or editing in a spreadsheet.", v: ["500", "5,000", "20,000", "20,000"] },
   ] },
   { group: "Marketing and customers", rows: [
-    { name: "Ad platforms", note: "Google Ads today. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
+    { name: "Ad platforms", note: "Google Ads is in early access. Meta and TikTok are coming soon.", v: ["1", "All", "All", "All"] },
     { name: "Customer value and repeat orders", note: "What each group of new customers is worth.", v: Y },
     { name: "Your own customer groups", note: "Besides the groups that are ready to use.", v: ["3", "10", "50", "50"] },
     { name: "Discounts and returns", note: "See which ones made or lost money.", v: Y },

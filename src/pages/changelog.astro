@@ -14,10 +14,12 @@ const shipStation = launched(["shipStation"]);
 type Release = { when: string; year: string; name: string; intro?: string; items: (string | false)[]; sub?: { name: string; items: string[] } };
 const RELEASES: Release[] = [
   {
-    when: "Dec", year: "2026", name: "ShipStation, Google Ads and eight languages",
+    when: "Dec", year: "2026", name: "ShipStation, sales tax and eight languages",
     items: [
       shipStation && "ShipStation: what each label and its insurance cost, matched to its Shopify order. Voided and refunded labels leave your costs.",
-      googleAds && "Google Ads is out of early access and on every plan.",
+      "Sales tax report: tax collected, refunded and the tax you file, by region and by rate.",
+      "Sales channels report: profit before ads for each channel, such as Online Store, Point of Sale and Shop.",
+      "Returns show their outcome (paid back, store credit or exchange) and each product's return rate.",
       "Optifin is in eight languages: English, French, German, Spanish, Brazilian Portuguese, Italian, Dutch and Japanese.",
     ],
   },

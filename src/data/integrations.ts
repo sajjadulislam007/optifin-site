@@ -94,8 +94,8 @@ export const INTEGRATIONS: Integration[] = [
   {
     slug: "google-ads",
     name: "Google Ads",
-    status: LAUNCH.googleAds ? "live" : "soon",
-    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit Integration | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
+    status: LAUNCH.googleAds ? "early" : "soon",
+    title: LAUNCH.googleAds ? "Google Ads + Shopify Profit (Early Access) | Optifin" : "Google Ads + Shopify Profit (Coming Soon) | Optifin",
     description: LAUNCH.googleAds
       ? "Connect Google Ads to Optifin: read-only campaign, ad group and Shopping spend set against Shopify orders and costs."
       : "Coming soon to Optifin: read-only Google Ads campaign, ad group and Shopping spend set against Shopify orders and costs.",

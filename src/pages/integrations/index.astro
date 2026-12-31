@@ -42,7 +42,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   title="Integrations: Shopify Now, Ad Platforms Next | Optifin"
   description={adsLive
     ? "What Optifin connects to: Shopify, Meta Ads and Google Ads today, TikTok Ads next, with the exact data each one reads."
-    : "What Optifin connects to: Shopify, Google Ads and ShipStation today, and Meta Ads and TikTok Ads next, with the exact data each one reads."}
+    : "What Optifin connects to and the exact data each one reads: Shopify and ShipStation today; Google Ads in early access; Meta and TikTok Ads next."}
   breadcrumbs={[{ name: "Integrations", href: "/integrations/" }]}
 >
   <PageHero eyebrow="Integrations" title="Your tools," accent="one profit." lead="Each page says exactly what Optifin reads, what it does not, and whether the connection works today. We open each tool only after it is tested.">
@@ -63,7 +63,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
 
   <section>
     <div class="w">
-      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Add Google Ads and ShipStation when you are ready.</p></div>
+      <div class="sh"><h2>Works today</h2><p class="lead">Your store is connected from the first minute. Add ShipStation when you are ready. Google Ads is in early access.</p></div>
       <div class="now" data-reveal-group>
         {now.map((l, i) => (
           <a class:list={["big", { dk: i === 0 }]} href={l.href}>
