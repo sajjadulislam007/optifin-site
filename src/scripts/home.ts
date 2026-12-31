@@ -83,7 +83,7 @@ if (zoom) {
   if (!still) { comb.onpointermove = (e) => { if (e.pointerType !== "mouse") return; const r = comb.getBoundingClientRect(); swell(e.clientX - r.left, e.clientY - r.top); }; comb.onpointerleave = () => swell(null); }
   ch.forEach((b) => (b.onclick = () => { stop(); press(ch, b); const row = b.parentNode; row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: still ? "auto" : "smooth" }); const on = (i) => !b.dataset.c || i.dataset.c === b.dataset.c; its.forEach((i) => i.classList.toggle("dim", !on(i))); if (!on(pick1)) show(its.find(on)); }));
   // Until someone takes over, show a few tools in turn while the section is on screen
-  const tour = ["Shopify Payments", "Meta Ads", "Printful", "PayPal", "ShipStation", "Gelato", "Google Ads"].map((n) => its.find((i) => $("b", i).textContent === n)); let tn = 0, seen = false;
+  const tour = ["Stripe", "Meta Ads", "Printful", "Recharge", "ShipStation", "Gelato", "Google Ads"].map((n) => its.find((i) => $("b", i).textContent === n)); let tn = 0, seen = false;
   new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.4 }).observe(comb); const tick = setInterval(() => { if (touched) return clearInterval(tick); if (seen && !document.hidden) show(tour[tn++ % tour.length]); }, 2600);
   join(); addEventListener("resize", join); addEventListener("load", join); document.fonts?.ready.then(join);
   // Free calculators: the same formulas as the pages they open (src/pages/tools)
