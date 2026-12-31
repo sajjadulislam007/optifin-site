@@ -9,7 +9,7 @@ import PageHero from "../../components/PageHero.astro";
 import Statement from "../../components/Statement.astro";
 import Icon from "../../components/Icon.astro";
 import Logo from "../../components/Logo.astro";
-import { INTEGRATIONS, PLANNED, STATUS_LABEL, integrationUrl } from "../../data/integrations";
+import { INTEGRATIONS, STATUS_LABEL, integrationUrl } from "../../data/integrations";
 import { installUrl, launched } from "../../data/site";
 const adsLive = launched(["metaAds", "googleAds"]);
 
@@ -39,6 +39,12 @@ const next = LOGOS.filter((l) => l.s === "soon");
 const by = (n: string) => LOGOS.find((l) => l.name === n)!;
 const ring = [by("Meta Ads"), by("TikTok Ads"), by("Shopify"), null, by("Google Ads"), by("Shopify Payments"), by("Stripe"), ...LOGOS.filter((l) => !["Meta Ads", "TikTok Ads", "Shopify", "Google Ads", "Shopify Payments", "Stripe"].includes(l.name))];
 const label = (s: L["s"]) => STATUS_LABEL[s];
+// Planned after the "Coming next" list (PLANNED in data/integrations.ts).
+const AFTER = [
+  { name: "Microsoft Ads", src: "/logos/microsoft.svg" },
+  { name: "Pinterest Ads", src: "/logos/pinterest.png" },
+  { name: "Snapchat Ads", src: "/logos/snapchat.png" },
+];
 ---
 <BaseLayout
   title="Integrations: Ads, Shipping, Fees and Suppliers | Optifin"
@@ -100,11 +106,17 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
           return <li>{l.href ? <a href={l.href}>{inner}</a> : <div>{inner}</div>}</li>;
         })}
       </ul>
-      <div class="plan" data-reveal>
-        <b>Planned after that</b>
-        {PLANNED.map((p) => <span>{p.name}: {p.body}</span>)}
-        <a class="go" href="/coming-soon/">Everything that is coming</a>
-      </div>
+      <a class="in-pl" href="/coming-soon/" data-reveal>
+        <span class="in-pl-tx">
+          <span class="in-pl-ey"><i></i>Planned after that</span>
+          <b>More ad platforms.</b>
+          <span class="in-pl-d">Spend from Microsoft, Pinterest and Snapchat, set against your profit like Google Ads is today. Not available yet.</span>
+        </span>
+        <span class="in-pl-lg" aria-hidden="true">
+          {AFTER.map((l) => <span class="in-pl-c"><i><img src={l.src} alt="" loading="lazy" /></i>{l.name}</span>)}
+        </span>
+        <span class="in-pl-go">Everything that is coming <span class="in-pl-ar"><Icon name="arrow" size={20} /></span></span>
+      </a>
     </div>
   </section>
 </BaseLayout>
@@ -140,9 +152,28 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
   .next .k { color: var(--soft); font-size: 14px; font-weight: 600; }
   .next b { font-size: 24px; font-weight: 550; letter-spacing: -.035em; line-height: 1.1; }
   .next .d { color: var(--soft); font-size: 16px; }
-  .plan { margin-top: 18px; padding: 26px 30px; border-radius: 26px; box-shadow: inset 0 0 0 1.5px var(--rule); display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: center; }
-  .plan span { color: var(--soft); }
-  .plan .go { margin-left: auto; }
+  /* Planned after that: a dark card with the next platforms as chips */
+  .in-pl { position: relative; overflow: hidden; isolation: isolate; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "tx lg" "go lg"; gap: 22px 40px; align-items: center; padding: clamp(30px, 4vw, 56px); border-radius: 34px; background: #0b0b0b; color: #fff; transition: transform .5s var(--ease); }
+  .in-pl::before { content: ""; position: absolute; z-index: -1; right: -12%; top: -60%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #2f7de166, transparent); }
+  .in-pl:hover { transform: translateY(-5px); }
+  .in-pl-tx { grid-area: tx; display: flex; flex-direction: column; gap: 12px; }
+  .in-pl-ey { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #a6a6a6; }
+  .in-pl-ey i { width: 8px; height: 8px; border-radius: 50%; background: var(--b); box-shadow: 0 0 0 4px #2f7de133; }
+  .in-pl-tx b { font-size: clamp(34px, 4vw, 60px); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+  .in-pl-d { color: #a6a6a6; max-width: 46ch; }
+  .in-pl-lg { grid-area: lg; display: flex; flex-direction: column; gap: 12px; }
+  .in-pl-c { display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 20px; background: #1a1a1a; font-weight: 550; font-size: 18px; box-shadow: inset 0 0 0 1px #ffffff14; transition: transform .5s var(--ease), background .3s; }
+  .in-pl-c:nth-child(2) { margin-left: 8%; }
+  .in-pl-c:nth-child(3) { margin-left: 16%; }
+  .in-pl:hover .in-pl-c { background: #222; }
+  .in-pl:hover .in-pl-c:nth-child(1) { transform: translateX(6px); }
+  .in-pl:hover .in-pl-c:nth-child(2) { transform: translateX(12px); }
+  .in-pl:hover .in-pl-c:nth-child(3) { transform: translateX(18px); }
+  .in-pl-c i { width: 46px; height: 46px; flex: none; border-radius: 14px; background: #fff; display: grid; place-items: center; }
+  .in-pl-c img { width: 58%; height: 58%; object-fit: contain; }
+  .in-pl-go { grid-area: go; display: inline-flex; align-items: center; gap: 14px; font-weight: 600; justify-self: start; }
+  .in-pl-ar { width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #0b0b0b; display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .in-pl:hover .in-pl-ar { background: var(--b); color: #fff; transform: rotate(-45deg); }
   @media (max-width: 1100px) {
     .now { grid-template-columns: repeat(2, 1fr); }
     .wall { grid-template-columns: repeat(4, 1fr); }
@@ -157,6 +188,7 @@ const label = (s: L["s"]) => STATUS_LABEL[s];
     .now { grid-template-columns: 1fr; }
     .big { min-height: 340px; }
     .next { grid-template-columns: 1fr; }
-    .plan .go { margin-left: 0; }
+    .in-pl { grid-template-columns: 1fr; grid-template-areas: "tx" "lg" "go"; border-radius: 26px; }
+    .in-pl-c:nth-child(n) { margin-left: 0; }
   }
 </style>
