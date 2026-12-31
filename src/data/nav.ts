@@ -55,6 +55,8 @@ const PROBLEMS: MenuLink[] = [
 // Recent changelog items (src/pages/changelog.astro).
 // Keep the two in step when a release ships.
 export const RECENT: MenuLink[] = [
+  ...(LAUNCH.stripe && LAUNCH.paypal ? [{ href: integrationUrl("stripe"), label: "Real fees from Stripe and PayPal" }] : []),
+  ...(LAUNCH.printful && LAUNCH.gelato ? [{ href: integrationUrl("printful"), label: "Printful and Gelato costs" }] : []),
   ...(LAUNCH.shipStation ? [{ href: integrationUrl("shipstation"), label: "ShipStation label costs" }] : []),
   { href: "/pricing/", label: "Every feature on every plan" },
   ...(LAUNCH.multiStore ? [{ href: f("all-stores"), label: "All your stores in one total" }] : []),
@@ -67,6 +69,13 @@ const LOGOS: Record<string, Logo> = {
   "meta-ads": { src: "/logos/meta.svg", size: "19px" },
   "google-ads": { src: "/logos/googleads.svg", size: "17px" },
   "tiktok-ads": { src: "/logos/tiktok.webp", bg: "#000", size: "28px" },
+  shipstation: { src: "/logos/shipstation.svg", bg: "#11003a", size: "28px" },
+  stripe: { src: "/logos/stripe.svg", bg: "#533afd", size: "28px" },
+  paypal: { src: "/logos/paypal.webp", size: "16px" },
+  shippo: { src: "/logos/shippo.png", size: "20px" },
+  printful: { src: "/logos/printful.svg", size: "20px" },
+  gelato: { src: "/logos/gelato.webp", size: "17px" },
+  recharge: { src: "/logos/recharge.webp", size: "28px" },
 };
 
 // Comparison pages (src/data/compare.ts).
@@ -143,7 +152,7 @@ export const MENUS: Menu[] = [
       { title: "From the blog", links: GUIDES },
       { title: "Free calculators", links: TOOLS.map((t) => ({ href: toolUrl(t.slug), label: shortTool(t.name), icon: TOOL_ICON[t.slug] })) },
       { title: "Integrations", links: [
-        ...INTEGRATIONS.map((i) => ({ href: integrationUrl(i.slug), label: i.name, logo: LOGOS[i.slug], tag: i.status === "live" ? "Live" : STATUS_LABEL[i.status] })),
+        ...INTEGRATIONS.filter((i) => i.status !== "soon").map((i) => ({ href: integrationUrl(i.slug), label: i.name, logo: LOGOS[i.slug], tag: i.status === "live" ? "Live" : STATUS_LABEL[i.status] })),
         { href: "/integrations/", label: "All integrations", icon: "plug" },
       ] },
     ],

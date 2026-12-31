@@ -177,6 +177,12 @@ const LAUNCH_SWITCH = {
   multiStore: "MULTI_STORE",
   sidekick: "SIDEKICK",
   shipStation: "SHIPSTATION",
+  stripe: "STRIPE",
+  paypal: "PAYPAL",
+  shippo: "SHIPPO",
+  printful: "PRINTFUL",
+  gelato: "GELATO",
+  recharge: "RECHARGE",
 };
 for (const [flag, value] of Object.entries(site.LAUNCH)) {
   const key = LAUNCH_SWITCH[flag];
@@ -237,7 +243,7 @@ for (const file of listFiles(path.join(SITE_ROOT, "src"))) {
         // The text about this item only: in long markup lines the item's own
         // element, otherwise the sentence (or table cell) that names it.
         let text;
-        if (line.length > 400) {
+        if (line.length > 400 && !/\.mdx?$/.test(relative)) { // Markdown is prose: always by sentence
           const end = ["</button>", "</li>", "},"].map((stop) => line.indexOf(stop, from)).filter((i) => i !== -1);
           const start = Math.max(line.lastIndexOf("<button", from), line.lastIndexOf("{", from), 0);
           text = line.slice(start, Math.min(...end, from + 300));

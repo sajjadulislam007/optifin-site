@@ -67,7 +67,7 @@ export const RIVALS: Rival[] = [
       ] },
       { group: "Connections", rows: [
         { name: "Ad platforms", us: ADS_US, them: "Facebook, Google, TikTok, Microsoft, X, Pinterest, Snapchat and Amazon" },
-        { name: "Cost connections", us: LAUNCH.shipStation ? "ShipStation. Coming soon: Printful, Printify, Gelato and CJ Dropshipping" : "Coming soon: Printful, Printify, Gelato, CJ Dropshipping, ShipStation", them: "Printful, Printify, Gelato, Shipwire and CJ Dropshipping" },
+        { name: "Cost connections", us: "Printful, Gelato, ShipStation, Shippo, Stripe and PayPal. Coming soon: Printify and CJ Dropshipping", them: "Printful, Printify, Gelato, Shipwire and CJ Dropshipping" },
       ] },
       { group: "Track record", rows: [
         { name: "App Store rating", us: "No reviews yet", them: "4.9 from 936 reviews" },
@@ -75,7 +75,7 @@ export const RIVALS: Rival[] = [
     ],
     stronger: [
       "Many more ad platforms connected today, including Meta and TikTok.",
-      "Supplier and print-on-demand cost connections that work today.",
+      "More supplier connections today, including Printify, CJ Dropshipping and Shipwire.",
       "A long track record, with hundreds of App Store reviews.",
     ],
     different: [
@@ -87,7 +87,7 @@ export const RIVALS: Rival[] = [
     ],
     faq: [
       ["Is Optifin cheaper than TrueProfit?", `At the order volumes we checked, yes: $19.99 against $35 at 300 orders a month, $19.99 against $100 at 1,000, and $49.99 against $305 at 5,000. Optifin also has a free plan for up to 200 orders a month and never charges for extra orders. Prices were checked on ${CHECKED} and can change.`],
-      ["Does Optifin connect as many ad platforms as TrueProfit?", "Not yet. Google Ads is available, and Meta Ads and TikTok Ads are coming soon. TrueProfit lists eight ad platforms today. If you depend on Meta or TikTok spend today, keep that in mind."],
+      ["Does Optifin connect as many ad platforms as TrueProfit?", "Not yet. Google Ads is available. Meta Ads and TikTok Ads are coming soon. TrueProfit lists eight ad platforms today. If you depend on Meta or TikTok spend today, keep that in mind."],
       ["Can I try both?", "Yes. Optifin's Starter plan is free with every feature, and TrueProfit has a 14-day free trial. Both are read-only, so running them side by side changes nothing in your store."],
     ],
   },
@@ -123,7 +123,7 @@ export const RIVALS: Rival[] = [
       ] },
       { group: "Connections", rows: [
         { name: "Ad platforms", us: ADS_US, them: "Facebook Ads and Google Ads, plus Amazon" },
-        { name: "Other connections", us: LAUNCH.shipStation ? "ShipStation. Coming soon: payment providers" : "Coming soon: ShipStation and payment providers", them: "Klaviyo, ShipStation and UPS" },
+        { name: "Other connections", us: "ShipStation, Shippo, Stripe, PayPal, Printful, Gelato and Recharge", them: "Klaviyo, ShipStation and UPS" },
       ] },
       { group: "Track record", rows: [
         { name: "App Store rating", us: "No reviews yet", them: "4.3 from 201 reviews" },
@@ -131,7 +131,7 @@ export const RIVALS: Rival[] = [
     ],
     stronger: [
       "Meta (Facebook) ad spend connected today.",
-      "Shipping and Klaviyo connections today, and a longer track record.",
+      "Klaviyo and UPS connections today, and a longer track record.",
     ],
     different: [
       "Every feature on every plan: the P&L, cohorts and simulator are not kept for a $149 plan.",
@@ -144,7 +144,7 @@ export const RIVALS: Rival[] = [
     faq: [
       ["Is Optifin cheaper than BeProfit?", `At the order volumes we checked, yes: $19.99 against $29 at 300 orders a month, and $19.99 against $129 at 1,000. Both have a free plan: Optifin's counts 200 orders a month, BeProfit's 150. Prices were checked on ${CHECKED} and can change.`],
       ["Which plan do I need for a profit and loss report?", "On Optifin, any plan, including the free Starter plan. On BeProfit, the real-time P&L report is listed on the Scale plan at $149 a month."],
-      ["Does Optifin connect Facebook ads like BeProfit?", "Not yet. Google Ads is available and Meta Ads is coming soon. If Meta spend is most of your advertising, keep that in mind."],
+      ["Does Optifin connect Facebook ads like BeProfit?", "Not yet. Google Ads is available. Meta Ads is coming soon. If Meta spend is most of your advertising, keep that in mind."],
     ],
   },
 ];

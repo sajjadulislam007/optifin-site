@@ -1,6 +1,6 @@
 // Integration pages. Facts come from the app's module docs and provider
 // clients (docs/modules/15-advertising-integrations.md, 02-shopify-api-and-
-// webhooks.md, 05 (ShipStation), app/services/integrations/*). Meta and Google launch with V1
+// webhooks.md, 05 (ShipStation), app/services/integrations/* and the app's English texts; cost apps checked 2027-01-01). Meta and Google launch with V1
 // (owner decision 2026-11-15) once certified; their status follows LAUNCH in
 // site.ts, so a missed gate turns them back into "Coming soon".
 import { LAUNCH } from "./site";
@@ -156,6 +156,228 @@ export const INTEGRATIONS: Integration[] = [
       ["Which plans include ShipStation?", "Every plan, including the free Starter plan."],
       ["Can Optifin buy or void labels?", "No. It only reads labels and shipments, and never changes anything in ShipStation."],
       ["What if I also have a shipping rule?", "For orders with a ShipStation label, the label's real cost is used instead of the rule. Orders without a label keep the rule's estimate."],
+    ],
+  },
+  {
+    slug: "stripe",
+    name: "Stripe",
+    status: LAUNCH.stripe ? "live" : "soon",
+    title: LAUNCH.stripe ? "Stripe + Shopify Profit: Real Payment Fees | Optifin" : "Stripe + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.stripe
+      ? "Connect Stripe to Optifin: the fee Stripe took from each payment, matched to its Shopify order, so profit uses real payment fees. Read-only."
+      : "Coming soon to Optifin: the fee Stripe took from each payment, matched to its Shopify order.",
+    headline: "The real Stripe fee on every order.",
+    lead: "Optifin reads the fee Stripe kept from each payment and puts it on the Shopify order it belongs to, so profit uses the real fee instead of your estimate.",
+    reads: ["The fee on each payment", "Charges and refunds", "Disputes and payouts, kept as a record", "The Shopify order number saved on the payment"],
+    notRead: ["Anything that moves money or changes Stripe: Optifin only reads", "Card numbers or customer payment details", "A full-access key: Optifin asks for a read-only restricted key"],
+    permission: "Stripe restricted key with Read access only",
+    setup: [
+      { step: "Create a restricted key", detail: "In Stripe go to Developers → API keys → Create secret key. Choose a third-party service and set Accounts, Balance, Balance transaction sources, Charges and Refunds, Payment disputes and Payouts to Read." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Payments, open Stripe and paste the key. Optifin checks each permission and names any that are missing." },
+      { step: "Check and import", detail: "See a sample of the last 30 days and the orders it matches, then choose Start import." },
+    ],
+    unlocks: [
+      "Stripe's real fee replaces your fee estimate on the same orders, so nothing is counted twice",
+      "What Stripe kept in fees over the last 30 days, and from how many orders",
+      "Payment fees in net profit, order profit and the Profit and Loss report",
+    ],
+    sync: [
+      "Nothing is counted until you start the first import. It reads up to 12 months back.",
+      "Checked for new payments every 30 minutes, and on demand.",
+    ],
+    limits: [
+      "A payment is matched when it carries the Shopify order number. Optifin tells you how to add it to payments made outside Shopify.",
+      "Payments with no Shopify order are listed, not counted.",
+      "Fees count in profit when payment fees are on in Accounting settings.",
+    ],
+    faq: [
+      ["Which plans include Stripe?", "Every plan, including the free Starter plan."],
+      ["Can Optifin move money or refund a payment?", "No. It only reads, and it refuses a key that can change anything."],
+    ],
+  },
+  {
+    slug: "paypal",
+    name: "PayPal",
+    status: LAUNCH.paypal ? "live" : "soon",
+    title: LAUNCH.paypal ? "PayPal + Shopify Profit: Real Payment Fees | Optifin" : "PayPal + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.paypal
+      ? "Connect PayPal to Optifin: the fee PayPal took from each payment, matched to its Shopify order, so profit uses real payment fees. Read-only."
+      : "Coming soon to Optifin: the fee PayPal took from each payment, matched to its Shopify order.",
+    headline: "The real PayPal fee on every order.",
+    lead: "Optifin reads the fee PayPal kept from each completed payment and puts it on its Shopify order, so profit uses the real fee instead of your estimate.",
+    reads: ["The fee on each completed payment", "Refunds", "Disputes", "The invoice ID Shopify sends with the payment, to find its order"],
+    notRead: ["Anything that moves money or changes PayPal: Optifin only reads", "Your PayPal password: you connect with your app's Client ID and Secret"],
+    permission: "PayPal REST app Client ID and Secret (Live), used only to read transactions",
+    setup: [
+      { step: "Copy your app's keys", detail: "On the PayPal Developer site go to Apps & Credentials, switch to Live and open your app. Copy its Client ID and Secret." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Payments, open PayPal and paste both. Optifin checks the access." },
+      { step: "Check and import", detail: "See a sample of the last 30 days and the orders it matches, then choose Start import." },
+    ],
+    unlocks: [
+      "PayPal's real fee replaces your fee estimate on the same orders, so nothing is counted twice",
+      "Each fee counted once, matched through Shopify's payment ID or the order number",
+      "Payment fees in net profit, order profit and the Profit and Loss report",
+    ],
+    sync: [
+      "Nothing is counted until you start the first import. It reads up to 12 months back.",
+      "Checked for new payments every 30 minutes, and on demand.",
+    ],
+    limits: [
+      "PayPal shares new payments after a delay, so a fee can take up to 3 hours to appear. Optifin says so while it matters.",
+      "A payment made outside Shopify needs the order number in its PayPal invoice ID to be matched.",
+      "Fees count in profit when payment fees are on in Accounting settings.",
+    ],
+    faq: [
+      ["Which plans include PayPal?", "Every plan, including the free Starter plan."],
+      ["Why is today's fee not there yet?", "PayPal shares new payments after a delay of up to about 3 hours. The fee appears at a later sync."],
+    ],
+  },
+  {
+    slug: "shippo",
+    name: "Shippo",
+    status: LAUNCH.shippo ? "live" : "soon",
+    title: LAUNCH.shippo ? "Shippo + Shopify Profit: Real Label Costs | Optifin" : "Shippo + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.shippo
+      ? "Connect Shippo to Optifin: what you paid for each shipping label, matched to its Shopify order, so profit uses real shipping costs. Read-only."
+      : "Coming soon to Optifin: what you paid for each Shippo label, matched to its Shopify order.",
+    headline: "Real Shippo label costs on every order.",
+    lead: "Optifin reads what you paid Shippo for each label and puts it on the Shopify order it shipped, so profit uses the real shipping cost instead of an estimate.",
+    reads: ["What you paid for each label", "Voided and refunded labels", "Shippo orders, to find the Shopify order each label belongs to"],
+    notRead: ["Anything that buys, voids or changes labels: Optifin only reads", "A test token on a live account: Optifin asks for your live token"],
+    permission: "Shippo live API token, used only to read labels and orders",
+    setup: [
+      { step: "Copy your live token", detail: "In Shippo go to Settings → Advanced → API and copy your live token." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Shipping, open Shippo and paste the token." },
+      { step: "Check and import", detail: "See a sample of the last 30 days and the orders it matches, then choose Start import." },
+    ],
+    unlocks: [
+      "The real label cost replaces your shipping estimate on the same orders",
+      "What you paid Shippo for labels, and on how many orders",
+      "Shipping profit: what customers paid against what shipping really cost",
+    ],
+    sync: [
+      "Nothing is counted until you start the first import. It reads up to 12 months back.",
+      "Checked for new labels every 30 minutes, and on demand.",
+    ],
+    limits: [
+      "A label is matched when it was bought from the Shopify order in Shippo.",
+      "A voided or refunded label is listed as voided and not counted.",
+      "A label whose order date is more than 2 days off is not matched, because one Shippo account can serve several stores.",
+    ],
+    faq: [
+      ["Which plans include Shippo?", "Every plan, including the free Starter plan."],
+      ["What if I also have a shipping rule?", "For orders with a Shippo label, the label's real cost is used instead of the rule. Orders without a label keep the rule's estimate."],
+    ],
+  },
+  {
+    slug: "printful",
+    name: "Printful",
+    status: LAUNCH.printful ? "live" : "soon",
+    title: LAUNCH.printful ? "Printful + Shopify Profit: Real Print Costs | Optifin" : "Printful + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.printful
+      ? "Connect Printful to Optifin: what Printful charged to make and ship each order, matched to its Shopify order, so profit uses real costs. Read-only."
+      : "Coming soon to Optifin: what Printful charged to make and ship each order.",
+    headline: "What Printful charged, on every order.",
+    lead: "Optifin reads what Printful charged to make and ship each order and puts it on the Shopify order, so profit uses your real print-on-demand costs.",
+    reads: ["The product cost and shipping Printful charged for each order", "Tax or VAT Printful charged", "Your Shopify order reference and SKUs, to match each item", "Order updates as they happen"],
+    notRead: ["Anything that creates or changes orders: Optifin only reads", "Your retail prices: they are not costs"],
+    permission: "Printful private token for one store: View orders, and View and manage store webhooks (for live updates)",
+    setup: [
+      { step: "Create a token", detail: "In the Printful developer portal open Tokens, create a token for a single store and tick only View orders of the authorized store and View and manage store webhooks." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Products, open Printful and paste the token. Optifin checks the access, the store and the update link." },
+      { step: "Check and import", detail: "See a sample of the last 30 days and the orders it matches, then choose Start import." },
+    ],
+    unlocks: [
+      "Printful's product cost replaces your product cost on those orders",
+      "Printful's shipping replaces your shipping estimate",
+      "A check that product, shipping and tax add up to what Printful charged",
+    ],
+    sync: [
+      "Nothing is counted until you start the first import. It reads up to 12 months back.",
+      "Updated as Printful sends changes, every 30 minutes, and on demand.",
+    ],
+    limits: [
+      "An order counts once Printful ships it. Until then it keeps your estimate.",
+      "Orders made by hand in Printful have no Shopify order and are not counted.",
+      "Tax is taken off profit only if you turn it on in Accounting settings. Leave it off if you claim it back.",
+    ],
+    faq: [
+      ["Which plans include Printful?", "Every plan, including the free Starter plan."],
+      ["What happens when an order is cancelled?", "A cancelled or refunded Printful order is no longer counted as a cost."],
+    ],
+  },
+  {
+    slug: "gelato",
+    name: "Gelato",
+    status: LAUNCH.gelato ? "live" : "soon",
+    title: LAUNCH.gelato ? "Gelato + Shopify Profit: Real Print Costs | Optifin" : "Gelato + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.gelato
+      ? "Connect Gelato to Optifin: what Gelato charged to make, pack and ship each order, matched to its Shopify order, so profit uses real costs. Read-only."
+      : "Coming soon to Optifin: what Gelato charged to make and ship each order.",
+    headline: "What Gelato charged, on every order.",
+    lead: "Optifin reads Gelato's receipt for each order (product, packaging and shipping) and puts it on the Shopify order, so profit uses your real print-on-demand costs.",
+    reads: ["Product, packaging and shipping prices from each order's receipt", "Carrier surcharges, counted with shipping", "VAT and refunds", "The Shopify order line each item came from"],
+    notRead: ["Anything that changes Gelato: Optifin only reads", "Draft orders that have no price yet"],
+    permission: "Gelato API key, used only to read orders",
+    setup: [
+      { step: "Create an API key", detail: "In Gelato go to Developer → API keys and create a key." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Products, open Gelato and paste the key." },
+      { step: "Check and import", detail: "See a sample of the last 30 days and the orders it matches, then choose Start import." },
+    ],
+    unlocks: [
+      "Gelato's product cost replaces your product cost on those orders",
+      "Gelato's shipping, surcharges included, replaces your shipping estimate",
+      "Packaging counted from the receipt, not guessed",
+    ],
+    sync: [
+      "Nothing is counted until you start the first import. It reads up to 12 months back.",
+      "Checked for new orders every 30 minutes, and on demand.",
+    ],
+    limits: [
+      "An order counts once it is paid and shipped. A pending order is shown, not counted.",
+      "A fully refunded order is no longer counted. A partly refunded order is shown, with its cost unchanged.",
+      "VAT is taken off profit only if you turn it on in Accounting settings.",
+    ],
+    faq: [
+      ["Which plans include Gelato?", "Every plan, including the free Starter plan."],
+      ["How are Gelato items matched to my products?", "Through the Shopify order line each item came from, so you do not need matching SKUs."],
+    ],
+  },
+  {
+    slug: "recharge",
+    name: "Recharge",
+    status: LAUNCH.recharge ? "live" : "soon",
+    title: LAUNCH.recharge ? "Recharge + Shopify Profit: Subscribers | Optifin" : "Recharge + Shopify Profit (Coming Soon) | Optifin",
+    description: LAUNCH.recharge
+      ? "Connect Recharge to Optifin: see which customers subscribe, their renewals, failed charges and cancellations next to their profit. Read-only."
+      : "Coming soon to Optifin: subscriptions, renewals and cancellations from Recharge next to customer profit.",
+    headline: "Know which customers subscribe.",
+    lead: "Optifin reads your Recharge subscriptions and charges and shows them on each customer, so you see subscribers, renewals and cancellations next to the profit they bring.",
+    reads: ["Subscriptions and their status", "Charges: renewals, failed charges and refunded charges", "Recharge orders, to link renewals to customers", "Store information, to check it is the same Shopify store"],
+    notRead: ["Customer details, payment methods or addresses: Optifin refuses access that includes them", "Anything that changes Recharge: Optifin only reads"],
+    permission: "Recharge API token with Read access to Store information, Orders and Subscriptions",
+    setup: [
+      { step: "Create a token", detail: "In Recharge go to Tools & apps → API tokens and create a token with read access to Store information, Orders and Subscriptions." },
+      { step: "Connect", detail: "In Optifin go to Settings → Integrations → Customers, open Recharge and paste the token. Recharge must be installed on the same Shopify store." },
+      { step: "See your subscribers", detail: "Open Analyze → Customers to see each customer's subscription status." },
+    ],
+    unlocks: [
+      "A subscription status on every customer: active, cancelled or expired",
+      "Active subscriptions, renewal orders, failed charges and refunded charges for each customer",
+      "Subscribers next to their lifetime value and profit",
+    ],
+    sync: [
+      "Checked every 30 minutes, and updated as it happens when you add your Recharge client secret.",
+      "Recharge shares the last 90 days of charges.",
+    ],
+    limits: [
+      "Recharge data is for information only: sales, profit and refunds always come from your Shopify orders.",
+      "Charges older than 90 days are not shared by Recharge.",
+      "Subscription forecasts are not part of Optifin.",
+    ],
+    faq: [
+      ["Which plans include Recharge?", "Every plan, including the free Starter plan."],
+      ["Does Recharge change my profit?", "No. Your sales and profit come from Shopify orders. Recharge adds who subscribes, their renewals and cancellations."],
     ],
   },
   {

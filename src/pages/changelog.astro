@@ -10,14 +10,30 @@ const sidekick = launched(["sidekick"]);
 const googleAds = launched(["googleAds"]);
 const googleSheets = launched(["googleSheets"]);
 const shipStation = launched(["shipStation"]);
+const fees = launched(["stripe", "paypal"]);
+const pod = launched(["printful", "gelato"]);
+const shippo = launched(["shippo"]);
+const recharge = launched(["recharge"]);
 
 type Release = { when: string; year: string; name: string; intro?: string; items: (string | false)[]; sub?: { name: string; items: string[] } };
 const RELEASES: Release[] = [
   {
-    when: "Dec", year: "2026", name: "ShipStation, Google Ads and eight languages",
+    when: "Jan", year: "2027", name: "Payment fees, print on demand and subscriptions",
+    items: [
+      googleAds && "Google Ads is out of early access and on every plan.",
+      fees && "Stripe and PayPal: the real fee on each payment, matched to its Shopify order, in place of your fee estimate.",
+      shippo && "Shippo: what you paid for each label, matched to its Shopify order.",
+      pod && "Printful and Gelato: what each order cost to make and ship, in place of your product cost and shipping estimate.",
+      recharge && "Recharge: see which customers subscribe, with their renewals, failed charges and cancellations.",
+    ],
+  },
+  {
+    when: "Dec", year: "2026", name: "ShipStation, sales tax and eight languages",
     items: [
       shipStation && "ShipStation: what each label and its insurance cost, matched to its Shopify order. Voided and refunded labels leave your costs.",
-      googleAds && "Google Ads is out of early access and on every plan.",
+      "Sales tax report: tax collected, refunded and the tax you file, by region and by rate.",
+      "Sales channels report: profit before ads for each channel, such as Online Store, Point of Sale and Shop.",
+      "Returns show their outcome (paid back, store credit or exchange) and each product's return rate.",
       "Optifin is in eight languages: English, French, German, Spanish, Brazilian Portuguese, Italian, Dutch and Japanese.",
     ],
   },
