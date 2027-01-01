@@ -2,7 +2,7 @@
 // Footer (redesign 2026-12). It turns black with the closing section above it.
 import Logo from "./Logo.astro";
 import { FOOTER } from "../data/nav";
-import { SITE, SOCIAL } from "../data/site";
+import { COMPANY, SITE, SOCIAL } from "../data/site";
 
 // Brand marks, filled, on a 24 grid.
 const MARKS: Record<string, string> = {
@@ -34,7 +34,7 @@ const MARKS: Record<string, string> = {
       ))}
     </div>
     <div class="lg">
-      <p>© {new Date().getFullYear()} Optifin. Shopify is a trademark of Shopify Inc. Optifin is an independent app.</p>
+      <p>© {new Date().getFullYear()} {COMPANY.legalName}, {COMPANY.address}. Trade licence {COMPANY.licence}. Shopify is a trademark of Shopify Inc. Optifin is an independent app.</p>
       <p>App screens use sample data.</p>
     </div>
   </div>

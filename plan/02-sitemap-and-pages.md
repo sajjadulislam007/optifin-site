@@ -30,7 +30,8 @@
 | `/security` | Security and data | What data we read, how it is protected | Read |
 | `/privacy` | Privacy policy | Required by the App Store | — |
 | `/terms` | Terms of service | Required by the App Store | — |
-| `/support` | Support | Contact, response times, help links | Email support |
+| `/support` | Support | Contact, response times, help links, contact details (company, address, email) | Email support |
+| `/about` | About Optifin | What Optifin is, the business behind it (legal name, address, trade licence from `COMPANY` in `src/data/site.ts`), data handling. Added 2027-01-01 for TikTok's developer review | Install |
 | `/changelog` | Changelog | What shipped and when | — |
 | `/404` | Not found | Friendly, links home and docs | Home |
 

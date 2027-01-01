@@ -5,9 +5,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import Faq from "../components/Faq.astro";
-import { SITE, FAQ } from "../data/site";
+import { COMPANY, SITE, FAQ } from "../data/site";
 ---
-<BaseLayout title="Support | Optifin" description="Get help with Optifin: documentation, troubleshooting and email support." breadcrumbs={[{ name: "Support", href: "/support/" }]}>
+<BaseLayout title="Support | Optifin" description="Get help with Optifin: documentation, troubleshooting, email support and our contact details." breadcrumbs={[{ name: "Support", href: "/support/" }]}>
   <PageHero eyebrow="Support" title="Stuck?" accent="We are here." lead="Most answers are in the docs. For anything else, write to us and a person replies." />
 
   <section>
@@ -31,6 +31,16 @@ import { SITE, FAQ } from "../data/site";
           <span class="ar"><Icon name="arrow" size={20} /></span>
         </a>
       </div>
+      <div class="ct" id="contact" data-reveal>
+        <h2>Contact details</h2>
+        <dl>
+          <div><dt>Company</dt><dd>{COMPANY.legalName}, {COMPANY.kind}</dd></div>
+          <div><dt>Address</dt><dd>{COMPANY.address}</dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></dd></div>
+          <div><dt>Trade licence</dt><dd>{COMPANY.licence}</dd></div>
+        </dl>
+        <a class="go" href="/about/">About Optifin</a>
+      </div>
     </div>
   </section>
 
@@ -48,5 +58,11 @@ import { SITE, FAQ } from "../data/site";
   .mail .ar { position: absolute; top: clamp(32px, 3.6vw, 60px); right: clamp(32px, 3.6vw, 60px); width: 60px; height: 60px; border-radius: 50%; background: #fff; color: var(--b); display: grid; place-items: center; transition: transform .4s var(--ease); }
   .mail:hover .ar { transform: rotate(-45deg); }
   .sp .lt b { margin-top: auto; }
-  @media (max-width: 900px) { .sp { grid-template-columns: 1fr; } .mail { grid-row: auto; min-height: 420px; } }
+  .ct { margin-top: 18px; padding: clamp(26px, 2.6vw, 40px); border-radius: 30px; background: var(--tile); }
+  .ct h2 { font-size: clamp(24px, 2vw, 32px); margin: 0 0 18px; }
+  .ct dl { display: grid; grid-template-columns: repeat(4, auto); gap: 14px 32px; margin: 0 0 22px; }
+  .ct dt { font-size: 14px; font-weight: 600; color: var(--soft); }
+  .ct dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .ct dd a { color: var(--b); }
+  @media (max-width: 900px) { .ct dl { grid-template-columns: 1fr; } .sp { grid-template-columns: 1fr; } .mail { grid-row: auto; min-height: 420px; } }
 </style>

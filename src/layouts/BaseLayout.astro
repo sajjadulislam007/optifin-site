@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Intro from "../components/Intro.astro";
 import fontUrl from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
-import { SITE, SOCIAL, installUrl } from "../data/site";
+import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
 
 interface Props {
   title: string;
@@ -34,9 +34,18 @@ const sitewide = [
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE.name,
+    legalName: COMPANY.legalName,
     url: SITE.url,
     logo: `${SITE.url}/icon-512.png`,
     email: SITE.supportEmail,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY.street,
+      addressLocality: COMPANY.city,
+      postalCode: COMPANY.postalCode,
+      addressCountry: COMPANY.countryCode,
+    },
+    identifier: { "@type": "PropertyValue", name: `Trade licence, ${COMPANY.licenceIssuer}`, value: COMPANY.licence },
     ...(SOCIAL.length ? { sameAs: SOCIAL.map((s) => s.href) } : {}),
   },
   {

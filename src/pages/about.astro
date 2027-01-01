@@ -1,0 +1,93 @@
+---
+// About (2027-01-01): what Optifin is, the business behind it (facts from
+// COMPANY in data/site.ts, as on the trade licence), how merchant data is
+// handled and how to reach us. Added for platform developer reviews, which
+// ask for product and company information without a login.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
+---
+<BaseLayout
+  title="About Optifin: Shopify Profit Analytics"
+  description="Optifin is a profit analytics app for Shopify merchants, built and operated by Optifin, a sole proprietorship registered in Dhaka, Bangladesh."
+  breadcrumbs={[{ name: "About", href: "/about/" }]}
+>
+  <PageHero eyebrow="About" title="About Optifin." accent="Real profit, after every cost." lead="Optifin is a profit analytics app for Shopify merchants who want to know what they really keep after every cost." />
+
+  <section class="pt">
+    <div class="w ab">
+      <div class="prose" data-reveal>
+        <h2>What Optifin is</h2>
+        <p>Shopify shows your sales. Optifin shows your profit. It takes product costs, shipping, payment fees, ad spend and running costs off every order, then shows the profit by order, product, customer and day, inside your Shopify admin.</p>
+        <p>It is for Shopify merchants who want their real profit after all costs, not an estimate. When a cost is missing, Optifin says so instead of counting it as zero.</p>
+
+        <h2>Who builds it</h2>
+        <p>Optifin is built and operated by {COMPANY.legalName}, {COMPANY.kind} (trade licence no. {COMPANY.licence}, issued by {COMPANY.licenceIssuer}). The app is published on the <a href={SITE.appStoreUrl}>Shopify App Store</a>.</p>
+
+        <h2>Why we made it</h2>
+        <p>Optifin started with the question store owners ask most: after paying for products, shipping, fees, ads and everything else, what did I actually make? Sales reports do not answer it, and guessed costs make the answer look better than it is. So Optifin was built to work out real profit from real costs, and to be open about any cost it does not have yet.</p>
+
+        <h2>How we handle merchant data</h2>
+        <ul>
+          <li>Optifin reads store data through Shopify with read-only access to orders, products and the other data it needs. Its one write permission adds its own store-visit pixel; it cannot change your products, orders, prices or settings.</li>
+          <li>We do not sell merchant data. We share it only with the providers that host and run the app, under agreements that limit their use, and where the law requires it.</li>
+          <li>We do not intentionally store customers' names, email addresses, phone numbers or postal addresses.</li>
+        </ul>
+        <p>The details are in our <a href="/privacy/">privacy policy</a> and on <a href="/security/">Security and data</a>.</p>
+      </div>
+
+      <aside class="co" id="company" aria-labelledby="co-h" data-reveal>
+        <h2 id="co-h">Company details</h2>
+        <dl>
+          <dt>Legal name</dt><dd>{COMPANY.legalName}</dd>
+          <dt>Business type</dt><dd>Sole proprietorship, information technology</dd>
+          <dt>Registered address</dt><dd>{COMPANY.address}</dd>
+          <dt>Trade licence</dt><dd>{COMPANY.licence}<br /><span>{COMPANY.licenceIssuer}</span></dd>
+          <dt>Support email</dt><dd><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></dd>
+          <dt>Product</dt><dd><a href={SITE.appStoreUrl}>Optifin on the Shopify App Store</a></dd>
+          <dt>Website</dt><dd><a href={SITE.url}>www.optifin.app</a></dd>
+          {SOCIAL.length > 0 && <><dt>Social</dt><dd>{SOCIAL.map((s, i) => <>{i > 0 && ", "}<a href={s.href} rel="noopener me">{s.name}</a></>)}</dd></>}
+        </dl>
+        <a class="btn" href={installUrl("about")}>Install on Shopify</a>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="lts" data-reveal-group>
+        <a class="lt" href={`mailto:${SITE.supportEmail}`}>
+          <span class="k">Contact</span>
+          <b>{SITE.supportEmail}</b>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+        <a class="lt" href="/privacy/">
+          <span class="k">Privacy</span>
+          <b>How we collect, use and delete data</b>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+        <a class="lt" href="/security/">
+          <span class="k">Security</span>
+          <b>What Optifin can read and how it is protected</b>
+          <span class="ar"><Icon name="arrow" size={20} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pt { padding-top: 0 !important; }
+  .ab { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .ab .prose h2:first-child { margin-top: 0; }
+  .co { position: sticky; top: 100px; padding: clamp(26px, 2.6vw, 40px); border-radius: 30px; background: var(--tile); }
+  .co h2 { font-size: clamp(26px, 2.2vw, 34px); margin: 0 0 18px; }
+  .co dl { margin: 0 0 26px; display: grid; gap: 14px; }
+  .co dt { font-size: 14px; font-weight: 600; color: var(--soft); }
+  .co dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .co dd span { color: var(--soft); font-size: 15px; }
+  .co a:not(.btn) { color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
+  .lt b { word-break: break-word; }
+  @media (max-width: 900px) { .ab { grid-template-columns: 1fr; } .co { position: static; } }
+</style>

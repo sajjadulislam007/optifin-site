@@ -3,6 +3,7 @@
 // (optifin/app/services/DATA_RETENTION.md, docs/modules/25). Must be reviewed
 // by the owner/legal counsel before launch.
 import ProseLayout from "../layouts/ProseLayout.astro";
+import { COMPANY, SITE } from "../data/site";
 ---
 <ProseLayout
   title="Privacy Policy | Optifin"
@@ -12,6 +13,7 @@ import ProseLayout from "../layouts/ProseLayout.astro";
   path="/privacy/"
   updated="December 23, 2026"
 >
+  <p>The Optifin app and website are provided by {COMPANY.legalName}, {COMPANY.kind} (trade licence no. {COMPANY.licence}), {COMPANY.address}. Contact: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
   <p>This policy explains how Optifin ("we", "us") handles information when a Shopify merchant installs and uses the Optifin app, and when anyone visits optifin.app.</p>
 
   <h2>Information we access</h2>

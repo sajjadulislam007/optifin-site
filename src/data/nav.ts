@@ -147,6 +147,7 @@ export const MENUS: Menu[] = [
         { href: "/blog/", label: "Blog: The Margin", icon: "compass" },
         { href: "/changelog/", label: "Changelog", icon: "history" },
         { href: "/support/", label: "Support", icon: "lifebuoy" },
+        { href: "/about/", label: "About Optifin", icon: "globe" },
         { href: "/security/", label: "Security and data", icon: "shield" },
       ] },
       { title: "From the blog", links: GUIDES },
@@ -178,6 +179,7 @@ export const FOOTER: MenuCol[] = [
     { href: "/compare/", label: "Compare" },
   ] },
   { title: "Company", links: [
+    { href: "/about/", label: "About" },
     { href: "/security/", label: "Security and data" },
     { href: "/support/", label: "Support" },
   ] },
