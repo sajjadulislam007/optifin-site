@@ -20,7 +20,10 @@ export const SITE = {
 // Only business facts are published here, never the owner's personal details.
 export const COMPANY = {
   legalName: "Optifin",
+  // The legal form, used on the privacy policy and terms.
   kind: "a sole proprietorship registered in Dhaka, Bangladesh",
+  // How the About and Support pages describe the business.
+  business: "a registered information technology business in Dhaka, Bangladesh",
   street: "Chha-56, North Badda, Badda",
   city: "Dhaka",
   postalCode: "1212",
