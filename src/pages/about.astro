@@ -10,7 +10,7 @@ import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
 ---
 <BaseLayout
   title="About Optifin: Shopify Profit Analytics"
-  description="Optifin is a profit analytics app for Shopify merchants, built and operated by Optifin, a sole proprietorship registered in Dhaka, Bangladesh."
+  description="Optifin is a profit analytics app for Shopify merchants, built and operated by Optifin, a registered information technology business in Dhaka, Bangladesh."
   breadcrumbs={[{ name: "About", href: "/about/" }]}
 >
   <PageHero eyebrow="About" title="About Optifin." accent="Real profit, after every cost." lead="Optifin is a profit analytics app for Shopify merchants who want to know what they really keep after every cost." />
@@ -23,7 +23,7 @@ import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
         <p>It is for Shopify merchants who want their real profit after all costs, not an estimate. When a cost is missing, Optifin says so instead of counting it as zero.</p>
 
         <h2>Who builds it</h2>
-        <p>Optifin is built and operated by {COMPANY.legalName}, {COMPANY.kind} (trade licence no. {COMPANY.licence}, issued by {COMPANY.licenceIssuer}). The app is published on the <a href={SITE.appStoreUrl}>Shopify App Store</a>.</p>
+        <p>Optifin is built and operated by {COMPANY.legalName}, {COMPANY.business} (trade licence no. {COMPANY.licence}, issued by {COMPANY.licenceIssuer}). The app is published on the <a href={SITE.appStoreUrl}>Shopify App Store</a>.</p>
 
         <h2>Why we made it</h2>
         <p>Optifin started with the question store owners ask most: after paying for products, shipping, fees, ads and everything else, what did I actually make? Sales reports do not answer it, and guessed costs make the answer look better than it is. So Optifin was built to work out real profit from real costs, and to be open about any cost it does not have yet.</p>
@@ -41,7 +41,7 @@ import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
         <h2 id="co-h">Company details</h2>
         <dl>
           <dt>Legal name</dt><dd>{COMPANY.legalName}</dd>
-          <dt>Business type</dt><dd>Sole proprietorship, information technology</dd>
+          <dt>Business type</dt><dd>Information technology business (registered, trade licence)</dd>
           <dt>Registered address</dt><dd>{COMPANY.address}</dd>
           <dt>Trade licence</dt><dd>{COMPANY.licence}<br /><span>{COMPANY.licenceIssuer}</span></dd>
           <dt>Support email</dt><dd><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></dd>
@@ -87,7 +87,7 @@ import { COMPANY, SITE, SOCIAL, installUrl } from "../data/site";
   .co dt { font-size: 14px; font-weight: 600; color: var(--soft); }
   .co dd { margin: 2px 0 0; overflow-wrap: anywhere; }
   .co dd span { color: var(--soft); font-size: 15px; }
-  .co a:not(.btn) { color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
+  .co a:not(.btn) { display: inline-block; padding: 6px 0; color: var(--b); text-decoration: underline; text-underline-offset: 3px; }
   .lt b { word-break: break-word; }
   @media (max-width: 900px) { .ab { grid-template-columns: 1fr; } .co { position: static; } }
 </style>

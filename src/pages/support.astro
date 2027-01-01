@@ -34,7 +34,7 @@ import { COMPANY, SITE, FAQ } from "../data/site";
       <div class="ct" id="contact" data-reveal>
         <h2>Contact details</h2>
         <dl>
-          <div><dt>Company</dt><dd>{COMPANY.legalName}, {COMPANY.kind}</dd></div>
+          <div><dt>Company</dt><dd>{COMPANY.legalName}, {COMPANY.business} (trade licence no. {COMPANY.licence}, {COMPANY.licenceIssuer})</dd></div>
           <div><dt>Address</dt><dd>{COMPANY.address}</dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></dd></div>
           <div><dt>Trade licence</dt><dd>{COMPANY.licence}</dd></div>
@@ -63,6 +63,6 @@ import { COMPANY, SITE, FAQ } from "../data/site";
   .ct dl { display: grid; grid-template-columns: repeat(4, auto); gap: 14px 32px; margin: 0 0 22px; }
   .ct dt { font-size: 14px; font-weight: 600; color: var(--soft); }
   .ct dd { margin: 2px 0 0; overflow-wrap: anywhere; }
-  .ct dd a { color: var(--b); }
+  .ct dd a { display: inline-block; padding: 6px 0; color: var(--b); }
   @media (max-width: 900px) { .ct dl { grid-template-columns: 1fr; } .sp { grid-template-columns: 1fr; } .mail { grid-row: auto; min-height: 420px; } }
 </style>
