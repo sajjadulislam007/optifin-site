@@ -14,6 +14,23 @@ export const SITE = {
     "Shopify profit tracking after product costs, shipping, payment fees, ads and running costs, on every order. Optifin shows what is missing. Free plan.",
 };
 
+// The business behind Optifin, exactly as on its trade licence
+// (Dhaka North City Corporation e-Trade Licence TRAD/DNCC/034748/2026,
+// issued 30 December 2026, valid to 30 June 2027; renew and update yearly).
+// Only business facts are published here, never the owner's personal details.
+export const COMPANY = {
+  legalName: "Optifin",
+  kind: "a sole proprietorship registered in Dhaka, Bangladesh",
+  street: "Chha-56, North Badda, Badda",
+  city: "Dhaka",
+  postalCode: "1212",
+  country: "Bangladesh",
+  countryCode: "BD",
+  address: "Chha-56, North Badda, Badda, Dhaka-1212, Bangladesh",
+  licence: "TRAD/DNCC/034748/2026",
+  licenceIssuer: "Dhaka North City Corporation",
+};
+
 // Social accounts, shown in the footer and given to search engines (sameAs).
 // Leave href empty until an account exists; empty ones are not shown.
 export const SOCIAL = [

@@ -1,6 +1,7 @@
 ---
 // DRAFT: must be reviewed by the owner/legal counsel before launch.
 import ProseLayout from "../layouts/ProseLayout.astro";
+import { COMPANY, SITE } from "../data/site";
 ---
 <ProseLayout
   title="Terms of Service | Optifin"
@@ -10,6 +11,7 @@ import ProseLayout from "../layouts/ProseLayout.astro";
   path="/terms/"
   updated="November 29, 2026"
 >
+  <p>The Service is provided by {COMPANY.legalName}, {COMPANY.kind} (trade licence no. {COMPANY.licence}), {COMPANY.address}. Contact: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
   <p>These terms apply when you install or use the Optifin app ("the Service") on a Shopify store. By installing the Service you agree to them.</p>
 
   <h2>The Service</h2>
