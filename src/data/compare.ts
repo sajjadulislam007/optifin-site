@@ -67,7 +67,9 @@ export const RIVALS: Rival[] = [
       ] },
       { group: "Connections", rows: [
         { name: "Ad platforms", us: ADS_US, them: "Facebook, Google, TikTok, Microsoft, X, Pinterest, Snapchat and Amazon" },
-        { name: "Cost connections", us: "Printful, Gelato, ShipStation, Shippo, Stripe and PayPal. Coming soon: Printify and CJ Dropshipping", them: "Printful, Printify, Gelato, Shipwire and CJ Dropshipping" },
+        { name: "Cost connections",
+          us: "Printful, Gelato, ShipStation, Shippo, Stripe and PayPal. Coming soon: Printify and CJ Dropshipping",
+          them: "Printful, Printify, Gelato, Shipwire and CJ Dropshipping" },
       ] },
       { group: "Track record", rows: [
         { name: "App Store rating", us: "No reviews yet", them: "4.9 from 936 reviews" },
